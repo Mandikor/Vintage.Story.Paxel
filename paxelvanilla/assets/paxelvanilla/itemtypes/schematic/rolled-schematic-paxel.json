@@ -1,0 +1,90 @@
+{
+	"code": "rolled-schematic",
+
+	"maxstacksize": 1,
+
+	"behaviors": [
+		{ "name": "GroundStorable", "properties": { "layout": "Quadrants", "placeRemoveSound": "game:sounds/player/build", "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.25, "z2": 1 } } }
+	],
+
+	"variantgroups": [
+		{ "code": "type", "states": [ "paxel" ] }
+	],
+
+	"attributes": {
+
+    "shelvable": true,
+
+    "onshelfTransform": {
+      "rotation": { "x": 0, "y": 70, "z": 0 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+      "scale": 0.38
+    },
+
+		"scrollrackable": true,
+
+		"onscrollrackTransform": {
+      "translation": { "x": -0.55, "y": -0.165, "z": 0.535 },
+      "rotation": { "x": -45, "y": -90, "z": 0 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+      "scale": 0.8
+		},
+
+		"groundStorageTransform": {
+      "translation": { "x": 0.005, "y": 0, "z": -0.0025 },
+      "rotation": { "x": 0, "y": 7, "z": 0 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+      "scale": 0.61
+    },
+
+		"displaycaseable": true, 
+
+		"onDisplayTransform": {
+      "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+      "scale": 0.58
+		},
+
+		"displayable": {
+		  "shelf": {
+				"size": { "width": 2.6, "height": 1.3, "length": 6 },
+				"randYRotAngle": 0,
+				"transform": {
+      	  "rotation": { "x": 0, "y": 13, "z": 0 },
+      	  "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+      	  "scale": 0.38
+				}
+			}
+		}
+	},
+
+  "shape": { "base": "paxelvanilla:item/schematic/rolled-schematic-paxel" },
+
+	"texturesbyType": {
+		"*": {
+			"schematic": { "base": "paxelvanilla:item/paxel/schematic-paxel" }
+		}
+	},
+
+	"creativeinventory": { "general": ["*"], "items": ["*"], "paxelvanilla":["*"] },
+
+	"guiTransform": {
+    "translation": { "x": 4, "y": 0, "z": 0 },
+    "rotation": { "x": -70, "y": 45, "z": -165 },
+    "origin": { "x": 0.48, "y": 0.05, "z": 0.52 },
+    "scale": 1.8
+  },
+
+	"groundTransform": {
+		"translation": { "x": 0, "y": 0, "z": 0 },
+		"rotation": { "x": 1, "y": -3, "z": 2 },
+		"origin": { "x": 0.5, "y": 0.01, "z": 0.5 },
+		"scale": 3
+	},
+
+	"tpHandTransform": {
+		"translation": { "x": -0.95, "y": -0.08, "z": -0.72 },
+		"rotation": { "x": -25, "y": -106, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.1, "z": 0.5 },
+		"scale": 0.68
+	}
+}

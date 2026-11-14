@@ -1,0 +1,16 @@
+[
+  {
+    "condition": { "when": "Paxel.Loot.Enabled.Ruins", "isValue": "true" },
+    "side": "server",
+    "file": "game:itemtypes/meta/stackrandomizer.json",
+    "op": "addeach",
+    "path": "/attributesByType/*-gear/stacks/-",
+    "value": [
+      {
+        "type": "item",
+        "code": "paxelvanilla:schematic-paxel",
+        "chance": 1
+      }
+    ]
+  }
+]

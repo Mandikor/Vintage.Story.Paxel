@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+	"ingredient": { "type": "item", "code": "game:ingot-*", "name": "metal", "allowedVariants": ["copper", "tinbronze", "bismuthbronze", "blackbronze", "silver", "gold", "iron", "meteoriciron", "steel"] },
+	"name": "paxelhead",
+	"pattern": [
+		[
+			"___###____",
+			"#_#####___",
+			"########__",
+			"########__",
+			"########__",
+			"########__",
+			"##########",
+			"#__###____",
+			"___###____"
+		],
+		[
+			"___###____",
+			"#_#####___",
+			"########__",
+			"########__",
+			"########__",
+			"########__",
+			"##########",
+			"#__###____",
+			"___###____"
+		]
+	],
+	"code": "paxelvanilla:paxelhead-old-{metal}",
+	"output": { "type": "item", "code": "paxelvanilla:paxelhead-{metal}", "quantity": 1  }
+}

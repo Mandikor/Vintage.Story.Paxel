@@ -1,0 +1,112 @@
+[
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,R_O",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoe-granite" },
+      "A": { "type": "item", "code": "game:axe-granite" },
+      "S": { "type": "item", "code": "game:shovel-granite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 1,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-granite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RTO",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoehead-granite" },
+      "A": { "type": "item", "code": "game:axehead-granite" },
+      "S": { "type": "item", "code": "game:shovelhead-granite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 },
+      "T": { "type": "item", "code": "game:stick", "quantity": 3 },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 2,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-granite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "_P_,_SO",
+    "ingredients": {
+      "P": { "type": "item", "code": "paxelvanilla:paxelhead-granite" },
+      "S": { "type": "item", "code": "game:stick", "quantity": 3 },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 3,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-granite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RTO",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoe-granite" },
+      "A": { "type": "item", "code": "game:axe-bone-granite" },
+      "S": { "type": "item", "code": "game:shovel-granite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 },
+      "T": { "type": "item", "code": "game:bone", "quantity": 2, "returnedStack": { "type": "item", "code": "game:stick", "quantity": 2 } },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 1,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-granite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RTO",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoehead-granite" },
+      "A": { "type": "item", "code": "game:axehead-granite" },
+      "S": { "type": "item", "code": "game:shovelhead-granite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 },
+      "T": { "type": "item", "code": "game:bone", "quantity": 3 },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 2,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-granite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "_P_,_SO",
+    "ingredients": {
+      "P": { "type": "item", "code": "paxelvanilla:paxelhead-granite" },
+      "S": { "type": "item", "code": "game:bone", "quantity": 3 },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 3,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-granite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "AS,RP",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoehead-granite" },
+      "A": { "type": "item", "code": "game:axehead-granite" },
+      "S": { "type": "item", "code": "game:shovelhead-granite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 }
+    },
+    "width": 2,
+    "height": 2,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxelhead-granite", "quantity": 1 }
+  }
+]
+

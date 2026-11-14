@@ -1,0 +1,44 @@
+{
+	"code": "moldframe",
+
+  "class": "Block",
+
+	"behaviors": [
+		{ "name": "Lockable" },
+		{ "name": "UnstableFalling" }
+	],
+
+	"variantgroups": [
+		{ "code": "metal", "states": ["copper", "tinbronze", "bismuthbronze", "blackbronze", "iron", "meteoriciron", "steel"] },
+		{ "code": "color", "states": ["blue", "black", "brown", "cream", "earthyorange", "fire", "gray", "orange", "red", "tan"] },
+		{ "code": "type", "states": ["mold0", "mold1", "mold2", "mold3", "mold4"] }
+	],
+
+	"shape": { "base": "paxelvanilla:block/metal/moldframe/{type}" },
+
+	"textures": {
+		"inside": { "base": "game:block/clay/hardened/{color}" },
+		"Core": { "base": "game:block/clay/hardened/{color}" },
+		"copper4": {"base": "game:block/metal/sheet-plain/{metal}4" },
+		"copper1": {"base": "game:block/metal/sheet/{metal}1" },
+		"plain1": {"base": "game:block/wood/carved/acacia/normal/plain1" }
+	},
+
+	"creativeinventory": { "paxelvanilla": ["*-mold0", "*-mold4"] },
+
+	"drawtype": "json",
+
+	"blockmaterial": "Metal",
+
+	"sidesolid": { "all": false },
+
+	"sideopaque": { "all": false },
+
+	"resistance": 3,
+
+	"lightAbsorption": 0,
+
+	"collisionSelectionBox": { "x1": 0.0625, "y1": 0, "z1": 0.0625, "x2": 0.9375, "y2": 1, "z2": 0.9375 },
+
+	"sounds": { "hit": "game:block/chandelier-hit", "break": "game:block/chandelier-break" }
+}

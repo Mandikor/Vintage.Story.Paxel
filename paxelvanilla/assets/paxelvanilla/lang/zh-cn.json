@@ -1,0 +1,151 @@
+{
+  // === Tab Name for Creative Mode ===
+  "game:tabname-paxelvanilla": "多用工具 (原味)",
+
+
+  // === Toolmode descriptions ===
+
+  "paxelvanilla:heldhelp-settoolmode": "Change tool mode",
+
+  "paxelvanilla:pickaxe": "鎬模式",
+  "paxelvanilla:axe": "斧頭模式",
+  "paxelvanilla:shovel": "鏟子模式",
+
+
+  // === Block descriptions ===
+
+  // Claymold
+  "paxelvanilla:block-toolmold-blue-raw-paxel": "生蓝陶帕克塞尔模具",
+  "paxelvanilla:block-toolmold-fire-raw-paxel": "生火泥帕克塞尔模具",
+  "paxelvanilla:block-toolmold-red-raw-paxel": "生红陶帕克塞尔模具",
+
+  "paxelvanilla:block-toolmold-blue-fired-paxel": "深棕色陶瓷帕克尔模具",
+  "paxelvanilla:block-toolmold-black-fired-paxel": "黑色陶瓷帕克尔模具",
+  "paxelvanilla:block-toolmold-brown-fired-paxel": "棕色陶瓷帕克尔模具",
+  "paxelvanilla:block-toolmold-cream-fired-paxel": "奶油色陶瓷帕克尔模具",
+  "paxelvanilla:block-toolmold-fire-fired-paxel": "耐火陶土帕克尔模具",
+  "paxelvanilla:block-toolmold-gray-fired-paxel": "灰色陶瓷帕克尔模具",
+  "paxelvanilla:block-toolmold-orange-fired-paxel": "橙色陶瓷帕克尔模具",
+  "paxelvanilla:block-toolmold-red-fired-paxel": "红色陶瓷帕克尔模具",
+  "paxelvanilla:block-toolmold-tan-fired-paxel": "棕色陶瓷帕克尔模具",
+  "paxelvanilla:block-toolmold-earthyorange-fired-paxel": "Earthyorange ceramic paxel mold",
+
+  "paxelvanilla:blockcraftdesc-toolmold-*-raw-paxel": "直接从熔融金属中创造帕克尔人。",
+
+  "paxelvanilla:block-handbooktext-toolmold-fire-fired-paxel": "<strong>Note:<\/strong>Only this fireclay mold can be used permanently.<br><br><strong>Caution:<\/strong> Getting a mold with molten metal in it wet will cause the mold to shatter, and you will lose some of the metal.",
+  "paxelvanilla:block-handbooktext-toolmold-*-fired-paxel": "<strong>Note:<\/strong>Paxel molds are single-use molds. You will have to break the mold to remove the paxelhead.<br><br><strong>Caution:<\/strong> Getting a mold with molten metal in it wet will cause the mold to shatter, and you will lose some of the metal.",
+
+
+  // === Item descriptions ===
+
+  // Vanilla Stone Paxels
+  "paxelvanilla:item-paxelhead-andesite": "多用工具头 (安山岩)",
+  "paxelvanilla:item-paxelhead-basalt": "多用工具头 (玄武岩)",
+  "paxelvanilla:item-paxelhead-chert": "多用工具头 (角岩)",
+  "paxelvanilla:item-paxelhead-flint": "多用工具头 (燧石)",
+  "paxelvanilla:item-paxelhead-granite": "多用工具头 (花岗岩)",
+  "paxelvanilla:item-paxelhead-obsidian": "多用工具头 (黑曜石)",
+  "paxelvanilla:item-paxelhead-peridotite": "多用工具头 (橄榄岩)",
+
+  "paxelvanilla:item-paxel-andesite-mp": "多用工具 (安山岩) - 鎬模式",
+  "paxelvanilla:item-paxel-basalt-mp": "多用工具 (玄武岩) - 鎬模式",
+  "paxelvanilla:item-paxel-chert-mp": "多用工具 (角岩) - 鎬模式",
+  "paxelvanilla:item-paxel-flint-mp": "多用工具 (燧石) - 鎬模式",
+  "paxelvanilla:item-paxel-granite-mp": "多用工具 (花岗岩) - 鎬模式",
+  "paxelvanilla:item-paxel-obsidian-mp": "多用工具 (黑曜石) - 鎬模式",
+  "paxelvanilla:item-paxel-peridotite-mp": "多用工具 (橄榄岩) - 鎬模式",
+
+  "paxelvanilla:item-paxel-bone-andesite-mp": "多用工具 (安山岩, 骨头) - 鎬模式",
+  "paxelvanilla:item-paxel-bone-basalt-mp": "多用工具 (玄武岩, 骨头) - 鎬模式",
+  "paxelvanilla:item-paxel-bone-chert-mp": "多用工具 (角岩, 骨头) - 鎬模式",
+  "paxelvanilla:item-paxel-bone-flint-mp": "多用工具 (燧石, 骨头) - 鎬模式",
+  "paxelvanilla:item-paxel-bone-granite-mp": "多用工具 (花岗岩, 骨头) - 鎬模式",
+  "paxelvanilla:item-paxel-bone-obsidian-mp": "多用工具 (黑曜石, 骨头) - 鎬模式",
+  "paxelvanilla:item-paxel-bone-peridotite-mp": "多用工具 (橄榄岩, 骨头) - 鎬模式",
+
+  "paxelvanilla:item-paxel-andesite-ma": "多用工具 (安山岩) - 斧頭模式",
+  "paxelvanilla:item-paxel-basalt-ma": "多用工具 (玄武岩) - 斧頭模式",
+  "paxelvanilla:item-paxel-chert-ma": "多用工具 (角岩) - 斧頭模式",
+  "paxelvanilla:item-paxel-flint-ma": "多用工具 (燧石) - 斧頭模式",
+  "paxelvanilla:item-paxel-granite-ma": "多用工具 (花岗岩) - 斧頭模式",
+  "paxelvanilla:item-paxel-obsidian-ma": "多用工具 (黑曜石) - 斧頭模式",
+  "paxelvanilla:item-paxel-peridotite-ma": "多用工具 (橄榄岩) - 斧頭模式",
+
+  "paxelvanilla:item-paxel-bone-andesite-ma": "多用工具 (安山岩, 骨头) - 斧頭模式",
+  "paxelvanilla:item-paxel-bone-basalt-ma": "多用工具 (玄武岩, 骨头) - 斧頭模式",
+  "paxelvanilla:item-paxel-bone-chert-ma": "多用工具 (角岩, 骨头) - 斧頭模式",
+  "paxelvanilla:item-paxel-bone-flint-ma": "多用工具 (燧石, 骨头) - 斧頭模式",
+  "paxelvanilla:item-paxel-bone-granite-ma": "多用工具 (花岗岩, 骨头) - 斧頭模式",
+  "paxelvanilla:item-paxel-bone-obsidian-ma": "多用工具 (黑曜石, 骨头) - 斧頭模式",
+  "paxelvanilla:item-paxel-bone-peridotite-ma": "多用工具 (橄榄岩, 骨头) - 斧頭模式",
+
+  "paxelvanilla:item-paxel-andesite-ms": "多用工具 (安山岩) - 鏟子模式",
+  "paxelvanilla:item-paxel-basalt-ms": "多用工具 (玄武岩) - 鏟子模式",
+  "paxelvanilla:item-paxel-chert-ms": "多用工具 (角岩) - 鏟子模式",
+  "paxelvanilla:item-paxel-flint-ms": "多用工具 (燧石) - 鏟子模式",
+  "paxelvanilla:item-paxel-granite-ms": "多用工具 (花岗岩) - 鏟子模式",
+  "paxelvanilla:item-paxel-obsidian-ms": "多用工具 (黑曜石) - 鏟子模式",
+  "paxelvanilla:item-paxel-peridotite-ms": "多用工具 (橄榄岩) - 鏟子模式",
+
+  "paxelvanilla:item-paxel-bone-andesite-ms": "多用工具 (安山岩, 骨头) - 鏟子模式",
+  "paxelvanilla:item-paxel-bone-basalt-ms": "多用工具 (玄武岩, 骨头) - 鏟子模式",
+  "paxelvanilla:item-paxel-bone-chert-ms": "多用工具 (角岩, 骨头) - 鏟子模式",
+  "paxelvanilla:item-paxel-bone-flint-ms": "多用工具 (燧石, 骨头) - 鏟子模式",
+  "paxelvanilla:item-paxel-bone-granite-ms": "多用工具 (花岗岩, 骨头) - 鏟子模式",
+  "paxelvanilla:item-paxel-bone-obsidian-ms": "多用工具 (黑曜石, 骨头) - 鏟子模式",
+  "paxelvanilla:item-paxel-bone-peridotite-ms": "多用工具 (橄榄岩, 骨头) - 鏟子模式",
+
+  // Vanilla Metal Paxels
+  "paxelvanilla:item-paxelhead-copper": "多用工具头 (铜)",
+  "paxelvanilla:item-paxelhead-tinbronze": "多用工具头 (锡铜)",
+  "paxelvanilla:item-paxelhead-bismuthbronze": "多用工具头 (铋铜)",
+  "paxelvanilla:item-paxelhead-blackbronze": "多用工具头 (黑铜)",
+  "paxelvanilla:item-paxelhead-gold": "多用工具头 (金)",
+  "paxelvanilla:item-paxelhead-silver": "多用工具头 (银)",
+  "paxelvanilla:item-paxelhead-iron": "多用工具头 (铁)",
+  "paxelvanilla:item-paxelhead-meteoriciron": "多用工具头 (陨铁)",
+  "paxelvanilla:item-paxelhead-steel": "多用工具头 (钢)",
+
+  "paxelvanilla:item-paxel-copper-mp": "多用工具 (铜) - 鎬模式",
+  "paxelvanilla:item-paxel-tinbronze-mp": "多用工具 (锡铜) - 鎬模式",
+  "paxelvanilla:item-paxel-bismuthbronze-mp": "多用工具 (铋铜) - 鎬模式",
+  "paxelvanilla:item-paxel-blackbronze-mp": "多用工具 (黑铜) - 鎬模式",
+  "paxelvanilla:item-paxel-gold-mp": "多用工具 (金) - 鎬模式",
+  "paxelvanilla:item-paxel-silver-mp": "多用工具 (银) - 鎬模式",
+  "paxelvanilla:item-paxel-iron-mp": "多用工具 (铁) - 鎬模式",
+  "paxelvanilla:item-paxel-meteoriciron-mp": "多用工具 (陨铁) - 鎬模式",
+  "paxelvanilla:item-paxel-steel-mp": "多用工具 (钢) - 鎬模式",
+
+  "paxelvanilla:item-paxel-copper-ma": "多用工具 (铜) - 斧頭模式",
+  "paxelvanilla:item-paxel-tinbronze-ma": "多用工具 (锡铜) - 斧頭模式",
+  "paxelvanilla:item-paxel-bismuthbronze-ma": "多用工具 (铋铜) - 斧頭模式",
+  "paxelvanilla:item-paxel-blackbronze-ma": "多用工具 (黑铜) - 斧頭模式",
+  "paxelvanilla:item-paxel-gold-ma": "多用工具 (金) - 斧頭模式",
+  "paxelvanilla:item-paxel-silver-ma": "多用工具 (银) - 斧頭模式",
+  "paxelvanilla:item-paxel-iron-ma": "多用工具 (铁) - 斧頭模式",
+  "paxelvanilla:item-paxel-meteoriciron-ma": "多用工具 (陨铁) - 斧頭模式",
+  "paxelvanilla:item-paxel-steel-ma": "多用工具 (钢) - 斧頭模式",
+
+  "paxelvanilla:item-paxel-copper-ms": "多用工具 (铜) - 鏟子模式",
+  "paxelvanilla:item-paxel-tinbronze-ms": "多用工具 (锡铜) - 鏟子模式",
+  "paxelvanilla:item-paxel-bismuthbronze-ms": "多用工具 (铋铜) - 鏟子模式",
+  "paxelvanilla:item-paxel-blackbronze-ms": "多用工具 (黑铜) - 鏟子模式",
+  "paxelvanilla:item-paxel-gold-ms": "多用工具 (金) - 鏟子模式",
+  "paxelvanilla:item-paxel-silver-ms": "多用工具 (银) - 鏟子模式",
+  "paxelvanilla:item-paxel-iron-ms": "多用工具 (铁) - 鏟子模式",
+  "paxelvanilla:item-paxel-meteoriciron-ms": "多用工具 (陨铁) - 鏟子模式",
+  "paxelvanilla:item-paxel-steel-ms": "多用工具 (钢) - 鏟子模式",
+
+  // Schematics
+  "paxelvanilla:item-schematic-paxel": "Paxel Schematic",
+  "paxelvanilla:item-rolled-schematic-paxel": "Paxel Schematic Scroll",
+
+
+  // === Handbook Descriptions ===
+  "paxelvanilla:paxelhead-handbook-title": "",
+  "paxelvanilla:paxelhead-handbook-text": "",
+
+  "paxelvanilla:paxel-handbook-title": "",
+  "paxelvanilla:paxel-handbook-text": ""
+
+}

@@ -1,0 +1,223 @@
+{
+  "code": "paxelhead",
+
+  "heldTpUseAnimation": "interactstatic",
+
+  "maxstacksize": 4,
+
+  "creativeinventory": { "general": [ "*" ], "items": [ "*" ], "paxelvanilla": [ "*" ] },
+
+	"behaviorsByType": {
+		"*-iron": [
+			{ "name": "Quenchable", "properties": { "metalVariantgroupCode": "material" } },
+			{ "name": "GroundStorable", "properties": { "layout": "Quadrants", "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1 } } }
+		],
+		"*-meteoriciron": [
+			{ "name": "Quenchable", "properties": { "metalVariantgroupCode": "material" } },
+			{ "name": "GroundStorable", "properties": { "layout": "Quadrants", "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1 } } }
+		],
+		"*-steel": [
+			{ "name": "Quenchable", "properties": { "metalVariantgroupCode": "material" } },
+			{ "name": "GroundStorable", "properties": { "layout": "Quadrants", "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1 } } }		
+		],
+		"*": [
+			{ "name": "GroundStorable", "properties": { "layout": "Quadrants", "collisionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1 } } }		
+		]
+	},
+
+  "variantgroups": [
+    { "code": "material", "states": [ "andesite", "basalt", "chert", "flint", "granite", "obsidian", "peridotite", "copper", "tinbronze", "bismuthbronze", "blackbronze", "gold", "silver", "iron", "meteoriciron", "steel" ] }
+  ],
+
+  "texturesByType": {
+    "@paxelhead-(andesite|basalt|chert|granite|obsidian|peridotite)": {
+      "material": { "base": "game:block/stone/rock/{material}1" },
+      "resin": { "base": "game:block/resin" }
+    },
+    "paxelhead-flint": {
+      "material": { "base": "game:block/stone/{material}" },
+      "resin": { "base": "game:block/resin" }
+    },
+    "*": {
+      "material": { "base": "game:block/metal/ingot/{material}" },
+      "string": { "base": "game:block/transparent" }
+    }
+  },
+
+  "attributes": {
+
+    "handbook": {
+      "groupBy": [ "paxelhead-*" ]
+    },
+
+    "helvehammerworkableByType": {
+      "@paxelhead-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver|iron|meteoriciron|steel)": true,
+      "*": false
+    },
+
+		"forgableByType": {
+			"@paxelhead-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver|iron|meteoriciron|steel)": true,
+			"*": false
+		},
+
+		"inForgeTransform": {
+			"translation": { "x": 0.07, "y": -0.8, "z": 0.2 },
+			"rotation": { "x": 7, "y": -87, "z": -164 },
+			"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+			"scale": 0.8
+		},
+
+		"onTongTransformByType": {
+			"@paxelhead-(copper|bismuthbronze|tinbronze|blackbronze)": { 
+				"translation": { "x": -1.36, "y": -0.21, "z": -0.78 },
+				"rotation": { "x": 108, "y": -28, "z": 80 },
+				"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+			  "scale": 0.65
+			},
+			"@paxelhead-(gold|silver|iron|meteoriciron|steel)": { 
+				"translation": { "x": -1.36, "y": -0.21, "z": -0.78 },
+				"rotation": { "x": 108, "y": -28, "z": 80 },
+				"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+  			"scale": 0.65
+			},
+			"*": {
+				"translation": { "x": -1.36, "y": -0.27, "z": -0.71 },
+				"rotation": { "x": 108, "y": 0, "z": 78 },
+				"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+			  "scale": 0.7
+			}
+		},
+
+		"onMetalTongTransformByType": {
+			"@paxelhead-(copper|bismuthbronze|tinbronze|blackbronze)": { 
+				"translation": { "x": -1.63, "y": -0.245, "z": -0.91 },
+				"rotation": { "x": 0, "y": 99, "z": 6 },
+				"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+  			"scale": 0.65
+			},
+			"@paxelhead-(gold|silver|iron|meteoriciron|steel)": { 
+				"translation": { "x": -1.63, "y": -0.245, "z": -0.91 },
+				"rotation": { "x": 0, "y": 99, "z": 6 },
+				"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+  			"scale": 0.65
+			},
+			"*": {
+				"translation": { "x": -1.5, "y": -0.22, "z": -0.85 },
+				"rotation": { "x": 0, "y": 99, "z": 6 },
+				"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+  			"scale": 0.7
+			}
+		},
+
+		"groundStorageTransformByType": {
+			"@*-(copper|tinbronze|bismuthbronze|blackbronze)": {
+				"translation": { "x": 0.03, "y": -0.055, "z": 0 },
+				"rotation": { "x": 0, "y": -22, "z": -3 },
+				"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+        "scale": 0.9
+			},
+			"@*-(gold|silver|iron|meteoriciron|steel)": {
+				"translation": { "x": 0.03, "y": -0.055, "z": 0 },
+				"rotation": { "x": 0, "y": -22, "z": -3 },
+				"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+        "scale": 0.9
+			},
+			"*": {
+				"translation": { "x": 0.03, "y": -0.055, "z": 0 },
+				"rotation": { "x": 0, "y": -22, "z": -3 },
+				"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+        "scale": 0.9
+			}
+		},
+
+    "displayable": {
+      "shelf": {
+        "sizeByType": {
+          "@*-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver|iron|meteoriciron|steel)": { "width": 8, "height": 1.5, "length": 6 },
+          "*": { "width": 7, "height": 1.5, "length": 6 }
+        },
+        "transformByType": {
+          "@*-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver|iron|meteoriciron|steel)": {
+            "translation": { "x": -0.05, "y": 0, "z": -0.01 },
+            "rotation": { "x": 0, "y": 90, "z": 0 },
+			      "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+            "scale": 0.8
+          },
+          "*": {
+            "translation": { "x": -0.05, "y": 0, "z": -0.01 },
+            "rotation": { "x": 0, "y": 90, "z": 0 },
+            "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+            "scale": 0.8
+          }
+        }
+      }
+    },
+
+    "shelvable": "SingleCenter",
+
+    "onshelfTransform": {
+      "translation": { "x": 0, "y": 0, "z": 0.2 },
+      "rotation": { "x": 0, "y": 92, "z": 0 },
+		  "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+      "scale": 0.9
+    }
+  },
+
+  "shapeByType": {
+    "*-copper": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "*-tinbronze": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "*-bismuthbronze": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "*-blackbronze": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "*-silver": { "base": "paxelvanilla:item/tool/paxelhead-shiny" },
+    "*-gold": { "base": "paxelvanilla:item/tool/paxelhead-shiny" },
+    "*-iron": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "*-meteoriciron": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "*-steel": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "*-obsidian": { "base": "paxelvanilla:item/tool/paxelhead-stone-shiny" },
+    "*": { "base": "paxelvanilla:item/tool/paxelhead-stone" }
+  },
+
+  "guiTransformByType": {
+    "@*-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver|iron|meteoriciron|steel)": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -45, "y": 50, "z": 0 },
+      "origin": { "x": 0.45, "y": 0, "z": 0.53 },
+      "scale": 2.6
+    },
+    "*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -45, "y": 50, "z": 0 },
+      "origin": { "x": 0.97, "y": 0, "z": 0.53 },
+      "scale": 2.8
+    }
+  },
+  "groundTransformByType": {
+    "@*-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver|iron|meteoriciron|steel)": {
+      "translation": { "x": 0, "y": 0.37, "z": 0 },
+      "rotation": { "x": 0, "y": -45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+      "scale": 3.6
+    },
+    "*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": 0, "y": 120, "z": 0 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+      "scale": 3.6
+    }
+  },
+
+  "tpHandTransformByType": {
+    "@*-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver|iron|meteoriciron|steel)": {
+      "translation": { "x": -1.04, "y": -0.48, "z": -0.32 },
+      "rotation": { "x": 60, "y": 5, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+      "scale": 0.7
+    },
+    "*": {
+      "translation": { "x": -1.02, "y": -0.48, "z": -0.32 },
+      "rotation": { "x": 60, "y": 5, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+      "scale": 0.7
+    }
+  }
+}

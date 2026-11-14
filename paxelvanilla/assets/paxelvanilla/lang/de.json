@@ -1,0 +1,151 @@
+{
+  // === Tab Name for Creative Mode ===
+  "game:tabname-paxelvanilla": "Paxel (vanilla)",
+
+
+  // === Toolmode descriptions ===
+
+  "paxelvanilla:heldhelp-settoolmode": "Werkzeug-Modus wechseln",
+
+  "paxelvanilla:pickaxe": "Spitzhacken Modus",
+  "paxelvanilla:axe": "Axt Modus",
+  "paxelvanilla:shovel": "Schaufel Modus",
+
+
+  // === Block descriptions ===
+
+  // Claymold
+  "paxelvanilla:block-toolmold-blue-raw-paxel": "Rohe blaue Paxelform",
+  "paxelvanilla:block-toolmold-fire-raw-paxel": "Rohe Schamott-Paxelform",
+  "paxelvanilla:block-toolmold-red-raw-paxel": "Rohe rote Paxelform",
+
+  "paxelvanilla:block-toolmold-blue-fired-paxel": "Dunkelbraune Paxelform",
+  "paxelvanilla:block-toolmold-black-fired-paxel": "Schwarze Paxelform",
+  "paxelvanilla:block-toolmold-brown-fired-paxel": "Braune Paxelform",
+  "paxelvanilla:block-toolmold-cream-fired-paxel": "Cremefarbene Paxelform",
+  "paxelvanilla:block-toolmold-fire-fired-paxel": "Schamott Paxelform",
+  "paxelvanilla:block-toolmold-gray-fired-paxel": "Graue Paxelform",
+  "paxelvanilla:block-toolmold-orange-fired-paxel": "Orange Paxelform",
+  "paxelvanilla:block-toolmold-red-fired-paxel": "Rote Paxelform",
+  "paxelvanilla:block-toolmold-tan-fired-paxel": "Hellbraune Paxelform",
+  "paxelvanilla:block-toolmold-earthyorange-fired-paxel": "Erdig-orange Paxelform",
+
+  "paxelvanilla:blockcraftdesc-toolmold-*-raw-paxel": "Um Paxelköpfe direkt aus geschmolzenem Metall herzustellen",
+
+  "paxelvanilla:block-handbooktext-toolmold-fire-fired-paxel": "<strong>Note:<\/strong>Nur diese Schamott-Paxelform kann dauerhaft verwendet werden.<br><br><strong>Achtung:<\/strong> Wenn eine Form mit geschmolzenem Metall nass wird, zerbricht sie und ein Teil des Metalls geht verloren.",
+  "paxelvanilla:block-handbooktext-toolmold-*-fired-paxel": "<strong>Hinweis:<\/strong>Paxelformen können nur einmal verwendet werden. Du musst die Form zerbrechen, um den Paxelkopf zu entfernen.<br><br><strong>Achtung:<\/strong> Wenn eine Form mit geschmolzenem Metall nass wird, zerbricht sie und ein Teil des Metalls geht verloren.",
+
+
+  // === Item descriptions ===
+
+  // Vanilla Stone Paxels
+  "paxelvanilla:item-paxelhead-andesite": "Paxelkopf (Andesit)",
+  "paxelvanilla:item-paxelhead-basalt": "Paxelkopf (Basalt)",
+  "paxelvanilla:item-paxelhead-chert": "Paxelkopf (Hornstein)",
+  "paxelvanilla:item-paxelhead-flint": "Paxelkopf (Feuerstein)",
+  "paxelvanilla:item-paxelhead-granite": "Paxelkopf (Granit)",
+  "paxelvanilla:item-paxelhead-obsidian": "Paxelkopf (Obsidian)",
+  "paxelvanilla:item-paxelhead-peridotite": "Paxelkopf (Peridotit)",
+
+  "paxelvanilla:item-paxel-andesite-mp": "Paxel (Andesit) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-basalt-mp": "Paxel (Basalt) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-chert-mp": "Paxel (Hornstein) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-flint-mp": "Paxel (Feuerstein) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-granite-mp": "Paxel (Granit) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-obsidian-mp": "Paxel (Obsidian) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-peridotite-mp": "Paxel (Peridotit) - Spitzhacken Modus",
+
+  "paxelvanilla:item-paxel-bone-andesite-mp": "Paxel (Andesit, Knochen) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-bone-basalt-mp": "Paxel (Basalt, Knochen) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-bone-chert-mp": "Paxel (Hornstein, Knochen) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-bone-flint-mp": "Paxel (Feuerstein, Knochen) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-bone-granite-mp": "Paxel (Granit, Knochen) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-bone-obsidian-mp": "Paxel (Obsidian, Knochen) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-bone-peridotite-mp": "Paxel (Peridotit, Knochen) - Spitzhacken Modus",
+
+  "paxelvanilla:item-paxel-andesite-ma": "Paxel (Andesit) - Axt Modus",
+  "paxelvanilla:item-paxel-basalt-ma": "Paxel (Basalt) - Axt Modus",
+  "paxelvanilla:item-paxel-chert-ma": "Paxel (Hornstein) - Axt Modus",
+  "paxelvanilla:item-paxel-flint-ma": "Paxel (Feuerstein) - Axt Modus",
+  "paxelvanilla:item-paxel-granite-ma": "Paxel (Granit) - Axt Modus",
+  "paxelvanilla:item-paxel-obsidian-ma": "Paxel (Obsidian) - Axt Modus",
+  "paxelvanilla:item-paxel-peridotite-ma": "Paxel (Peridotit) - Axt Modus",
+
+  "paxelvanilla:item-paxel-bone-andesite-ma": "Paxel (Andesit, Knochen) - Axt Modus",
+  "paxelvanilla:item-paxel-bone-basalt-ma": "Paxel (Basalt, Knochen) - Axt Modus",
+  "paxelvanilla:item-paxel-bone-chert-ma": "Paxel (Hornstein, Knochen) - Axt Modus",
+  "paxelvanilla:item-paxel-bone-flint-ma": "Paxel (Feuerstein, Knochen) - Axt Modus",
+  "paxelvanilla:item-paxel-bone-granite-ma": "Paxel (Granit, Knochen) - Axt Modus",
+  "paxelvanilla:item-paxel-bone-obsidian-ma": "Paxel (Obsidian, Knochen) - Axt Modus",
+  "paxelvanilla:item-paxel-bone-peridotite-ma": "Paxel (Peridotit, Knochen) - Axt Modus",
+
+  "paxelvanilla:item-paxel-andesite-ms": "Paxel (Andesit) - Schaufel Modus",
+  "paxelvanilla:item-paxel-basalt-ms": "Paxel (Basalt) - Schaufel Modus",
+  "paxelvanilla:item-paxel-chert-ms": "Paxel (Hornstein) - Schaufel Modus",
+  "paxelvanilla:item-paxel-flint-ms": "Paxel (Feuerstein) - Schaufel Modus",
+  "paxelvanilla:item-paxel-granite-ms": "Paxel (Granit) - Schaufel Modus",
+  "paxelvanilla:item-paxel-obsidian-ms": "Paxel (Obsidian) - Schaufel Modus",
+  "paxelvanilla:item-paxel-peridotite-ms": "Paxel (Peridotit) - Schaufel Modus",
+
+  "paxelvanilla:item-paxel-bone-andesite-ms": "Paxel (Andesite, Knochen) - Schaufel Modus",
+  "paxelvanilla:item-paxel-bone-basalt-ms": "Paxel (Basalt, Knochen) - Schaufel Modus",
+  "paxelvanilla:item-paxel-bone-chert-ms": "Paxel (Hornstein, Knochen) - Schaufel Modus",
+  "paxelvanilla:item-paxel-bone-flint-ms": "Paxel (Feuerstein, Knochen) - Schaufel Modus",
+  "paxelvanilla:item-paxel-bone-granite-ms": "Paxel (Granit, Knochen) - Schaufel Modus",
+  "paxelvanilla:item-paxel-bone-obsidian-ms": "Paxel (Obsidian, Knochen) - Schaufel Modus",
+  "paxelvanilla:item-paxel-bone-peridotite-ms": "Paxel (Peridotit, Knochen) - Schaufel Modus",
+
+  // Vanilla Metal Paxels
+  "paxelvanilla:item-paxelhead-copper": "Paxelkopf (Kupfer)",
+  "paxelvanilla:item-paxelhead-tinbronze": "Paxelkopf (Zinnbronze)",
+  "paxelvanilla:item-paxelhead-bismuthbronze": "Paxelkopf (Wismutbronze)",
+  "paxelvanilla:item-paxelhead-blackbronze": "Paxelkopf (Schwarzbronze)",
+  "paxelvanilla:item-paxelhead-gold": "Paxelkopf (Gold)",
+  "paxelvanilla:item-paxelhead-silver": "Paxelkopf (Silber)",
+  "paxelvanilla:item-paxelhead-iron": "Paxelkopf (Eisen)",
+  "paxelvanilla:item-paxelhead-meteoriciron": "Paxelkopf (Meteoreisen)",
+  "paxelvanilla:item-paxelhead-steel": "Paxelkopf (Stahl)",
+
+  "paxelvanilla:item-paxel-copper-mp": "Paxel (Kupfer) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-tinbronze-mp": "Paxel (Zinnbronze) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-bismuthbronze-mp": "Paxel (Wismutbronze) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-blackbronze-mp": "Paxel (Schwarzbronze) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-gold-mp": "Paxel (Gold) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-silver-mp": "Paxel (Silber) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-iron-mp": "Paxel (Eisen) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-meteoriciron-mp": "Paxel (Meteoreisen) - Spitzhacken Modus",
+  "paxelvanilla:item-paxel-steel-mp": "Paxel (Stahl) - Spitzhacken Modus",
+
+  "paxelvanilla:item-paxel-copper-ma": "Paxel (Kupfer) - Axt Modus",
+  "paxelvanilla:item-paxel-tinbronze-ma": "Paxel (Zinnbronze) - Axt Modus",
+  "paxelvanilla:item-paxel-bismuthbronze-ma": "Paxel (Wismutbronze) - Axt Modus",
+  "paxelvanilla:item-paxel-blackbronze-ma": "Paxel (Schwarzbronze) - Axt Modus",
+  "paxelvanilla:item-paxel-gold-ma": "Paxel (Gold) - Axt Modus",
+  "paxelvanilla:item-paxel-silver-ma": "Paxel (Silber) - Axt Modus",
+  "paxelvanilla:item-paxel-iron-ma": "Paxel (Eisen) - Axt Modus",
+  "paxelvanilla:item-paxel-meteoriciron-ma": "Paxel (Meteoreisen) - Axt Modus",
+  "paxelvanilla:item-paxel-steel-ma": "Paxel (Stahl) - Axt Modus",
+
+  "paxelvanilla:item-paxel-copper-ms": "Paxel (Kupfer) - Schaufel Modus",
+  "paxelvanilla:item-paxel-tinbronze-ms": "Paxel (Zinnbronze) - Schaufel Modus",
+  "paxelvanilla:item-paxel-bismuthbronze-ms": "Paxel (Wismutbronze) - Schaufel Modus",
+  "paxelvanilla:item-paxel-blackbronze-ms": "Paxel (Schwarzbronze) - Schaufel Modus",
+  "paxelvanilla:item-paxel-gold-ms": "Paxel (Gold) - Schaufel Modus",
+  "paxelvanilla:item-paxel-silver-ms": "Paxel (Silber) - Schaufel Modus",
+  "paxelvanilla:item-paxel-iron-ms": "Paxel (Eisen) - Schaufel Modus",
+  "paxelvanilla:item-paxel-meteoriciron-ms": "Paxel (Meteoreisen) - Schaufel Modus",
+  "paxelvanilla:item-paxel-steel-ms": "Paxel (Stahl) - Schaufel Modus",
+
+  // Schematics
+  "paxelvanilla:item-schematic-paxel": "Paxel Bauplan",
+  "paxelvanilla:item-rolled-schematic-paxel": "aufgerollter Paxel Bauplan",
+
+
+  // === Handbook Descriptions ===
+  "paxelvanilla:paxelhead-handbook-title": "",
+  "paxelvanilla:paxelhead-handbook-text": "",
+
+  "paxelvanilla:paxel-handbook-title": "",
+  "paxelvanilla:paxel-handbook-text": ""
+
+}

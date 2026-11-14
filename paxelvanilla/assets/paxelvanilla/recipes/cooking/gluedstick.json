@@ -1,0 +1,49 @@
+[
+	{
+		code: "glued-stick-hot",
+		perishableProps: {
+			type: "Harden",
+			freshHours: { avg: 4 },
+			transitionHours: { avg: 0.01 },
+			transitionRatio: 1,
+			transitionedStack: { type: "item", code: "glueportion-pitch-cold" }
+		},
+		shape: { base: "block/food/meal/liquid" },
+		ingredients: [
+			{ 
+				code: "stick", 
+				validStacks: [  { type: "item", code: "stick" } ],
+				minQuantity: 1,
+				maxQuantity: 1
+			},
+			{
+				code: "charcoal", 
+				validStacks: [ { type: "item", code: "powder-charcoal" } ],
+				minQuantity: 2,
+				maxQuantity: 2
+			}
+		],
+		cooksInto: { type: "Item", code: "glued-stick-hot", quantity: 100 }
+	},
+	{
+		code: "glued-stick-cold",
+		perishableProps: {
+			type: "Harden",
+			freshHours: { avg: 4 },
+			transitionHours: { avg: 0.01 },
+			transitionRatio: 1,
+			transitionedStack: { type: "item", code: "glued-stick-cold" }
+		},
+		shape: { base: "block/food/meal/liquid" },
+		ingredients: [
+			{ 
+				code: "hardenedglue", 
+				validStacks: [  { type: "item", code: "glueportion-pitch-cold" } ],
+				minQuantity: 1,
+				maxQuantity: 1,
+				portionSizeLitres: 1
+			}
+		],
+		cooksInto: { type: "Item", code: "glueportion-pitch-hot", quantity: 100 }
+	}
+]

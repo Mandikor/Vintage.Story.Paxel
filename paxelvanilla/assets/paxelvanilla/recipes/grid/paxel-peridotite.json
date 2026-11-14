@@ -1,0 +1,112 @@
+[
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,R_B",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoe-peridotite" },
+      "A": { "type": "item", "code": "game:axe-peridotite" },
+      "S": { "type": "item", "code": "game:shovel-peridotite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 },
+      "B": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 1,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-peridotite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RHB",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoehead-peridotite" },
+      "A": { "type": "item", "code": "game:axehead-peridotite" },
+      "S": { "type": "item", "code": "game:shovelhead-peridotite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 },
+      "H": { "type": "item", "code": "game:stick", "quantity": 3 },
+      "B": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 2,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-peridotite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "_P_,_HB",
+    "ingredients": {
+      "P": { "type": "item", "code": "paxelvanilla:paxelhead-peridotite" },
+      "H": { "type": "item", "code": "game:stick", "quantity": 3 },
+      "B": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 3,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-peridotite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RTO",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoe-peridotite" },
+      "A": { "type": "item", "code": "game:axe-bone-peridotite" },
+      "S": { "type": "item", "code": "game:shovel-peridotite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 },
+      "T": { "type": "item", "code": "game:bone", "quantity": 2, "returnedStack": { "type": "item", "code": "game:stick", "quantity": 2 } },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 1,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-peridotite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RTO",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoehead-peridotite" },
+      "A": { "type": "item", "code": "game:axehead-peridotite" },
+      "S": { "type": "item", "code": "game:shovelhead-peridotite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 },
+      "T": { "type": "item", "code": "game:bone", "quantity": 3 },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 2,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-peridotite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "_P_,_SO",
+    "ingredients": {
+      "P": { "type": "item", "code": "paxelvanilla:paxelhead-peridotite" },
+      "S": { "type": "item", "code": "game:bone", "quantity": 3 },
+      "O": { "type": "item", "code": "game:rope", "quantity": 4 }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 3,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-peridotite-mp", "quantity": 1 }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "AS,RP",
+    "ingredients": {
+      "P": { "type": "item", "code": "game:hoehead-peridotite" },
+      "A": { "type": "item", "code": "game:axehead-peridotite" },
+      "S": { "type": "item", "code": "game:shovelhead-peridotite" },
+      "R": { "type": "item", "code": "game:resin", "quantity": 2 }
+    },
+    "width": 2,
+    "height": 2,
+    "shapeless": false,
+    "output": { "type": "item", "code": "paxelvanilla:paxelhead-peridotite", "quantity": 1 }
+  }
+]
+
