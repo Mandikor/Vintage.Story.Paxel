@@ -66,7 +66,7 @@
 	"texturesbyType": {
 		"*": {
 			"map-blank": { "base": "paxelvanilla:item/paxel/map-blank"},
-			"schematic-glider": { "base": "paxelvanilla:item/paxel/schematic-paxel" }
+			"schematic-paxel": { "base": "paxelvanilla:item/paxel/schematic-paxel" }
 		}
 	},
 

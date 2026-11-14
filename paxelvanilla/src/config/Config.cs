@@ -45,34 +45,23 @@ namespace paxelvanilla.src.config
 
         public ConfigClient(ConfigClient previousConfig)
         {
-            // Recipe Enabled - Vanilla Stone Types
-            RecipeEnabled["andesite"] = previousConfig.RecipeEnabled["andesite"];
-            RecipeEnabled["basalt"] = previousConfig.RecipeEnabled["basalt"];
-            RecipeEnabled["chert"] = previousConfig.RecipeEnabled["chert"];
-            RecipeEnabled["granite"] = previousConfig.RecipeEnabled["granite"];
-            RecipeEnabled["peridotite"] = previousConfig.RecipeEnabled["peridotite"];
-            RecipeEnabled["flint"] = previousConfig.RecipeEnabled["flint"];
-            RecipeEnabled["obsidian"] = previousConfig.RecipeEnabled["obsidian"];
+            Merge(RecipeEnabled, previousConfig?.RecipeEnabled);
+            Merge(LootEnabled, previousConfig?.LootEnabled);
+            Merge(TraderEnabled, previousConfig?.TraderEnabled);
+        }
 
-            // Recipe Enabled - Vanilla Metal Types
-            RecipeEnabled["copper"] = previousConfig.RecipeEnabled["copper"];
-            RecipeEnabled["tinbronze"] = previousConfig.RecipeEnabled["tinbronze"];
-            RecipeEnabled["bismuthbronze"] = previousConfig.RecipeEnabled["bismuthbronze"];
-            RecipeEnabled["blackbronze"] = previousConfig.RecipeEnabled["blackbronze"];
-            RecipeEnabled["silver"] = previousConfig.RecipeEnabled["silver"];
-            RecipeEnabled["gold"] = previousConfig.RecipeEnabled["gold"];
-            RecipeEnabled["iron"] = previousConfig.RecipeEnabled["iron"];
-            RecipeEnabled["meteoriciron"] = previousConfig.RecipeEnabled["meteoriciron"];
-            RecipeEnabled["steel"] = previousConfig.RecipeEnabled["steel"];
+        // Takes over all values that exist in the previous config; missing keys keep their default value.
+        private static void Merge(Dictionary<string, bool> target, Dictionary<string, bool> previous)
+        {
+            if (previous == null) return;
 
-            // Loot Enabled
-            LootEnabled["crackedvessel"] = previousConfig.LootEnabled["crackedvessel"];
-            LootEnabled["ruins"] = previousConfig.LootEnabled["ruins"];
-
-            // Trader Enabled
-            TraderEnabled["survivalgoods"] = previousConfig.TraderEnabled["survivalgoods"];
-            TraderEnabled["buildmaterials"] = previousConfig.TraderEnabled["buildmaterials"];
-            TraderEnabled["treasurehunter"] = previousConfig.TraderEnabled["treasurehunter"];
+            foreach (string key in new List<string>(target.Keys))
+            {
+                if (previous.TryGetValue(key, out bool value))
+                {
+                    target[key] = value;
+                }
+            }
         }
     }
 }

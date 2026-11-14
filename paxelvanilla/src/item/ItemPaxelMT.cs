@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.CompilerServices;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -121,132 +120,63 @@ namespace paxelvanilla.src.item
 
         public override void SetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSel, int toolMode)
         {
-            //if (blockSel == null) return;
-
             try
             {
-                string text = slot.Itemstack.Collectible.Code.ToString();
-                string text2 = "";
-                string str = toolMode switch
+                string code = slot.Itemstack.Collectible.Code.ToString();
+                string mode = toolMode switch
                 {
                     0 => "mp",
                     1 => "ma",
                     2 => "ms",
                     _ => "mp",
                 };
+                string targetCode = code[..^3] + "-" + mode;
 
-                if (text.EndsWith("-mp"))
-                {
-                    string str2 = text[..^3];
-                    text2 = str2 + "-" + str;
-                }
-                else if (text.EndsWith("-ma"))
-                {
-                    string str3 = text[..^3];
-                    text2 = str3 + "-" + str;
-                }
-                else if (text.EndsWith("-ms"))
-                {
-                    string str4 = text[..^3];
-                    text2 = str4 + "-" + str;
-                }
-                else
-                {
-                    string str5 = text[..^3];
-                    text2 = str5 + "-" + str;
-                }
+                if (targetCode == code) return;
 
-                if (!string.IsNullOrEmpty(text2) && text != text2)
-                {
-                    CollectibleObject item = this.api.World.GetItem(new AssetLocation(text2));
+                CollectibleObject item = api.World.GetItem(new AssetLocation(targetCode))
+                    ?? api.World.GetItem(new AssetLocation("paxelvanilla:" + targetCode))
+                    ?? api.World.GetItem(new AssetLocation("game:" + targetCode));
 
-                    if (item == null)
+                if (item == null)
+                {
+                    ILogger logger = api.World.Logger;
+                    logger.Error($"ItemPaxel: Could not find item '{targetCode}' when switching tool mode!");
+                    logger.Error($"Current item code: {code}");
+                    logger.Error("Available items with 'paxel' in name:");
+                    foreach (Item availableItem in api.World.Items)
                     {
-                        item = this.api.World.GetItem(new AssetLocation("paxelvanilla:" + text2));
+                        string availableCode = availableItem.Code.ToString();
+                        if (availableCode.Contains("paxel")) logger.Error("  - " + availableCode);
                     }
-                    if (item == null)
-                    {
-                        item = this.api.World.GetItem(new AssetLocation("game:" + text2));
-                    }
-                    if (item == null)
-                    {
-                        this.api.World.Logger.Error("ItemPaxel: Could not find item '" + text2 + "' when switching tool mode!");
-                        this.api.World.Logger.Error("Current item code: " + text);
-                        this.api.World.Logger.Error("Available items with 'paxel' in name:");
-                        IList<Item> items = this.api.World.Items;
-                        foreach (Item item2 in items)
-                        {
-                            string text3 = item2.Code.ToString();
-                            bool flag7 = text3.Contains("paxel");
-                            if (flag7)
-                            {
-                                this.api.World.Logger.Error("  - " + text3);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        ItemStack itemStack = new ItemStack(item, 1);
-
-                        itemStack.StackSize = slot.Itemstack.StackSize;
-
-                        if (slot.Itemstack.Attributes != null)
-                        {
-                            itemStack.Attributes = slot.Itemstack.Attributes.Clone();
-                        }
-
-                        if (itemStack.Attributes == null)
-                        {
-                            itemStack.Attributes = new TreeAttribute();
-                        }
-
-                        itemStack.Attributes.SetInt("toolMode", toolMode);
-
-                        slot.Itemstack = itemStack;
-
-                        slot.MarkDirty();
-
-                        if ((byPlayer?.Entity) != null)
-                        {
-                            this.api.World.PlaySoundAt(new AssetLocation("game:sounds/player/build"), byPlayer.Entity, byPlayer, true, 16f, 1f);
-                        }
-
-                        ILogger logger = this.api.World.Logger;
-
-                        DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(31, 2);
-
-                        defaultInterpolatedStringHandler.AppendLiteral("ItemPaxel: Switched from ");
-
-                        defaultInterpolatedStringHandler.AppendFormatted(text);
-
-                        defaultInterpolatedStringHandler.AppendLiteral(" to ");
-
-                        defaultInterpolatedStringHandler.AppendFormatted<AssetLocation>(item.Code);
-
-                        logger.Event(defaultInterpolatedStringHandler.ToStringAndClear());
-                    }
+                    return;
                 }
-                else
+
+                ItemStack itemStack = new(item, 1);
+                itemStack.StackSize = slot.Itemstack.StackSize;
+
+                if (slot.Itemstack.Attributes != null)
                 {
-                    if (slot.Itemstack.Attributes == null)
-                    {
-                        slot.Itemstack.Attributes = new TreeAttribute();
-                    }
-
-                    slot.Itemstack.Attributes.SetInt("toolMode", toolMode);
+                    itemStack.Attributes = slot.Itemstack.Attributes.Clone();
                 }
+                if (itemStack.Attributes == null)
+                {
+                    itemStack.Attributes = new TreeAttribute();
+                }
+
+                slot.Itemstack = itemStack;
+                slot.MarkDirty();
+
+                if (byPlayer?.Entity != null)
+                {
+                    api.World.PlaySoundAt(new AssetLocation("game:sounds/player/build"), byPlayer.Entity, byPlayer, true, 16f, 1f);
+                }
+
+                api.World.Logger.Event($"ItemPaxel: Switched from {code} to {item.Code}");
             }
-            catch (Exception value)
+            catch (Exception exception)
             {
-                ILogger logger2 = this.api.World.Logger;
-
-                DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(31, 1);
-
-                defaultInterpolatedStringHandler.AppendLiteral("ItemPaxel.SetToolMode error: ");
-
-                defaultInterpolatedStringHandler.AppendFormatted<Exception>(value);
-
-                logger2.Error(defaultInterpolatedStringHandler.ToStringAndClear());
+                api.World.Logger.Error($"ItemPaxel.SetToolMode error: {exception}");
             }
         }
 
@@ -258,35 +188,6 @@ namespace paxelvanilla.src.item
                     MouseButton = EnumMouseButton.None
                 }
             }.Append(base.GetHeldInteractionHelp(itemSlot));
-
-        public override string GetHeldTpUseAnimation(ItemSlot activeHotbarSlot, Entity forEntity)
-        {
-            //if (api is ICoreClientAPI { World.Player.WorldData.CurrentGameMode: EnumGameMode.Creative }) return null;
-
-            return base.GetHeldTpUseAnimation(activeHotbarSlot, forEntity);
-        }
-
-        public override string GetHeldTpHitAnimation(ItemSlot slot, Entity byEntity)
-        {
-            //if (api is ICoreClientAPI { World.Player.WorldData.CurrentGameMode: EnumGameMode.Creative }) return null;
-
-            int toolMode = this.GetToolMode(slot, (byEntity is EntityPlayer entityPlayer) ? entityPlayer.Player : null, null);
-
-            if (((byEntity is EntityPlayer entityPlayer2) ? entityPlayer2.EntitySelection : null) != null)
-            {
-                string result = toolMode switch
-                {
-                    0 => "pickaxe",
-                    1 => "axehit",
-                    2 => "shoveldig",
-                    _ => "pickaxe",
-                };
-
-                return result;
-            }
-
-            return base.GetHeldTpHitAnimation(slot, byEntity);
-        }
 
         public override float OnBlockBreaking(IPlayer player, BlockSelection blockSel, ItemSlot itemSlot, float remainingResistance, float dt, int counter)
         {
@@ -552,17 +453,5 @@ namespace paxelvanilla.src.item
                 outqueue.Enqueue(new Vec4i(neibPos, nspreadIndex));
             }
         }
-    }
-
-    public enum EnumTreeFellingBehavior
-    {
-        NoChop,
-        Chop,
-        ChopSpreadVertical
-    }
-
-    public interface ICustomTreeFellingBehavior
-    {
-        EnumTreeFellingBehavior GetTreeFellingBehavior(BlockPos pos, Vec3i fromDir, int spreadIndex);
     }
 }

@@ -4,5 +4,6 @@
   { "op": "replace", "path": "/2/enabled", "value": false, "file": "paxelvanilla:recipes/grid/paxel-basalt.json", "condition": { "when": "Paxel.Recipe.Enabled.Basalt", "isValue": "false" }, "side": "server" },
   { "op": "replace", "path": "/3/enabled", "value": false, "file": "paxelvanilla:recipes/grid/paxel-basalt.json", "condition": { "when": "Paxel.Recipe.Enabled.Basalt", "isValue": "false" }, "side": "server" },
   { "op": "replace", "path": "/4/enabled", "value": false, "file": "paxelvanilla:recipes/grid/paxel-basalt.json", "condition": { "when": "Paxel.Recipe.Enabled.Basalt", "isValue": "false" }, "side": "server" },
-  { "op": "replace", "path": "/5/enabled", "value": false, "file": "paxelvanilla:recipes/grid/paxel-basalt.json", "condition": { "when": "Paxel.Recipe.Enabled.Basalt", "isValue": "false" }, "side": "server" }
+  { "op": "replace", "path": "/5/enabled", "value": false, "file": "paxelvanilla:recipes/grid/paxel-basalt.json", "condition": { "when": "Paxel.Recipe.Enabled.Basalt", "isValue": "false" }, "side": "server" },
+  { "op": "replace", "path": "/6/enabled", "value": false, "file": "paxelvanilla:recipes/grid/paxel-basalt.json", "condition": { "when": "Paxel.Recipe.Enabled.Basalt", "isValue": "false" }, "side": "server" }
 ]

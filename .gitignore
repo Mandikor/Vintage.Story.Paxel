@@ -672,4 +672,7 @@ fabric.properties
 ### VisualStudio Patch ###
 # Additional files built by Visual Studio
 
+# Unused code kept locally, not tracked by git
+/unused/
+
 # End of https://www.toptal.com/developers/gitignore/api/csharp,visualstudio,visualstudiocode,rider
