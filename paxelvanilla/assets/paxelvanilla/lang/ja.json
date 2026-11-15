@@ -8,15 +8,6 @@
   "game:tabname-paxelvanilla": "Paxel (vanilla)",
 
 
-  // === Toolmode descriptions ===
-
-  "paxelvanilla:heldhelp-settoolmode": "Change tool mode",
-
-  "paxelvanilla:pickaxe": "Pickaxe Mode",
-  "paxelvanilla:axe": "Axe Mode",
-  "paxelvanilla:shovel": "Shovel Mode",
-
-
   // === Block descriptions ===
 
   // Claymold
@@ -52,53 +43,21 @@
   "paxelvanilla:item-paxelhead-obsidian": "パクセルヘッド(黒曜石)",
   "paxelvanilla:item-paxelhead-peridotite": "パクセルヘッド(かんらん岩)",
 
-  "paxelvanilla:item-paxel-andesite-mp": "パクセル(安山岩) - つるはしモード",
-  "paxelvanilla:item-paxel-basalt-mp": "パクセル(玄武岩) - つるはしモード",
-  "paxelvanilla:item-paxel-chert-mp": "パクセル(チャート) - つるはしモード",
-  "paxelvanilla:item-paxel-flint-mp": "パクセル(火打石) - つるはしモード",
-  "paxelvanilla:item-paxel-granite-mp": "パクセル(花崗岩) - つるはしモード",
-  "paxelvanilla:item-paxel-obsidian-mp": "パクセル(黒曜石) - つるはしモード",
-  "paxelvanilla:item-paxel-peridotite-mp": "パクセル(かんらん岩) - つるはしモード",
+  "paxelvanilla:item-paxel-andesite": "パクセル(安山岩)",
+  "paxelvanilla:item-paxel-basalt": "パクセル(玄武岩)",
+  "paxelvanilla:item-paxel-chert": "パクセル(チャート)",
+  "paxelvanilla:item-paxel-flint": "パクセル(火打石)",
+  "paxelvanilla:item-paxel-granite": "パクセル(花崗岩)",
+  "paxelvanilla:item-paxel-obsidian": "パクセル(黒曜石)",
+  "paxelvanilla:item-paxel-peridotite": "パクセル(かんらん岩)",
 
-  "paxelvanilla:item-paxel-bone-andesite-mp": "パクセル(安山岩、骨) - つるはしモード",
-  "paxelvanilla:item-paxel-bone-basalt-mp": "パクセル(玄武岩、骨) - つるはしモード",
-  "paxelvanilla:item-paxel-bone-chert-mp": "パクセル(チャート、骨) - つるはしモード",
-  "paxelvanilla:item-paxel-bone-flint-mp": "パクセル(火打石、骨) - つるはしモード",
-  "paxelvanilla:item-paxel-bone-granite-mp": "パクセル(花崗岩、骨) - つるはしモード",
-  "paxelvanilla:item-paxel-bone-obsidian-mp": "パクセル(黒曜石、骨) - つるはしモード",
-  "paxelvanilla:item-paxel-bone-peridotite-mp": "パクセル(かんらん岩、骨) - つるはしモード",
-
-  "paxelvanilla:item-paxel-andesite-ma": "パクセル(安山岩) - 斧モード",
-  "paxelvanilla:item-paxel-basalt-ma": "パクセル(玄武岩) - 斧モード",
-  "paxelvanilla:item-paxel-chert-ma": "パクセル(チャート) - 斧モード",
-  "paxelvanilla:item-paxel-flint-ma": "パクセル(火打石) - 斧モード",
-  "paxelvanilla:item-paxel-granite-ma": "パクセル(花崗岩) - 斧モード",
-  "paxelvanilla:item-paxel-obsidian-ma": "パクセル(黒曜石) - 斧モード",
-  "paxelvanilla:item-paxel-peridotite-ma": "パクセル(かんらん岩) - 斧モード",
-
-  "paxelvanilla:item-paxel-bone-andesite-ma": "パクセル(安山岩、骨) - 斧モード",
-  "paxelvanilla:item-paxel-bone-basalt-ma": "パクセル(玄武岩、骨) - 斧モード",
-  "paxelvanilla:item-paxel-bone-chert-ma": "パクセル(チャート、骨) - 斧モード",
-  "paxelvanilla:item-paxel-bone-flint-ma": "パクセル(火打石、骨) - 斧モード",
-  "paxelvanilla:item-paxel-bone-granite-ma": "パクセル(花崗岩、骨) - 斧モード",
-  "paxelvanilla:item-paxel-bone-obsidian-ma": "パクセル(黒曜石、骨) - 斧モード",
-  "paxelvanilla:item-paxel-bone-peridotite-ma": "パクセル(かんらん岩、骨) - 斧モード",
-
-  "paxelvanilla:item-paxel-andesite-ms": "パクセル(安山岩) - ショベルモード",
-  "paxelvanilla:item-paxel-basalt-ms": "パクセル(玄武岩) - ショベルモード",
-  "paxelvanilla:item-paxel-chert-ms": "パクセル(チャート) - ショベルモード",
-  "paxelvanilla:item-paxel-flint-ms": "パクセル(火打石) - ショベルモード",
-  "paxelvanilla:item-paxel-granite-ms": "パクセル(花崗岩) - ショベルモード",
-  "paxelvanilla:item-paxel-obsidian-ms": "パクセル(黒曜石) - ショベルモード",
-  "paxelvanilla:item-paxel-peridotite-ms": "パクセル(かんらん岩) - ショベルモード",
-
-  "paxelvanilla:item-paxel-bone-andesite-ms": "パクセル(安山岩、骨) - ショベルモード",
-  "paxelvanilla:item-paxel-bone-basalt-ms": "パクセル(玄武岩、骨) - ショベルモード",
-  "paxelvanilla:item-paxel-bone-chert-ms": "パクセル(チャート、骨) - ショベルモード",
-  "paxelvanilla:item-paxel-bone-flint-ms": "パクセル(火打石、骨) - ショベルモード",
-  "paxelvanilla:item-paxel-bone-granite-ms": "パクセル(花崗岩、骨) - ショベルモード",
-  "paxelvanilla:item-paxel-bone-obsidian-ms": "パクセル(黒曜石、骨) - ショベルモード",
-  "paxelvanilla:item-paxel-bone-peridotite-ms": "パクセル(かんらん岩、骨) - ショベルモード",
+  "paxelvanilla:item-paxel-bone-andesite": "パクセル(安山岩、骨)",
+  "paxelvanilla:item-paxel-bone-basalt": "パクセル(玄武岩、骨)",
+  "paxelvanilla:item-paxel-bone-chert": "パクセル(チャート、骨)",
+  "paxelvanilla:item-paxel-bone-flint": "パクセル(火打石、骨)",
+  "paxelvanilla:item-paxel-bone-granite": "パクセル(花崗岩、骨)",
+  "paxelvanilla:item-paxel-bone-obsidian": "パクセル(黒曜石、骨)",
+  "paxelvanilla:item-paxel-bone-peridotite": "パクセル(かんらん岩、骨)",
 
   // Vanilla Metal Paxels
   "paxelvanilla:item-paxelhead-copper": "パクセルヘッド(銅)",
@@ -111,35 +70,15 @@
   "paxelvanilla:item-paxelhead-meteoriciron": "パクセルヘッド(隕鉄)",
   "paxelvanilla:item-paxelhead-steel": "パクセルヘッド(鋼)",
 
-  "paxelvanilla:item-paxel-copper-mp": "パクセル(銅) - つるはしモード",
-  "paxelvanilla:item-paxel-tinbronze-mp": "パクセル(スズ青銅) - つるはしモード",
-  "paxelvanilla:item-paxel-bismuthbronze-mp": "パクセル(ビスマス青銅) - つるはしモード",
-  "paxelvanilla:item-paxel-blackbronze-mp": "パクセル(黒青銅) - つるはしモード",
-  "paxelvanilla:item-paxel-gold-mp": "パクセル(金) - つるはしモード",
-  "paxelvanilla:item-paxel-silver-mp": "パクセル(銀) - つるはしモード",
-  "paxelvanilla:item-paxel-iron-mp": "パクセル(鉄) - つるはしモード",
-  "paxelvanilla:item-paxel-meteoriciron-mp": "パクセル(隕鉄) - つるはしモード",
-  "paxelvanilla:item-paxel-steel-mp": "パクセル(鋼) - つるはしモード",
-
-  "paxelvanilla:item-paxel-copper-ma": "パクセル(銅) - 斧モード",
-  "paxelvanilla:item-paxel-tinbronze-ma": "パクセル(スズ青銅) - 斧モード",
-  "paxelvanilla:item-paxel-bismuthbronze-ma": "パクセル(ビスマス青銅) - 斧モード",
-  "paxelvanilla:item-paxel-blackbronze-ma": "パクセル(黒青銅) - 斧モード",
-  "paxelvanilla:item-paxel-gold-ma": "パクセル(金) - 斧モード",
-  "paxelvanilla:item-paxel-silver-ma": "パクセル(銀) - 斧モード",
-  "paxelvanilla:item-paxel-iron-ma": "パクセル(鉄) - 斧モード",
-  "paxelvanilla:item-paxel-meteoriciron-ma": "パクセル(隕鉄) - 斧モード",
-  "paxelvanilla:item-paxel-steel-ma": "パクセル(鋼) - 斧モード",
-
-  "paxelvanilla:item-paxel-copper-ms": "パクセル(銅) - ショベルモード",
-  "paxelvanilla:item-paxel-tinbronze-ms": "パクセル(スズ青銅) - ショベルモード",
-  "paxelvanilla:item-paxel-bismuthbronze-ms": "パクセル(ビスマス青銅) - ショベルモード",
-  "paxelvanilla:item-paxel-blackbronze-ms": "パクセル(黒青銅) - ショベルモード",
-  "paxelvanilla:item-paxel-gold-ms": "パクセル(金) - ショベルモード",
-  "paxelvanilla:item-paxel-silver-ms": "パクセル(銀) - ショベルモード",
-  "paxelvanilla:item-paxel-iron-ms": "パクセル(鉄) - ショベルモード",
-  "paxelvanilla:item-paxel-meteoriciron-ms": "パクセル(隕鉄) - ショベルモード",
-  "paxelvanilla:item-paxel-steel-ms": "パクセル(鋼) - ショベルモード",
+  "paxelvanilla:item-paxel-copper": "パクセル(銅)",
+  "paxelvanilla:item-paxel-tinbronze": "パクセル(スズ青銅)",
+  "paxelvanilla:item-paxel-bismuthbronze": "パクセル(ビスマス青銅)",
+  "paxelvanilla:item-paxel-blackbronze": "パクセル(黒青銅)",
+  "paxelvanilla:item-paxel-gold": "パクセル(金)",
+  "paxelvanilla:item-paxel-silver": "パクセル(銀)",
+  "paxelvanilla:item-paxel-iron": "パクセル(鉄)",
+  "paxelvanilla:item-paxel-meteoriciron": "パクセル(隕鉄)",
+  "paxelvanilla:item-paxel-steel": "パクセル(鋼)",
 
   // Schematics
   "paxelvanilla:item-schematic-paxel": "Paxel Schematic",

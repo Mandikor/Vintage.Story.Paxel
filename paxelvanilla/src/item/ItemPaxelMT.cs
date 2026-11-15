@@ -13,6 +13,13 @@ namespace paxelvanilla.src.item
     {
         const int LeafGroups = 7;
 
+        const string AxeHitAnimation = "axechop";
+        const string AxeReadyAnimation = "axeready";
+        const string ShovelHitAnimation = "shoveldig";
+        const string ShovelIdleAnimation = "shovelidle";
+        const string ShovelReadyAnimation = "shovelready";
+        const string ShovelUseAnimation = "interactstaticlong";
+
         static readonly SimpleParticleProperties dustParticles = new()
         {
             MinPos = new Vec3d(),
@@ -31,6 +38,9 @@ namespace paxelvanilla.src.item
             WindAffected = true
         };
 
+        ModelTransform axeTpHandTransform;
+        ModelTransform shovelTpHandTransform;
+
         static ItemPaxelMT()
         {
             dustParticles.ParticleModel = EnumParticleModel.Quad;
@@ -46,272 +56,238 @@ namespace paxelvanilla.src.item
             dustParticles.WindAffectednes = 0.5f;
         }
 
-        public SkillItem[] toolModes;
-
         public override void OnLoaded(ICoreAPI api)
         {
             base.OnLoaded(api);
 
-            if (api.Side != EnumAppSide.Client) return;
-
-            if (api is ICoreClientAPI capi)
-            {
-                toolModes = ObjectCacheUtil.GetOrCreate(api, "paxelMultiToolModes", () =>
-                {
-                    SkillItem[] modes =
-                    [
-                        new SkillItem() { Code = new AssetLocation("paxel-mp"), Name = Lang.Get("paxelvanilla:pickaxe") }.WithIcon(capi, capi.Gui.LoadSvgWithPadding(new AssetLocation("paxelvanilla:textures/icons/pickaxe.svg"), 64, 64, 2, ColorUtil.WhiteArgb)),
-                        new SkillItem() { Code = new AssetLocation("paxel-ma"), Name = Lang.Get("paxelvanilla:axe") }.WithIcon(capi, capi.Gui.LoadSvgWithPadding(new AssetLocation("paxelvanilla:textures/icons/axe.svg"), 64, 64, 2, ColorUtil.WhiteArgb)),
-                        new SkillItem() { Code = new AssetLocation("paxel-ms"), Name = Lang.Get("paxelvanilla:shovel") }.WithIcon(capi, capi.Gui.LoadSvgWithPadding(new AssetLocation("paxelvanilla:textures/icons/shovel.svg"), 64, 64, 2, ColorUtil.WhiteArgb)),
-                    ];
-
-                    if (capi != null)
-                    {
-                        SkillItem[] array = modes;
-                        for (int i = 0; i < array.Length; i++)
-                        {
-                            array[i].TexturePremultipliedAlpha = false;
-                        }
-                    }
-
-                    return modes;
-                });
-            }
-
+            axeTpHandTransform = Attributes?["paxelAxeTpHandTransform"]?.AsObject<ModelTransform>()?.EnsureDefaultValues();
+            shovelTpHandTransform = Attributes?["paxelShovelTpHandTransform"]?.AsObject<ModelTransform>()?.EnsureDefaultValues();
         }
 
-        public override void OnUnloaded(ICoreAPI api)
+        private static EnumBlockMaterial GetBlockMaterial(IWorldAccessor world, BlockSelection blockSel)
         {
-            for (int i = 0; toolModes != null && i < toolModes.Length; i++)
-            {
-                toolModes[i]?.Dispose();
-            }
+            if (world?.BlockAccessor == null || blockSel?.Position == null) return EnumBlockMaterial.Air;
+            Block block = world.BlockAccessor.GetBlock(blockSel.Position);
+            return block?.BlockMaterial ?? EnumBlockMaterial.Air;
         }
 
-        public override SkillItem[] GetToolModes(ItemSlot slot, IClientPlayer forPlayer, BlockSelection blockSel)
+        private static BlockSelection GetBlockSelection(ItemSlot slot)
         {
-            //if (blockSel == null) return null;
-
-            return toolModes;
+            if (slot?.Inventory is InventoryBasePlayer playerInventory)
+            {
+                return playerInventory.Player?.CurrentBlockSelection;
+            }
+            return null;
         }
 
-        public override int GetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSel)
+        private static BlockSelection GetBlockSelection(Entity entity)
         {
-            string text = slot.Itemstack.Collectible.Code.ToString();
-            int result;
-            if (text.EndsWith("-mp"))
-            {
-                result = 0;
-            }
-            else if (text.EndsWith("-ma"))
-            {
-                result = 1;
-            }
-            else if (text.EndsWith("-ms"))
-            {
-                result = 2;
-            }
-            else
-            {
-                result = 0;
-            }
-            return result;
+            return (entity as EntityPlayer)?.BlockSelection;
         }
 
-        public override void SetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSel, int toolMode)
+        private static EnumTool ToolForMaterial(EnumBlockMaterial material)
         {
-            try
+            return material switch
             {
-                string code = slot.Itemstack.Collectible.Code.ToString();
-                string mode = toolMode switch
-                {
-                    0 => "mp",
-                    1 => "ma",
-                    2 => "ms",
-                    _ => "mp",
-                };
-                string targetCode = code[..^3] + "-" + mode;
-
-                if (targetCode == code) return;
-
-                CollectibleObject item = api.World.GetItem(new AssetLocation(targetCode))
-                    ?? api.World.GetItem(new AssetLocation("paxelvanilla:" + targetCode))
-                    ?? api.World.GetItem(new AssetLocation("game:" + targetCode));
-
-                if (item == null)
-                {
-                    ILogger logger = api.World.Logger;
-                    logger.Error($"ItemPaxel: Could not find item '{targetCode}' when switching tool mode!");
-                    logger.Error($"Current item code: {code}");
-                    logger.Error("Available items with 'paxel' in name:");
-                    foreach (Item availableItem in api.World.Items)
-                    {
-                        string availableCode = availableItem.Code.ToString();
-                        if (availableCode.Contains("paxel")) logger.Error("  - " + availableCode);
-                    }
-                    return;
-                }
-
-                ItemStack itemStack = new(item, 1);
-                itemStack.StackSize = slot.Itemstack.StackSize;
-
-                if (slot.Itemstack.Attributes != null)
-                {
-                    itemStack.Attributes = slot.Itemstack.Attributes.Clone();
-                }
-                if (itemStack.Attributes == null)
-                {
-                    itemStack.Attributes = new TreeAttribute();
-                }
-
-                slot.Itemstack = itemStack;
-                slot.MarkDirty();
-
-                if (byPlayer?.Entity != null)
-                {
-                    api.World.PlaySoundAt(new AssetLocation("game:sounds/player/build"), byPlayer.Entity, byPlayer, true, 16f, 1f);
-                }
-
-                api.World.Logger.Event($"ItemPaxel: Switched from {code} to {item.Code}");
-            }
-            catch (Exception exception)
-            {
-                api.World.Logger.Error($"ItemPaxel.SetToolMode error: {exception}");
-            }
+                EnumBlockMaterial.Wood or EnumBlockMaterial.Plant or EnumBlockMaterial.Leaves => EnumTool.Axe,
+                EnumBlockMaterial.Soil or EnumBlockMaterial.Sand or EnumBlockMaterial.Gravel or EnumBlockMaterial.Snow => EnumTool.Shovel,
+                _ => EnumTool.Pickaxe
+            };
         }
 
-        public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot itemSlot) => new WorldInteraction[] {
-                new()
-                {
-                    ActionLangCode = "paxelvanilla:heldhelp-settoolmode",
-                    HotKeyCode = "toolmodeselect",
-                    MouseButton = EnumMouseButton.None
-                }
-            }.Append(base.GetHeldInteractionHelp(itemSlot));
+        private static bool IsTreeMaterial(EnumBlockMaterial material)
+        {
+            return material == EnumBlockMaterial.Wood || material == EnumBlockMaterial.Leaves;
+        }
+
+        private EnumTool? GetToolForBlockSelection(BlockSelection blockSel)
+        {
+            if (blockSel?.Position == null || api?.World?.BlockAccessor == null) return null;
+
+            Block block = api.World.BlockAccessor.GetBlock(blockSel.Position);
+            if (block == null || block.Id == 0) return null;
+
+            return ToolForMaterial(block.BlockMaterial);
+        }
+
+        public override EnumTool? GetTool(ItemSlot slot)
+        {
+            EnumTool? tool = GetToolForBlockSelection(GetBlockSelection(slot));
+            return tool ?? base.GetTool(slot);
+        }
+
+        public override string GetHeldTpHitAnimation(ItemSlot slot, Entity byEntity)
+        {
+            return GetToolForBlockSelection(GetBlockSelection(byEntity)) switch
+            {
+                EnumTool.Axe => AxeHitAnimation,
+                EnumTool.Shovel => ShovelHitAnimation,
+                _ => base.GetHeldTpHitAnimation(slot, byEntity)
+            };
+        }
+
+        public override string GetHeldReadyAnimation(ItemSlot activeHotbarSlot, Entity forEntity, EnumHand hand)
+        {
+            if (hand != EnumHand.Right) return base.GetHeldReadyAnimation(activeHotbarSlot, forEntity, hand);
+
+            return GetToolForBlockSelection(GetBlockSelection(forEntity)) switch
+            {
+                EnumTool.Axe => AxeReadyAnimation,
+                EnumTool.Shovel => ShovelReadyAnimation,
+                _ => base.GetHeldReadyAnimation(activeHotbarSlot, forEntity, hand)
+            };
+        }
+
+        public override string GetHeldTpIdleAnimation(ItemSlot activeHotbarSlot, Entity forEntity, EnumHand hand)
+        {
+            if (hand == EnumHand.Right && GetToolForBlockSelection(GetBlockSelection(forEntity)) == EnumTool.Shovel)
+            {
+                return ShovelIdleAnimation;
+            }
+
+            return base.GetHeldTpIdleAnimation(activeHotbarSlot, forEntity, hand);
+        }
+
+        public override string GetHeldTpUseAnimation(ItemSlot activeHotbarSlot, Entity forEntity)
+        {
+            if (GetToolForBlockSelection(GetBlockSelection(forEntity)) == EnumTool.Shovel)
+            {
+                return ShovelUseAnimation;
+            }
+
+            return base.GetHeldTpUseAnimation(activeHotbarSlot, forEntity);
+        }
+
+        public override void OnBeforeRender(ICoreClientAPI capi, ItemStack itemstack, EnumItemRenderTarget target, ref ItemRenderInfo renderinfo)
+        {
+            base.OnBeforeRender(capi, itemstack, target, ref renderinfo);
+
+            if (target != EnumItemRenderTarget.HandTp && target != EnumItemRenderTarget.HandTpOff) return;
+
+            ModelTransform transform = GetToolForBlockSelection(GetBlockSelection(renderinfo.InSlot)) switch
+            {
+                EnumTool.Axe => axeTpHandTransform,
+                EnumTool.Shovel => shovelTpHandTransform,
+                _ => null
+            };
+
+            if (transform != null) renderinfo.Transform = transform;
+        }
 
         public override float OnBlockBreaking(IPlayer player, BlockSelection blockSel, ItemSlot itemSlot, float remainingResistance, float dt, int counter)
         {
-            int toolMode = this.GetToolMode(itemSlot, player, blockSel);
-
-            if (toolMode == 1)
-            {
-                ITreeAttribute tempAttr = itemSlot.Itemstack.TempAttributes;
-                int posx = tempAttr.GetInt("lastposX", -1);
-                int posy = tempAttr.GetInt("lastposY", -1);
-                int posz = tempAttr.GetInt("lastposZ", -1);
-                float treeResistance;
-
-                BlockPos pos = blockSel.Position;
-
-                if (pos.X != posx || pos.Y != posy || pos.Z != posz || counter % 30 == 0)
-                {
-                    FindTree(player.Entity.World, pos, out int baseResistance, out int woodTier);
-                    if (itemSlot.Itemstack.Collectible.GetToolTier(itemSlot) < woodTier - 3) return remainingResistance;   // stone axe cannot cut tropical woods except Kapok (which is soft); copper/scrap axe cannot cut ebony
-                    treeResistance = (float)Math.Max(1, Math.Sqrt(baseResistance / 1.45));
-
-                    tempAttr.SetFloat("treeResistance", treeResistance);
-                }
-                else treeResistance = tempAttr.GetFloat("treeResistance", 1);
-
-                tempAttr.SetInt("lastposX", pos.X);
-                tempAttr.SetInt("lastposY", pos.Y);
-                tempAttr.SetInt("lastposZ", pos.Z);
-
-                return base.OnBlockBreaking(player, blockSel, itemSlot, remainingResistance, dt / treeResistance, counter);
-            }
-            else
+            if (!IsTreeMaterial(GetBlockMaterial(player?.Entity?.World, blockSel)))
             {
                 return base.OnBlockBreaking(player, blockSel, itemSlot, remainingResistance, dt, counter);
             }
+
+            ITreeAttribute tempAttr = itemSlot.Itemstack.TempAttributes;
+            int posx = tempAttr.GetInt("lastposX", -1);
+            int posy = tempAttr.GetInt("lastposY", -1);
+            int posz = tempAttr.GetInt("lastposZ", -1);
+            float treeResistance;
+
+            BlockPos pos = blockSel.Position;
+
+            if (pos.X != posx || pos.Y != posy || pos.Z != posz || counter % 30 == 0)
+            {
+                FindTree(player.Entity.World, pos, out int baseResistance, out int woodTier);
+                if (itemSlot.Itemstack.Collectible.GetToolTier(itemSlot) < woodTier - 3) return remainingResistance;   // stone axe cannot cut tropical woods except Kapok (which is soft); copper/scrap axe cannot cut ebony
+                treeResistance = (float)Math.Max(1, Math.Sqrt(baseResistance / 1.45));
+
+                tempAttr.SetFloat("treeResistance", treeResistance);
+            }
+            else treeResistance = tempAttr.GetFloat("treeResistance", 1);
+
+            tempAttr.SetInt("lastposX", pos.X);
+            tempAttr.SetInt("lastposY", pos.Y);
+            tempAttr.SetInt("lastposZ", pos.Z);
+
+            return base.OnBlockBreaking(player, blockSel, itemSlot, remainingResistance, dt / treeResistance, counter);
         }
 
         public override bool OnBlockBrokenWith(IWorldAccessor world, Entity byEntity, ItemSlot itemslot, BlockSelection blockSel, float dropQuantityMultiplier = 1)
         {
-            EntityPlayer entityPlayer = byEntity as EntityPlayer;
-            int toolMode = this.GetToolMode(itemslot, entityPlayer?.Player, blockSel);
-
-            if (toolMode == 1)
-            {
-                IPlayer byPlayer = null;
-                if (byEntity is EntityPlayer player) byPlayer = byEntity.World.PlayerByUid(player.PlayerUID);
-
-                double windspeed = api.ModLoader.GetModSystem<WeatherSystemBase>()?.WeatherDataSlowAccess.GetWindSpeed(byEntity.Pos.XYZ) ?? 0;
-
-                Stack<BlockPos> foundPositions = FindTree(world, blockSel.Position, out int _, out int woodTier);
-
-                if (foundPositions.Count == 0)
-                {
-                    return base.OnBlockBrokenWith(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
-                }
-
-                EnumItemDamageSource[] damagedBy = GetDamagedBy(itemslot);
-                bool damageable = damagedBy != null && damagedBy.Contains(EnumItemDamageSource.BlockBreaking);
-
-                float leavesMul = 1;
-                float leavesBranchyMul = 0.8f;
-                int blocksbroken = 0;
-
-                bool axeHasDurability = true;
-                while (foundPositions.Count > 0)
-                {
-                    BlockPos pos = foundPositions.Pop();
-
-                    Block block = world.BlockAccessor.GetBlock(pos);
-
-                    bool isLog = block.BlockMaterial == EnumBlockMaterial.Wood;
-                    if (isLog && !axeHasDurability) continue;
-
-                    blocksbroken++;
-                    bool isBranchy = block.Code.Path.Contains("branchy");
-                    bool isLeaves = block.BlockMaterial == EnumBlockMaterial.Leaves;
-
-                    world.BlockAccessor.BreakBlock(pos, byPlayer, isLeaves ? leavesMul : (isBranchy ? leavesBranchyMul : 1));
-
-                    if (world.Side == EnumAppSide.Client)
-                    {
-                        dustParticles.Color = block.GetRandomColor(world.Api as ICoreClientAPI, pos, BlockFacing.UP);
-                        dustParticles.Color |= 255 << 24;
-                        dustParticles.MinPos.Set(pos.X, pos.Y, pos.Z);
-
-                        if (block.BlockMaterial == EnumBlockMaterial.Leaves)
-                        {
-                            dustParticles.GravityEffect = (float)world.Rand.NextDouble() * 0.1f + 0.01f;
-                            dustParticles.ParticleModel = EnumParticleModel.Quad;
-                            dustParticles.MinVelocity.Set(-0.4f + 4 * (float)windspeed, -0.4f, -0.4f);
-                            dustParticles.AddVelocity.Set(0.8f + 4 * (float)windspeed, 1.2f, 0.8f);
-                        }
-                        else
-                        {
-                            dustParticles.GravityEffect = 0.8f;
-                            dustParticles.ParticleModel = EnumParticleModel.Cube;
-                            dustParticles.MinVelocity.Set(-0.4f + (float)windspeed, -0.4f, -0.4f);
-                            dustParticles.AddVelocity.Set(0.8f + (float)windspeed, 1.2f, 0.8f);
-                        }
-
-                        world.SpawnParticles(dustParticles);
-                    }
-
-                    if (damageable && isLog)
-                    {
-                        DamageItem(world, byEntity, itemslot);
-                        if (itemslot.Itemstack == null) axeHasDurability = false;
-                    }
-
-                    if (isLeaves && leavesMul > 0.03f) leavesMul *= 0.85f;
-                    if (isBranchy && leavesBranchyMul > 0.015f) leavesBranchyMul *= 0.7f;
-                }
-
-                if (blocksbroken > 35 && axeHasDurability)
-                {
-                    api.World.PlaySoundAt(new AssetLocation("game:sounds/effect/treefell"), blockSel.Position, -0.25, byPlayer, false, 32, GameMath.Clamp(blocksbroken / 100f, 0.25f, 1));
-                }
-
-                return true;
-            }
-            else
+            if (!IsTreeMaterial(GetBlockMaterial(world, blockSel)))
             {
                 return base.OnBlockBrokenWith(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
             }
+
+            IPlayer byPlayer = null;
+            if (byEntity is EntityPlayer player) byPlayer = byEntity.World.PlayerByUid(player.PlayerUID);
+
+            double windspeed = api.ModLoader.GetModSystem<WeatherSystemBase>()?.WeatherDataSlowAccess.GetWindSpeed(byEntity.Pos.XYZ) ?? 0;
+
+            Stack<BlockPos> foundPositions = FindTree(world, blockSel.Position, out int _, out int woodTier);
+
+            if (foundPositions.Count == 0)
+            {
+                return base.OnBlockBrokenWith(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
+            }
+
+            EnumItemDamageSource[] damagedBy = GetDamagedBy(itemslot);
+            bool damageable = damagedBy != null && damagedBy.Contains(EnumItemDamageSource.BlockBreaking);
+
+            float leavesMul = 1;
+            float leavesBranchyMul = 0.8f;
+            int blocksbroken = 0;
+
+            bool axeHasDurability = true;
+            while (foundPositions.Count > 0)
+            {
+                BlockPos pos = foundPositions.Pop();
+
+                Block block = world.BlockAccessor.GetBlock(pos);
+
+                bool isLog = block.BlockMaterial == EnumBlockMaterial.Wood;
+                if (isLog && !axeHasDurability) continue;
+
+                blocksbroken++;
+                bool isBranchy = block.Code.Path.Contains("branchy");
+                bool isLeaves = block.BlockMaterial == EnumBlockMaterial.Leaves;
+
+                world.BlockAccessor.BreakBlock(pos, byPlayer, isLeaves ? leavesMul : (isBranchy ? leavesBranchyMul : 1));
+
+                if (world.Side == EnumAppSide.Client)
+                {
+                    dustParticles.Color = block.GetRandomColor(world.Api as ICoreClientAPI, pos, BlockFacing.UP);
+                    dustParticles.Color |= 255 << 24;
+                    dustParticles.MinPos.Set(pos.X, pos.Y, pos.Z);
+
+                    if (block.BlockMaterial == EnumBlockMaterial.Leaves)
+                    {
+                        dustParticles.GravityEffect = (float)world.Rand.NextDouble() * 0.1f + 0.01f;
+                        dustParticles.ParticleModel = EnumParticleModel.Quad;
+                        dustParticles.MinVelocity.Set(-0.4f + 4 * (float)windspeed, -0.4f, -0.4f);
+                        dustParticles.AddVelocity.Set(0.8f + 4 * (float)windspeed, 1.2f, 0.8f);
+                    }
+                    else
+                    {
+                        dustParticles.GravityEffect = 0.8f;
+                        dustParticles.ParticleModel = EnumParticleModel.Cube;
+                        dustParticles.MinVelocity.Set(-0.4f + (float)windspeed, -0.4f, -0.4f);
+                        dustParticles.AddVelocity.Set(0.8f + (float)windspeed, 1.2f, 0.8f);
+                    }
+
+                    world.SpawnParticles(dustParticles);
+                }
+
+                if (damageable && isLog)
+                {
+                    DamageItem(world, byEntity, itemslot);
+                    if (itemslot.Itemstack == null) axeHasDurability = false;
+                }
+
+                if (isLeaves && leavesMul > 0.03f) leavesMul *= 0.85f;
+                if (isBranchy && leavesBranchyMul > 0.015f) leavesBranchyMul *= 0.7f;
+            }
+
+            if (blocksbroken > 35 && axeHasDurability)
+            {
+                api.World.PlaySoundAt(new AssetLocation("game:sounds/effect/treefell"), blockSel.Position, -0.25, byPlayer, false, 32, GameMath.Clamp(blocksbroken / 100f, 0.25f, 1));
+            }
+
+            return true;
         }
 
 

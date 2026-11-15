@@ -13,7 +13,7 @@
     "height": 2,
     "recipeGroup": 1,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-copper-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-copper", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -29,7 +29,7 @@
     "height": 2,
     "recipeGroup": 2,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-copper-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-copper", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -43,7 +43,7 @@
     "height": 2,
     "recipeGroup": 3,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-copper-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-copper", "quantity": 1 }
   },
   {
     "enabled": true,

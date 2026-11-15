@@ -2,6 +2,24 @@
 
 Alle nennenswerten Änderungen an diesem Mod.
 
+## 1.1.0 – 2026-11-15
+
+### Geändert
+
+- **Ein Paxel statt drei:** Die bisherigen Varianten `paxel-{material}-mp`, `paxel-{material}-ma` und `paxel-{material}-ms` wurden zu einem einzigen Item `paxel-{material}` zusammengeführt.
+- **Automatisches Werkzeugverhalten:** Der Werkzeugtyp (Spitzhacke, Axt oder Schaufel) richtet sich jetzt nach dem Material des anvisierten Blocks. Die Modus-Umschaltung per `F`-Taste entfällt.
+- **Dynamische Animation:** Angriffs-, Bereitschafts-, Leerlauf- und Benutzungsanimation wechseln automatisch passend zum anvisierten Blockmaterial.
+- **Dynamische Halteposition:** Der Paxel wird je nach anvisiertem Blockmaterial wie Spitzhacke, Axt oder Schaufel in der Hand gehalten.
+- **Baumfällen:** Das Fällen ganzer Bäume wird jetzt durch das Blockmaterial (`Wood`/`Leaves`) ausgelöst statt durch den früheren Axt-Modus.
+
+### Entfernt
+
+- Die Itemvarianten mit den Suffixen `-mp`, `-ma` und `-ms` sowie die zugehörigen Toolmode-Texte und Übersetzungen.
+
+### Behoben
+
+- **Werte für Knochen- und Meteoreisen-Varianten:** Die `*ByType`-Schlüssel waren so sortiert, dass `bone-flint`, `bone-obsidian`, `bone-andesite` usw. sowie `meteoriciron` von den allgemeineren Einträgen überschrieben wurden. Die spezifischeren Einträge stehen jetzt zuerst.
+
 ## 1.0.1 – 2026-11-14
 
 ### Behoben

@@ -13,7 +13,7 @@
     "height": 2,
     "recipeGroup": 1,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-basalt-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-basalt", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -30,7 +30,7 @@
     "height": 2,
     "recipeGroup": 2,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-basalt-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-basalt", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -44,7 +44,7 @@
     "height": 2,
     "recipeGroup": 3,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-basalt-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-basalt", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -61,7 +61,7 @@
     "height": 2,
     "recipeGroup": 1,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-basalt-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-basalt", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -78,7 +78,7 @@
     "height": 2,
     "recipeGroup": 2,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-basalt-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-basalt", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -92,7 +92,7 @@
     "height": 2,
     "recipeGroup": 3,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-basalt-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-bone-basalt", "quantity": 1 }
   },
   {
     "enabled": true,

@@ -13,7 +13,7 @@
     "height": 2,
     "recipeGroup": 1,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-meteoriciron-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-meteoriciron", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -28,7 +28,7 @@
     "height": 3,
     "recipeGroup": 2,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-meteoriciron-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-meteoriciron", "quantity": 1 }
   },
   {
     "enabled": true,
@@ -41,7 +41,7 @@
     "height": 3,
     "recipeGroup": 3,
     "shapeless": false,
-    "output": { "type": "item", "code": "paxelvanilla:paxel-meteoriciron-mp", "quantity": 1 }
+    "output": { "type": "item", "code": "paxelvanilla:paxel-meteoriciron", "quantity": 1 }
   },
   {
     "enabled": true,

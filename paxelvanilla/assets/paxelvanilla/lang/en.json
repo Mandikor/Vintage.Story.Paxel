@@ -3,15 +3,6 @@
   "game:tabname-paxelvanilla": "Paxel (vanilla)",
 
 
-  // === Toolmode descriptions ===
-
-  "paxelvanilla:heldhelp-settoolmode": "Change tool mode",
-
-  "paxelvanilla:pickaxe": "Pickaxe Mode",
-  "paxelvanilla:axe": "Axe Mode",
-  "paxelvanilla:shovel": "Shovel Mode",
-
-
   // === Block descriptions ===
 
   // Claymold
@@ -54,53 +45,21 @@
   "paxelvanilla:item-paxelhead-obsidian": "Paxelhead (Obsidian)",
   "paxelvanilla:item-paxelhead-peridotite": "Paxelhead (Peridotite)",
 
-  "paxelvanilla:item-paxel-andesite-mp": "Paxel (Andesite) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-basalt-mp": "Paxel (Basalt) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-chert-mp": "Paxel (Chert) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-flint-mp": "Paxel (Flint) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-granite-mp": "Paxel (Granite) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-obsidian-mp": "Paxel (Obsidian) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-peridotite-mp": "Paxel (Peridotite) - Pickaxe Mode",
+  "paxelvanilla:item-paxel-andesite": "Paxel (Andesite)",
+  "paxelvanilla:item-paxel-basalt": "Paxel (Basalt)",
+  "paxelvanilla:item-paxel-chert": "Paxel (Chert)",
+  "paxelvanilla:item-paxel-flint": "Paxel (Flint)",
+  "paxelvanilla:item-paxel-granite": "Paxel (Granite)",
+  "paxelvanilla:item-paxel-obsidian": "Paxel (Obsidian)",
+  "paxelvanilla:item-paxel-peridotite": "Paxel (Peridotite)",
 
-  "paxelvanilla:item-paxel-bone-andesite-mp": "Paxel (Andesite, Bone) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-bone-basalt-mp": "Paxel (Basalt, Bone) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-bone-chert-mp": "Paxel (Chert, Bone) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-bone-flint-mp": "Paxel (Flint, Bone) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-bone-granite-mp": "Paxel (Granite, Bone) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-bone-obsidian-mp": "Paxel (Obsidian, Bone) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-bone-peridotite-mp": "Paxel (Peridotite, Bone) - Pickaxe Mode",
-
-  "paxelvanilla:item-paxel-andesite-ma": "Paxel (Andesite) - Axe Mode",
-  "paxelvanilla:item-paxel-basalt-ma": "Paxel (Basalt) - Axe Mode",
-  "paxelvanilla:item-paxel-chert-ma": "Paxel (Chert) - Axe Mode",
-  "paxelvanilla:item-paxel-flint-ma": "Paxel (Flint) - Axe Mode",
-  "paxelvanilla:item-paxel-granite-ma": "Paxel (Granite) - Axe Mode",
-  "paxelvanilla:item-paxel-obsidian-ma": "Paxel (Obsidian) - Axe Mode",
-  "paxelvanilla:item-paxel-peridotite-ma": "Paxel (Peridotite) - Axe Mode",
-
-  "paxelvanilla:item-paxel-bone-andesite-ma": "Paxel (Andesite, Bone) - Axe Mode",
-  "paxelvanilla:item-paxel-bone-basalt-ma": "Paxel (Basalt, Bone) - Axe Mode",
-  "paxelvanilla:item-paxel-bone-chert-ma": "Paxel (Chert, Bone) - Axe Mode",
-  "paxelvanilla:item-paxel-bone-flint-ma": "Paxel (Flint, Bone) - Axe Mode",
-  "paxelvanilla:item-paxel-bone-granite-ma": "Paxel (Granite, Bone) - Axe Mode",
-  "paxelvanilla:item-paxel-bone-obsidian-ma": "Paxel (Obsidian, Bone) - Axe Mode",
-  "paxelvanilla:item-paxel-bone-peridotite-ma": "Paxel (Peridotite, Bone) - Axe Mode",
-
-  "paxelvanilla:item-paxel-andesite-ms": "Paxel (Andesite) - Shovel Mode",
-  "paxelvanilla:item-paxel-basalt-ms": "Paxel (Basalt) - Shovel Mode",
-  "paxelvanilla:item-paxel-chert-ms": "Paxel (Chert) - Shovel Mode",
-  "paxelvanilla:item-paxel-flint-ms": "Paxel (Flint) - Shovel Mode",
-  "paxelvanilla:item-paxel-granite-ms": "Paxel (Granite) - Shovel Mode",
-  "paxelvanilla:item-paxel-obsidian-ms": "Paxel (Obsidian) - Shovel Mode",
-  "paxelvanilla:item-paxel-peridotite-ms": "Paxel (Peridotite) - Shovel Mode",
-
-  "paxelvanilla:item-paxel-bone-andesite-ms": "Paxel (Andesite, Bone) - Shovel Mode",
-  "paxelvanilla:item-paxel-bone-basalt-ms": "Paxel (Basalt, Bone) - Shovel Mode",
-  "paxelvanilla:item-paxel-bone-chert-ms": "Paxel (Chert, Bone) - Shovel Mode",
-  "paxelvanilla:item-paxel-bone-flint-ms": "Paxel (Flint, Bone) - Shovel Mode",
-  "paxelvanilla:item-paxel-bone-granite-ms": "Paxel (Granite, Bone) - Shovel Mode",
-  "paxelvanilla:item-paxel-bone-obsidian-ms": "Paxel (Obsidian, Bone) - Shovel Mode",
-  "paxelvanilla:item-paxel-bone-peridotite-ms": "Paxel (Peridotite, Bone) - Shovel Mode",
+  "paxelvanilla:item-paxel-bone-andesite": "Paxel (Andesite, Bone)",
+  "paxelvanilla:item-paxel-bone-basalt": "Paxel (Basalt, Bone)",
+  "paxelvanilla:item-paxel-bone-chert": "Paxel (Chert, Bone)",
+  "paxelvanilla:item-paxel-bone-flint": "Paxel (Flint, Bone)",
+  "paxelvanilla:item-paxel-bone-granite": "Paxel (Granite, Bone)",
+  "paxelvanilla:item-paxel-bone-obsidian": "Paxel (Obsidian, Bone)",
+  "paxelvanilla:item-paxel-bone-peridotite": "Paxel (Peridotite, Bone)",
 
   // Vanilla Metal Paxels
   "paxelvanilla:item-paxelhead-copper": "Paxelhead (Copper)",
@@ -113,35 +72,15 @@
   "paxelvanilla:item-paxelhead-meteoriciron": "Paxelhead (Meteoric iron)",
   "paxelvanilla:item-paxelhead-steel": "Paxelhead (Steel)",
 
-  "paxelvanilla:item-paxel-copper-mp": "Paxel (Copper) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-tinbronze-mp": "Paxel (Tin bronze) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-bismuthbronze-mp": "Paxel (Bismuth bronze) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-blackbronze-mp": "Paxel (Black bronze) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-gold-mp": "Paxel (Gold) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-silver-mp": "Paxel (Silver) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-iron-mp": "Paxel (Iron) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-meteoriciron-mp": "Paxel (Meteoric iron) - Pickaxe Mode",
-  "paxelvanilla:item-paxel-steel-mp": "Paxel (Steel) - Pickaxe Mode",
-
-  "paxelvanilla:item-paxel-copper-ma": "Paxel (Copper) - Axe Mode",
-  "paxelvanilla:item-paxel-tinbronze-ma": "Paxel (Tin bronze) - Axe Mode",
-  "paxelvanilla:item-paxel-bismuthbronze-ma": "Paxel (Bismuth bronze) - Axe Mode",
-  "paxelvanilla:item-paxel-blackbronze-ma": "Paxel (Black bronze) - Axe Mode",
-  "paxelvanilla:item-paxel-gold-ma": "Paxel (Gold) - Axe Mode",
-  "paxelvanilla:item-paxel-silver-ma": "Paxel (Silver) - Axe Mode",
-  "paxelvanilla:item-paxel-iron-ma": "Paxel (Iron) - Axe Mode",
-  "paxelvanilla:item-paxel-meteoriciron-ma": "Paxel (Meteoric iron) - Axe Mode",
-  "paxelvanilla:item-paxel-steel-ma": "Paxel (Steel) - Axe Mode",
-
-  "paxelvanilla:item-paxel-copper-ms": "Paxel (Copper) - Shovel Mode",
-  "paxelvanilla:item-paxel-tinbronze-ms": "Paxel (Tin bronze) - Shovel Mode",
-  "paxelvanilla:item-paxel-bismuthbronze-ms": "Paxel (Bismuth bronze) - Shovel Mode",
-  "paxelvanilla:item-paxel-blackbronze-ms": "Paxel (Black bronze) - Shovel Mode",
-  "paxelvanilla:item-paxel-gold-ms": "Paxel (Gold) - Shovel Mode",
-  "paxelvanilla:item-paxel-silver-ms": "Paxel (Silver) - Shovel Mode",
-  "paxelvanilla:item-paxel-iron-ms": "Paxel (Iron) - Shovel Mode",
-  "paxelvanilla:item-paxel-meteoriciron-ms": "Paxel (Meteoric iron) - Shovel Mode",
-  "paxelvanilla:item-paxel-steel-ms": "Paxel (Steel) - Shovel Mode",
+  "paxelvanilla:item-paxel-copper": "Paxel (Copper)",
+  "paxelvanilla:item-paxel-tinbronze": "Paxel (Tin bronze)",
+  "paxelvanilla:item-paxel-bismuthbronze": "Paxel (Bismuth bronze)",
+  "paxelvanilla:item-paxel-blackbronze": "Paxel (Black bronze)",
+  "paxelvanilla:item-paxel-gold": "Paxel (Gold)",
+  "paxelvanilla:item-paxel-silver": "Paxel (Silver)",
+  "paxelvanilla:item-paxel-iron": "Paxel (Iron)",
+  "paxelvanilla:item-paxel-meteoriciron": "Paxel (Meteoric iron)",
+  "paxelvanilla:item-paxel-steel": "Paxel (Steel)",
 
   // Schematics
   "paxelvanilla:item-schematic-paxel": "Paxel Schematic",

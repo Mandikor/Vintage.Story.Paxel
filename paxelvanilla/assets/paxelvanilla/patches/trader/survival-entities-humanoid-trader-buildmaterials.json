@@ -7,7 +7,7 @@
     "path": "/buying/list/-",
     "value": [
       {
-        "code": "paxelvanilla:paxel-copper-mp",
+        "code": "paxelvanilla:paxel-copper",
         "type": "item",
         "stacksize": 1,
         "stock": {
@@ -20,7 +20,7 @@
         }
       },
       {
-        "code": "paxelvanilla:paxel-tinbronze-mp",
+        "code": "paxelvanilla:paxel-tinbronze",
         "type": "item",
         "stacksize": 1,
         "stock": {
@@ -33,7 +33,7 @@
         }
       },
       {
-        "code": "paxelvanilla:paxel-bismuthbronze-mp",
+        "code": "paxelvanilla:paxel-bismuthbronze",
         "type": "item",
         "stacksize": 1,
         "stock": {
@@ -46,7 +46,7 @@
         }
       },
       {
-        "code": "paxelvanilla:paxel-blackbronze-mp",
+        "code": "paxelvanilla:paxel-blackbronze",
         "type": "item",
         "stacksize": 1,
         "stock": {

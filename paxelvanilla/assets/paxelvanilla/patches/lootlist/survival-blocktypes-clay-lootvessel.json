@@ -11,21 +11,21 @@
         "chance": 0.8,
         "minQuantity": 1,
         "maxQuantity": 1,
-        "codes": [ "paxelvanilla:paxel-flint-mp" ]
+        "codes": [ "paxelvanilla:paxel-flint" ]
       },
       {
         "type": "item",
         "chance": 0.5,
         "minQuantity": 1,
         "maxQuantity": 1,
-        "codes": [ "paxelvanilla:paxel-obsidian-mp" ]
+        "codes": [ "paxelvanilla:paxel-obsidian" ]
       },
       {
         "type": "item",
         "chance": 0.1,
         "minQuantity": 1,
         "maxQuantity": 1,
-        "codes": [ "paxelvanilla:paxel-copper-mp" ]
+        "codes": [ "paxelvanilla:paxel-copper" ]
       }
     ]
   }
