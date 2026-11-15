@@ -14,10 +14,7 @@ namespace paxelvanilla.src.item
         const int LeafGroups = 7;
 
         const string AxeHitAnimation = "axechop";
-        const string AxeReadyAnimation = "axeready";
         const string ShovelHitAnimation = "shoveldig";
-        const string ShovelIdleAnimation = "shovelidle";
-        const string ShovelReadyAnimation = "shovelready";
         const string ShovelUseAnimation = "interactstaticlong";
 
         static readonly SimpleParticleProperties dustParticles = new()
@@ -100,6 +97,23 @@ namespace paxelvanilla.src.item
             return material == EnumBlockMaterial.Wood || material == EnumBlockMaterial.Leaves;
         }
 
+        /// <summary>
+        /// True while the player is actually breaking a block or attacking.
+        /// Used so the paxel only changes its pose while it is being used, not merely while a block is looked at.
+        /// </summary>
+        private static bool IsMining(Entity entity)
+        {
+            return entity is EntityAgent agent && agent.Controls?.LeftMouseDown == true;
+        }
+
+        /// <summary>
+        /// True while the player is holding the use button (right mouse).
+        /// </summary>
+        private static bool IsUsingItem(Entity entity)
+        {
+            return entity is EntityAgent agent && agent.Controls?.RightMouseDown == true;
+        }
+
         private EnumTool? GetToolForBlockSelection(BlockSelection blockSel)
         {
             if (blockSel?.Position == null || api?.World?.BlockAccessor == null) return null;
@@ -110,6 +124,19 @@ namespace paxelvanilla.src.item
             return ToolForMaterial(block.BlockMaterial);
         }
 
+        /// <summary>
+        /// Tool matching the block the player is currently mining, or null when the paxel is not in use.
+        /// </summary>
+        private EnumTool? GetMiningTool(ItemSlot slot)
+        {
+            if (slot?.Inventory is not InventoryBasePlayer playerInventory) return null;
+
+            EntityPlayer player = playerInventory.Player?.Entity;
+            if (player == null || !IsMining(player)) return null;
+
+            return GetToolForBlockSelection(player.BlockSelection);
+        }
+
         public override EnumTool? GetTool(ItemSlot slot)
         {
             EnumTool? tool = GetToolForBlockSelection(GetBlockSelection(slot));
@@ -118,6 +145,8 @@ namespace paxelvanilla.src.item
 
         public override string GetHeldTpHitAnimation(ItemSlot slot, Entity byEntity)
         {
+            if (!IsMining(byEntity)) return base.GetHeldTpHitAnimation(slot, byEntity);
+
             return GetToolForBlockSelection(GetBlockSelection(byEntity)) switch
             {
                 EnumTool.Axe => AxeHitAnimation,
@@ -126,36 +155,18 @@ namespace paxelvanilla.src.item
             };
         }
 
-        public override string GetHeldReadyAnimation(ItemSlot activeHotbarSlot, Entity forEntity, EnumHand hand)
-        {
-            if (hand != EnumHand.Right) return base.GetHeldReadyAnimation(activeHotbarSlot, forEntity, hand);
-
-            return GetToolForBlockSelection(GetBlockSelection(forEntity)) switch
-            {
-                EnumTool.Axe => AxeReadyAnimation,
-                EnumTool.Shovel => ShovelReadyAnimation,
-                _ => base.GetHeldReadyAnimation(activeHotbarSlot, forEntity, hand)
-            };
-        }
-
-        public override string GetHeldTpIdleAnimation(ItemSlot activeHotbarSlot, Entity forEntity, EnumHand hand)
-        {
-            if (hand == EnumHand.Right && GetToolForBlockSelection(GetBlockSelection(forEntity)) == EnumTool.Shovel)
-            {
-                return ShovelIdleAnimation;
-            }
-
-            return base.GetHeldTpIdleAnimation(activeHotbarSlot, forEntity, hand);
-        }
-
         public override string GetHeldTpUseAnimation(ItemSlot activeHotbarSlot, Entity forEntity)
         {
-            if (GetToolForBlockSelection(GetBlockSelection(forEntity)) == EnumTool.Shovel)
+            // Behaviors such as Sharpenable provide their own use animation (e.g. bladegrinding), keep those.
+            string baseAnimation = base.GetHeldTpUseAnimation(activeHotbarSlot, forEntity);
+            if (baseAnimation != null) return baseAnimation;
+
+            if (IsUsingItem(forEntity) && GetToolForBlockSelection(GetBlockSelection(forEntity)) == EnumTool.Shovel)
             {
                 return ShovelUseAnimation;
             }
 
-            return base.GetHeldTpUseAnimation(activeHotbarSlot, forEntity);
+            return baseAnimation;
         }
 
         public override void OnBeforeRender(ICoreClientAPI capi, ItemStack itemstack, EnumItemRenderTarget target, ref ItemRenderInfo renderinfo)
@@ -164,7 +175,7 @@ namespace paxelvanilla.src.item
 
             if (target != EnumItemRenderTarget.HandTp && target != EnumItemRenderTarget.HandTpOff) return;
 
-            ModelTransform transform = GetToolForBlockSelection(GetBlockSelection(renderinfo.InSlot)) switch
+            ModelTransform transform = GetMiningTool(renderinfo.InSlot) switch
             {
                 EnumTool.Axe => axeTpHandTransform,
                 EnumTool.Shovel => shovelTpHandTransform,

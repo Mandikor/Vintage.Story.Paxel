@@ -8,13 +8,14 @@ Alle nennenswerten Änderungen an diesem Mod.
 
 - **Ein Paxel statt drei:** Die bisherigen Varianten `paxel-{material}-mp`, `paxel-{material}-ma` und `paxel-{material}-ms` wurden zu einem einzigen Item `paxel-{material}` zusammengeführt.
 - **Automatisches Werkzeugverhalten:** Der Werkzeugtyp (Spitzhacke, Axt oder Schaufel) richtet sich jetzt nach dem Material des anvisierten Blocks. Die Modus-Umschaltung per `F`-Taste entfällt.
-- **Dynamische Animation:** Angriffs-, Bereitschafts-, Leerlauf- und Benutzungsanimation wechseln automatisch passend zum anvisierten Blockmaterial.
-- **Dynamische Halteposition:** Der Paxel wird je nach anvisiertem Blockmaterial wie Spitzhacke, Axt oder Schaufel in der Hand gehalten.
+- **Dynamische Animation:** Angriffs- und Benutzungsanimation wechseln automatisch passend zum Material des Blocks, der gerade abgebaut wird. Beim bloßen Anvisieren bleibt die neutrale (Spitzhacken-)Animation aktiv.
+- **Dynamische Halteposition:** Der Paxel wird nur während des Abbaus wie Spitzhacke, Axt oder Schaufel gehalten. Beim Herumlaufen wechselt die Pose nicht mehr mit jedem anvisierten Block.
 - **Baumfällen:** Das Fällen ganzer Bäume wird jetzt durch das Blockmaterial (`Wood`/`Leaves`) ausgelöst statt durch den früheren Axt-Modus.
 
 ### Entfernt
 
 - Die Itemvarianten mit den Suffixen `-mp`, `-ma` und `-ms` sowie die zugehörigen Toolmode-Texte und Übersetzungen.
+- Die Bereitschafts- und Leerlaufanimationen von Axt und Schaufel (`axeready`, `shovelready`, `shovelidle`). Da die Pose erst beim Abbauen wechselt, kommen sie nicht mehr zum Einsatz.
 
 ### Behoben
 
