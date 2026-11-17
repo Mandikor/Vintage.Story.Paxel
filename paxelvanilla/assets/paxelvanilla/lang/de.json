@@ -1,90 +1,73 @@
 {
-  // === Tab Name for Creative Mode ===
-  "game:tabname-paxelvanilla": "Paxel (vanilla)",
-
-
-  // === Block descriptions ===
-
-  // Claymold
-  "paxelvanilla:block-toolmold-blue-raw-paxel": "Rohe blaue Paxelform",
-  "paxelvanilla:block-toolmold-fire-raw-paxel": "Rohe Schamott-Paxelform",
-  "paxelvanilla:block-toolmold-red-raw-paxel": "Rohe rote Paxelform",
-
-  "paxelvanilla:block-toolmold-blue-fired-paxel": "Dunkelbraune Paxelform",
-  "paxelvanilla:block-toolmold-black-fired-paxel": "Schwarze Paxelform",
-  "paxelvanilla:block-toolmold-brown-fired-paxel": "Braune Paxelform",
-  "paxelvanilla:block-toolmold-cream-fired-paxel": "Cremefarbene Paxelform",
-  "paxelvanilla:block-toolmold-fire-fired-paxel": "Schamott Paxelform",
-  "paxelvanilla:block-toolmold-gray-fired-paxel": "Graue Paxelform",
-  "paxelvanilla:block-toolmold-orange-fired-paxel": "Orange Paxelform",
-  "paxelvanilla:block-toolmold-red-fired-paxel": "Rote Paxelform",
-  "paxelvanilla:block-toolmold-tan-fired-paxel": "Hellbraune Paxelform",
-  "paxelvanilla:block-toolmold-earthyorange-fired-paxel": "Erdig-orange Paxelform",
-
-  "paxelvanilla:blockcraftdesc-toolmold-*-raw-paxel": "Um Paxelköpfe direkt aus geschmolzenem Metall herzustellen",
-
-  "paxelvanilla:block-handbooktext-toolmold-fire-fired-paxel": "<strong>Note:<\/strong>Nur diese Schamott-Paxelform kann dauerhaft verwendet werden.<br><br><strong>Achtung:<\/strong> Wenn eine Form mit geschmolzenem Metall nass wird, zerbricht sie und ein Teil des Metalls geht verloren.",
-  "paxelvanilla:block-handbooktext-toolmold-*-fired-paxel": "<strong>Hinweis:<\/strong>Paxelformen können nur einmal verwendet werden. Du musst die Form zerbrechen, um den Paxelkopf zu entfernen.<br><br><strong>Achtung:<\/strong> Wenn eine Form mit geschmolzenem Metall nass wird, zerbricht sie und ein Teil des Metalls geht verloren.",
-
-
-  // === Item descriptions ===
-
-  // Vanilla Stone Paxels
+  "game:tabname-paxelvanilla": "Paxel (Vanilla)",
+  "paxelvanilla:block-toolmold-blue-raw-paxel": "Ungebrannte Paxel-Gussform (Blauer Ton)",
+  "paxelvanilla:block-toolmold-fire-raw-paxel": "Ungebrannte Paxel-Gussform (Schamott)",
+  "paxelvanilla:block-toolmold-red-raw-paxel": "Ungebrannte Paxel-Gussform (Roter Ton)",
+  "paxelvanilla:blockdesc-toolmold-*-raw-*": "<br><br>Vor der Verwendung im Grubenofen brennen.",
+  "paxelvanilla:block-toolmold-blue-fired-paxel": "Keramische Paxel-Gussform (Dunkelbraun)",
+  "paxelvanilla:block-toolmold-black-fired-paxel": "Keramische Paxel-Gussform (Schwarz)",
+  "paxelvanilla:block-toolmold-brown-fired-paxel": "Keramische Paxel-Gussform (Braun)",
+  "paxelvanilla:block-toolmold-cream-fired-paxel": "Keramische Paxel-Gussform (Cremefarben)",
+  "paxelvanilla:block-toolmold-fire-fired-paxel": "Keramische Paxel-Gussform (Schamott)",
+  "paxelvanilla:block-toolmold-gray-fired-paxel": "Keramische Paxel-Gussform (Grau)",
+  "paxelvanilla:block-toolmold-orange-fired-paxel": "Keramische Paxel-Gussform (Orange)",
+  "paxelvanilla:block-toolmold-red-fired-paxel": "Keramische Paxel-Gussform (Rot)",
+  "paxelvanilla:block-toolmold-tan-fired-paxel": "Keramische Paxel-Gussform (Hellbraun)",
+  "paxelvanilla:block-toolmold-earthyorange-fired-paxel": "Keramische Paxel-Gussform (Erdorange)",
+  "paxelvanilla:blockdesc-toolmold-fire-fired-*": "<br><br><strong>Nur die Schamottform ist wiederverwendbar.</strong><br><br>Eine Form mit flüssigem Metall darf nicht nass werden: Sie zerbricht und ein Teil des Metalls geht verloren.",
+  "paxelvanilla:blockdesc-toolmold-*-fired-*": "<br><br><strong>Diese Form ist nur einmal verwendbar. Zerbrich sie, um den Paxelkopf zu entnehmen.</strong><br><br>Eine Form mit flüssigem Metall darf nicht nass werden: Sie zerbricht und ein Teil des Metalls geht verloren.",
+  "paxelvanilla:blockcraftdesc-toolmold-*-raw-paxel": "Zum Gießen von Paxelköpfen direkt aus flüssigem Metall.",
+  "paxelvanilla:block-handbooktext-toolmold-fire-fired-paxel": "<strong>Nur die Schamottform ist wiederverwendbar.</strong><br><br>Eine Form mit flüssigem Metall darf nicht nass werden: Sie zerbricht und ein Teil des Metalls geht verloren.",
+  "paxelvanilla:block-handbooktext-toolmold-*-fired-paxel": "<strong>Diese Form ist nur einmal verwendbar. Zerbrich sie, um den Paxelkopf zu entnehmen.</strong><br><br>Eine Form mit flüssigem Metall darf nicht nass werden: Sie zerbricht und ein Teil des Metalls geht verloren.",
   "paxelvanilla:item-paxelhead-andesite": "Paxelkopf (Andesit)",
-  "paxelvanilla:item-paxelhead-basalt": "Paxelkopf (Basalt)",
-  "paxelvanilla:item-paxelhead-chert": "Paxelkopf (Hornstein)",
-  "paxelvanilla:item-paxelhead-flint": "Paxelkopf (Feuerstein)",
-  "paxelvanilla:item-paxelhead-granite": "Paxelkopf (Granit)",
-  "paxelvanilla:item-paxelhead-obsidian": "Paxelkopf (Obsidian)",
-  "paxelvanilla:item-paxelhead-peridotite": "Paxelkopf (Peridotit)",
-
   "paxelvanilla:item-paxel-andesite": "Paxel (Andesit)",
-  "paxelvanilla:item-paxel-basalt": "Paxel (Basalt)",
-  "paxelvanilla:item-paxel-chert": "Paxel (Hornstein)",
-  "paxelvanilla:item-paxel-flint": "Paxel (Feuerstein)",
-  "paxelvanilla:item-paxel-granite": "Paxel (Granit)",
-  "paxelvanilla:item-paxel-obsidian": "Paxel (Obsidian)",
-  "paxelvanilla:item-paxel-peridotite": "Paxel (Peridotit)",
-
   "paxelvanilla:item-paxel-bone-andesite": "Paxel (Andesit, Knochen)",
+  "paxelvanilla:item-paxelhead-basalt": "Paxelkopf (Basalt)",
+  "paxelvanilla:item-paxel-basalt": "Paxel (Basalt)",
   "paxelvanilla:item-paxel-bone-basalt": "Paxel (Basalt, Knochen)",
+  "paxelvanilla:item-paxelhead-chert": "Paxelkopf (Hornstein)",
+  "paxelvanilla:item-paxel-chert": "Paxel (Hornstein)",
   "paxelvanilla:item-paxel-bone-chert": "Paxel (Hornstein, Knochen)",
+  "paxelvanilla:item-paxelhead-flint": "Paxelkopf (Feuerstein)",
+  "paxelvanilla:item-paxel-flint": "Paxel (Feuerstein)",
   "paxelvanilla:item-paxel-bone-flint": "Paxel (Feuerstein, Knochen)",
+  "paxelvanilla:item-paxelhead-granite": "Paxelkopf (Granit)",
+  "paxelvanilla:item-paxel-granite": "Paxel (Granit)",
   "paxelvanilla:item-paxel-bone-granite": "Paxel (Granit, Knochen)",
+  "paxelvanilla:item-paxelhead-obsidian": "Paxelkopf (Obsidian)",
+  "paxelvanilla:item-paxel-obsidian": "Paxel (Obsidian)",
   "paxelvanilla:item-paxel-bone-obsidian": "Paxel (Obsidian, Knochen)",
+  "paxelvanilla:item-paxelhead-peridotite": "Paxelkopf (Peridotit)",
+  "paxelvanilla:item-paxel-peridotite": "Paxel (Peridotit)",
   "paxelvanilla:item-paxel-bone-peridotite": "Paxel (Peridotit, Knochen)",
-
-  // Vanilla Metal Paxels
   "paxelvanilla:item-paxelhead-copper": "Paxelkopf (Kupfer)",
-  "paxelvanilla:item-paxelhead-tinbronze": "Paxelkopf (Zinnbronze)",
-  "paxelvanilla:item-paxelhead-bismuthbronze": "Paxelkopf (Wismutbronze)",
-  "paxelvanilla:item-paxelhead-blackbronze": "Paxelkopf (Schwarzbronze)",
-  "paxelvanilla:item-paxelhead-gold": "Paxelkopf (Gold)",
-  "paxelvanilla:item-paxelhead-silver": "Paxelkopf (Silber)",
-  "paxelvanilla:item-paxelhead-iron": "Paxelkopf (Eisen)",
-  "paxelvanilla:item-paxelhead-meteoriciron": "Paxelkopf (Meteoreisen)",
-  "paxelvanilla:item-paxelhead-steel": "Paxelkopf (Stahl)",
-
   "paxelvanilla:item-paxel-copper": "Paxel (Kupfer)",
+  "paxelvanilla:item-paxelhead-tinbronze": "Paxelkopf (Zinnbronze)",
   "paxelvanilla:item-paxel-tinbronze": "Paxel (Zinnbronze)",
-  "paxelvanilla:item-paxel-bismuthbronze": "Paxel (Wismutbronze)",
+  "paxelvanilla:item-paxelhead-bismuthbronze": "Paxelkopf (Bismutbronze)",
+  "paxelvanilla:item-paxel-bismuthbronze": "Paxel (Bismutbronze)",
+  "paxelvanilla:item-paxelhead-blackbronze": "Paxelkopf (Schwarzbronze)",
   "paxelvanilla:item-paxel-blackbronze": "Paxel (Schwarzbronze)",
-  "paxelvanilla:item-paxel-gold": "Paxel (Gold)",
+  "paxelvanilla:item-paxelhead-silver": "Paxelkopf (Silber)",
   "paxelvanilla:item-paxel-silver": "Paxel (Silber)",
+  "paxelvanilla:item-paxelhead-gold": "Paxelkopf (Gold)",
+  "paxelvanilla:item-paxel-gold": "Paxel (Gold)",
+  "paxelvanilla:item-paxelhead-iron": "Paxelkopf (Eisen)",
   "paxelvanilla:item-paxel-iron": "Paxel (Eisen)",
+  "paxelvanilla:item-paxelhead-meteoriciron": "Paxelkopf (Meteoreisen)",
   "paxelvanilla:item-paxel-meteoriciron": "Paxel (Meteoreisen)",
+  "paxelvanilla:item-paxelhead-steel": "Paxelkopf (Stahl)",
   "paxelvanilla:item-paxel-steel": "Paxel (Stahl)",
-
-  // Schematics
-  "paxelvanilla:item-schematic-paxel": "Paxel Bauplan",
-  "paxelvanilla:item-rolled-schematic-paxel": "aufgerollter Paxel Bauplan",
-
-
-  // === Handbook Descriptions ===
-  "paxelvanilla:paxelhead-handbook-title": "",
-  "paxelvanilla:paxelhead-handbook-text": "",
-
-  "paxelvanilla:paxel-handbook-title": "",
-  "paxelvanilla:paxel-handbook-text": ""
-
+  "paxelvanilla:item-schematic-paxel": "Paxel-Bauplan",
+  "paxelvanilla:item-rolled-schematic-paxel": "Aufgerollter Paxel-Bauplan",
+  "paxelvanilla:paxelhead-handbook-title": "Paxelkopf",
+  "paxelvanilla:paxelhead-handbook-text": "Zum Gießen von Paxelköpfen direkt aus flüssigem Metall.",
+  "paxelvanilla:paxel-handbook-title": "Paxel",
+  "paxelvanilla:paxel-handbook-text": "Vereint Spitzhacke, Axt und Schaufel in einem Werkzeug.",
+  "paxelvanilla:item-glue-stick": "Klebestift",
+  "paxelvanilla:block-moldframe-*-*-mold0": "Paxel-Gussrahmen (0)",
+  "paxelvanilla:block-moldframe-*-*-mold1": "Paxel-Gussrahmen (1)",
+  "paxelvanilla:block-moldframe-*-*-mold2": "Paxel-Gussrahmen (2)",
+  "paxelvanilla:block-moldframe-*-*-mold3": "Paxel-Gussrahmen (3)",
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-Gussrahmen (4)"
 }

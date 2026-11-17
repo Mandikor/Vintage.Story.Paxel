@@ -1,95 +1,73 @@
 {
-  // Japanese localization file for 'Paxel'.
-  // Mod Version: v1.3.0
-  // Translated By: Macoto Hino
-  // Machine translation using PCOT and DeepL.
-
-  // === Tab Name for Creative Mode ===
-  "game:tabname-paxelvanilla": "Paxel (vanilla)",
-
-
-  // === Block descriptions ===
-
-  // Claymold
-  "paxelvanilla:block-toolmold-blue-raw-paxel": "Raw blue clay paxel mold",
-  "paxelvanilla:block-toolmold-fire-raw-paxel": "Raw fire clay paxel mold",
-  "paxelvanilla:block-toolmold-red-raw-paxel": "Raw red clay paxel mold",
-
-  "paxelvanilla:block-toolmold-blue-fired-paxel": "Dark brown ceramic paxel mold",
-  "paxelvanilla:block-toolmold-black-fired-paxel": "Black ceramic paxel mold",
-  "paxelvanilla:block-toolmold-brown-fired-paxel": "Brown ceramic paxel mold",
-  "paxelvanilla:block-toolmold-cream-fired-paxel": "Cream ceramic paxel mold",
-  "paxelvanilla:block-toolmold-fire-fired-paxel": "Fireclay ceramic paxel mold",
-  "paxelvanilla:block-toolmold-gray-fired-paxel": "Gray ceramic paxel mold",
-  "paxelvanilla:block-toolmold-orange-fired-paxel": "Orange ceramic paxel mold",
-  "paxelvanilla:block-toolmold-red-fired-paxel": "Red ceramic paxel mold",
-  "paxelvanilla:block-toolmold-tan-fired-paxel": "Tan ceramic paxel mold",
-  "paxelvanilla:block-toolmold-earthyorange-fired-paxel": "Earthyorange ceramic paxel mold",
-
-  "paxelvanilla:blockcraftdesc-toolmold-*-raw-paxel": "To create paxel heads directly from molten metal",
-
-  "paxelvanilla:block-handbooktext-toolmold-fire-fired-paxel": "<strong>Note:<\/strong>Only this fireclay mold can be used permanently.<br><br><strong>Caution:<\/strong> Getting a mold with molten metal in it wet will cause the mold to shatter, and you will lose some of the metal.",
-  "paxelvanilla:block-handbooktext-toolmold-*-fired-paxel": "<strong>Note:<\/strong>Paxel molds are single-use molds. You will have to break the mold to remove the paxelhead.<br><br><strong>Caution:<\/strong> Getting a mold with molten metal in it wet will cause the mold to shatter, and you will lose some of the metal.",
-
-
-  // === Item descriptions ===
-
-  // Vanilla Stone Paxels
-  "paxelvanilla:item-paxelhead-andesite": "パクセルヘッド(安山岩)",
-  "paxelvanilla:item-paxelhead-basalt": "パクセルヘッド(玄武岩)",
-  "paxelvanilla:item-paxelhead-chert": "パクセルヘッド(チャート)",
-  "paxelvanilla:item-paxelhead-flint": "パクセルヘッド(火打石)",
-  "paxelvanilla:item-paxelhead-granite": "パクセルヘッド(花崗岩)",
-  "paxelvanilla:item-paxelhead-obsidian": "パクセルヘッド(黒曜石)",
-  "paxelvanilla:item-paxelhead-peridotite": "パクセルヘッド(かんらん岩)",
-
-  "paxelvanilla:item-paxel-andesite": "パクセル(安山岩)",
-  "paxelvanilla:item-paxel-basalt": "パクセル(玄武岩)",
-  "paxelvanilla:item-paxel-chert": "パクセル(チャート)",
-  "paxelvanilla:item-paxel-flint": "パクセル(火打石)",
-  "paxelvanilla:item-paxel-granite": "パクセル(花崗岩)",
-  "paxelvanilla:item-paxel-obsidian": "パクセル(黒曜石)",
-  "paxelvanilla:item-paxel-peridotite": "パクセル(かんらん岩)",
-
-  "paxelvanilla:item-paxel-bone-andesite": "パクセル(安山岩、骨)",
-  "paxelvanilla:item-paxel-bone-basalt": "パクセル(玄武岩、骨)",
-  "paxelvanilla:item-paxel-bone-chert": "パクセル(チャート、骨)",
-  "paxelvanilla:item-paxel-bone-flint": "パクセル(火打石、骨)",
-  "paxelvanilla:item-paxel-bone-granite": "パクセル(花崗岩、骨)",
-  "paxelvanilla:item-paxel-bone-obsidian": "パクセル(黒曜石、骨)",
-  "paxelvanilla:item-paxel-bone-peridotite": "パクセル(かんらん岩、骨)",
-
-  // Vanilla Metal Paxels
-  "paxelvanilla:item-paxelhead-copper": "パクセルヘッド(銅)",
-  "paxelvanilla:item-paxelhead-tinbronze": "パクセルヘッド(スズ青銅)",
-  "paxelvanilla:item-paxelhead-bismuthbronze": "パクセルヘッド(ビスマス青銅)",
-  "paxelvanilla:item-paxelhead-blackbronze": "パクセルヘッド(黒青銅)",
-  "paxelvanilla:item-paxelhead-gold": "パクセルヘッド(金)",
-  "paxelvanilla:item-paxelhead-silver": "パクセルヘッド(銀)",
-  "paxelvanilla:item-paxelhead-iron": "パクセルヘッド(鉄)",
-  "paxelvanilla:item-paxelhead-meteoriciron": "パクセルヘッド(隕鉄)",
-  "paxelvanilla:item-paxelhead-steel": "パクセルヘッド(鋼)",
-
-  "paxelvanilla:item-paxel-copper": "パクセル(銅)",
-  "paxelvanilla:item-paxel-tinbronze": "パクセル(スズ青銅)",
-  "paxelvanilla:item-paxel-bismuthbronze": "パクセル(ビスマス青銅)",
-  "paxelvanilla:item-paxel-blackbronze": "パクセル(黒青銅)",
-  "paxelvanilla:item-paxel-gold": "パクセル(金)",
-  "paxelvanilla:item-paxel-silver": "パクセル(銀)",
-  "paxelvanilla:item-paxel-iron": "パクセル(鉄)",
-  "paxelvanilla:item-paxel-meteoriciron": "パクセル(隕鉄)",
-  "paxelvanilla:item-paxel-steel": "パクセル(鋼)",
-
-  // Schematics
-  "paxelvanilla:item-schematic-paxel": "Paxel Schematic",
-  "paxelvanilla:item-rolled-schematic-paxel": "Paxel Schematic Scroll",
-
-
-  // === Handbook Descriptions ===
-  "paxelvanilla:paxelhead-handbook-title": "",
-  "paxelvanilla:paxelhead-handbook-text": "",
-
-  "paxelvanilla:paxel-handbook-title": "",
-  "paxelvanilla:paxel-handbook-text": ""
-
+  "game:tabname-paxelvanilla": "パクセル（Vanilla）",
+  "paxelvanilla:block-toolmold-blue-raw-paxel": "未焼成のパクセル鋳型（青粘土）",
+  "paxelvanilla:block-toolmold-fire-raw-paxel": "未焼成のパクセル鋳型（耐火粘土）",
+  "paxelvanilla:block-toolmold-red-raw-paxel": "未焼成のパクセル鋳型（赤粘土）",
+  "paxelvanilla:blockdesc-toolmold-*-raw-*": "<br><br>使用前に穴窯で焼成してください。",
+  "paxelvanilla:block-toolmold-blue-fired-paxel": "陶製のパクセル鋳型（こげ茶）",
+  "paxelvanilla:block-toolmold-black-fired-paxel": "陶製のパクセル鋳型（黒）",
+  "paxelvanilla:block-toolmold-brown-fired-paxel": "陶製のパクセル鋳型（茶）",
+  "paxelvanilla:block-toolmold-cream-fired-paxel": "陶製のパクセル鋳型（クリーム色）",
+  "paxelvanilla:block-toolmold-fire-fired-paxel": "陶製のパクセル鋳型（耐火粘土）",
+  "paxelvanilla:block-toolmold-gray-fired-paxel": "陶製のパクセル鋳型（灰色）",
+  "paxelvanilla:block-toolmold-orange-fired-paxel": "陶製のパクセル鋳型（オレンジ）",
+  "paxelvanilla:block-toolmold-red-fired-paxel": "陶製のパクセル鋳型（赤）",
+  "paxelvanilla:block-toolmold-tan-fired-paxel": "陶製のパクセル鋳型（薄茶）",
+  "paxelvanilla:block-toolmold-earthyorange-fired-paxel": "陶製のパクセル鋳型（土色のオレンジ）",
+  "paxelvanilla:blockdesc-toolmold-fire-fired-*": "<br><br><strong>耐火粘土の鋳型のみ繰り返し使用できます。</strong><br><br>溶けた金属が入った鋳型を濡らさないでください。鋳型が割れ、金属の一部が失われます。",
+  "paxelvanilla:blockdesc-toolmold-*-fired-*": "<br><br><strong>この鋳型は使い捨てです。パクセルヘッドを取り出すには鋳型を壊してください。</strong><br><br>溶けた金属が入った鋳型を濡らさないでください。鋳型が割れ、金属の一部が失われます。",
+  "paxelvanilla:blockcraftdesc-toolmold-*-raw-paxel": "溶けた金属からパクセルヘッドを直接鋳造するための鋳型です。",
+  "paxelvanilla:block-handbooktext-toolmold-fire-fired-paxel": "<strong>耐火粘土の鋳型のみ繰り返し使用できます。</strong><br><br>溶けた金属が入った鋳型を濡らさないでください。鋳型が割れ、金属の一部が失われます。",
+  "paxelvanilla:block-handbooktext-toolmold-*-fired-paxel": "<strong>この鋳型は使い捨てです。パクセルヘッドを取り出すには鋳型を壊してください。</strong><br><br>溶けた金属が入った鋳型を濡らさないでください。鋳型が割れ、金属の一部が失われます。",
+  "paxelvanilla:item-paxelhead-andesite": "パクセルヘッド（安山岩）",
+  "paxelvanilla:item-paxel-andesite": "パクセル（安山岩）",
+  "paxelvanilla:item-paxel-bone-andesite": "パクセル（安山岩、骨）",
+  "paxelvanilla:item-paxelhead-basalt": "パクセルヘッド（玄武岩）",
+  "paxelvanilla:item-paxel-basalt": "パクセル（玄武岩）",
+  "paxelvanilla:item-paxel-bone-basalt": "パクセル（玄武岩、骨）",
+  "paxelvanilla:item-paxelhead-chert": "パクセルヘッド（チャート）",
+  "paxelvanilla:item-paxel-chert": "パクセル（チャート）",
+  "paxelvanilla:item-paxel-bone-chert": "パクセル（チャート、骨）",
+  "paxelvanilla:item-paxelhead-flint": "パクセルヘッド（火打石）",
+  "paxelvanilla:item-paxel-flint": "パクセル（火打石）",
+  "paxelvanilla:item-paxel-bone-flint": "パクセル（火打石、骨）",
+  "paxelvanilla:item-paxelhead-granite": "パクセルヘッド（花崗岩）",
+  "paxelvanilla:item-paxel-granite": "パクセル（花崗岩）",
+  "paxelvanilla:item-paxel-bone-granite": "パクセル（花崗岩、骨）",
+  "paxelvanilla:item-paxelhead-obsidian": "パクセルヘッド（黒曜石）",
+  "paxelvanilla:item-paxel-obsidian": "パクセル（黒曜石）",
+  "paxelvanilla:item-paxel-bone-obsidian": "パクセル（黒曜石、骨）",
+  "paxelvanilla:item-paxelhead-peridotite": "パクセルヘッド（かんらん岩）",
+  "paxelvanilla:item-paxel-peridotite": "パクセル（かんらん岩）",
+  "paxelvanilla:item-paxel-bone-peridotite": "パクセル（かんらん岩、骨）",
+  "paxelvanilla:item-paxelhead-copper": "パクセルヘッド（銅）",
+  "paxelvanilla:item-paxel-copper": "パクセル（銅）",
+  "paxelvanilla:item-paxelhead-tinbronze": "パクセルヘッド（スズ青銅）",
+  "paxelvanilla:item-paxel-tinbronze": "パクセル（スズ青銅）",
+  "paxelvanilla:item-paxelhead-bismuthbronze": "パクセルヘッド（ビスマス青銅）",
+  "paxelvanilla:item-paxel-bismuthbronze": "パクセル（ビスマス青銅）",
+  "paxelvanilla:item-paxelhead-blackbronze": "パクセルヘッド（黒青銅）",
+  "paxelvanilla:item-paxel-blackbronze": "パクセル（黒青銅）",
+  "paxelvanilla:item-paxelhead-silver": "パクセルヘッド（銀）",
+  "paxelvanilla:item-paxel-silver": "パクセル（銀）",
+  "paxelvanilla:item-paxelhead-gold": "パクセルヘッド（金）",
+  "paxelvanilla:item-paxel-gold": "パクセル（金）",
+  "paxelvanilla:item-paxelhead-iron": "パクセルヘッド（鉄）",
+  "paxelvanilla:item-paxel-iron": "パクセル（鉄）",
+  "paxelvanilla:item-paxelhead-meteoriciron": "パクセルヘッド（隕鉄）",
+  "paxelvanilla:item-paxel-meteoriciron": "パクセル（隕鉄）",
+  "paxelvanilla:item-paxelhead-steel": "パクセルヘッド（鋼鉄）",
+  "paxelvanilla:item-paxel-steel": "パクセル（鋼鉄）",
+  "paxelvanilla:item-schematic-paxel": "パクセルの設計図",
+  "paxelvanilla:item-rolled-schematic-paxel": "巻いたパクセルの設計図",
+  "paxelvanilla:paxelhead-handbook-title": "パクセルヘッド",
+  "paxelvanilla:paxelhead-handbook-text": "溶けた金属からパクセルヘッドを直接鋳造するための鋳型です。",
+  "paxelvanilla:paxel-handbook-title": "パクセル",
+  "paxelvanilla:paxel-handbook-text": "つるはし、斧、シャベルを一つにまとめた道具です。",
+  "paxelvanilla:item-glue-stick": "接着剤の棒",
+  "paxelvanilla:block-moldframe-*-*-mold0": "パクセル鋳型の枠（0）",
+  "paxelvanilla:block-moldframe-*-*-mold1": "パクセル鋳型の枠（1）",
+  "paxelvanilla:block-moldframe-*-*-mold2": "パクセル鋳型の枠（2）",
+  "paxelvanilla:block-moldframe-*-*-mold3": "パクセル鋳型の枠（3）",
+  "paxelvanilla:block-moldframe-*-*-mold4": "パクセル鋳型の枠（4）"
 }

@@ -1,97 +1,73 @@
 {
-  // === Tab Name for Creative Mode ===
-  "game:tabname-paxelvanilla": "Paxel (vanilla)",
-
-
-  // === Block descriptions ===
-
-  // Claymold
-  "paxelvanilla:block-toolmold-blue-raw-paxel": "Raw blue clay paxel mold",
-  "paxelvanilla:block-toolmold-fire-raw-paxel": "Raw fire clay paxel mold",
-  "paxelvanilla:block-toolmold-red-raw-paxel": "Raw red clay paxel mold",
-
-  "paxelvanilla:blockdesc-toolmold-*-raw-*": "<br><br>Fire in a Pit Kiln to use properly.",
-
-
-  "paxelvanilla:block-toolmold-blue-fired-paxel": "Dark brown ceramic paxel mold",
-  "paxelvanilla:block-toolmold-black-fired-paxel": "Black ceramic paxel mold",
-  "paxelvanilla:block-toolmold-brown-fired-paxel": "Brown ceramic paxel mold",
-  "paxelvanilla:block-toolmold-cream-fired-paxel": "Cream ceramic paxel mold",
-  "paxelvanilla:block-toolmold-fire-fired-paxel": "Fireclay ceramic paxel mold",
-  "paxelvanilla:block-toolmold-gray-fired-paxel": "Gray ceramic paxel mold",
-  "paxelvanilla:block-toolmold-orange-fired-paxel": "Orange ceramic paxel mold",
-  "paxelvanilla:block-toolmold-red-fired-paxel": "Red ceramic paxel mold",
-  "paxelvanilla:block-toolmold-tan-fired-paxel": "Tan ceramic paxel mold",
-  "paxelvanilla:block-toolmold-earthyorange-fired-paxel": "Earthyorange ceramic paxel mold",
-
-  "paxelvanilla:blockdesc-toolmold-fire-fired-*": "<br><br><strong>Note:<\/strong>Only this fireclay mold can be used permanently.<br><br><strong>Caution:<\/strong> Getting a mold with molten metal in it wet will cause the mold to shatter, and you will lose some of the metal.",
-  "paxelvanilla:blockdesc-toolmold-*-fired-*": "<br><br><strong>Note:<\/strong>Paxel molds are single-use molds. You will have to break the mold to remove the paxelhead.<br><br><strong>Caution:<\/strong> Getting a mold with molten metal in it wet will cause the mold to shatter, and you will lose some of the metal.",
-
-
-  "paxelvanilla:blockcraftdesc-toolmold-*-raw-paxel": "To create paxelheads directly from molten metal",
-
-  "paxelvanilla:block-handbooktext-toolmold-fire-fired-paxel": "<strong>Note:<\/strong>Only this fireclay mold can be used permanently.<br><br><strong>Caution:<\/strong> Getting a mold with molten metal in it wet will cause the mold to shatter, and you will lose some of the metal.",
-  "paxelvanilla:block-handbooktext-toolmold-*-fired-paxel": "<strong>Note:<\/strong>Paxel molds are single-use molds. You will have to break the mold to remove the paxelhead.<br><br><strong>Caution:<\/strong> Getting a mold with molten metal in it wet will cause the mold to shatter, and you will lose some of the metal.",
-
-
-  // === Item descriptions ===
-
-  // Vanilla Stone Paxels
-  "paxelvanilla:item-paxelhead-andesite": "Paxelhead (Andesite)",
-  "paxelvanilla:item-paxelhead-basalt": "Paxelhead (Basalt)",
-  "paxelvanilla:item-paxelhead-chert": "Paxelhead (Chert)",
-  "paxelvanilla:item-paxelhead-flint": "Paxelhead (Flint)",
-  "paxelvanilla:item-paxelhead-granite": "Paxelhead (Granite)",
-  "paxelvanilla:item-paxelhead-obsidian": "Paxelhead (Obsidian)",
-  "paxelvanilla:item-paxelhead-peridotite": "Paxelhead (Peridotite)",
-
+  "game:tabname-paxelvanilla": "Paxel (Vanilla)",
+  "paxelvanilla:block-toolmold-blue-raw-paxel": "Unfired Paxel mold (Blue clay)",
+  "paxelvanilla:block-toolmold-fire-raw-paxel": "Unfired Paxel mold (Fire clay)",
+  "paxelvanilla:block-toolmold-red-raw-paxel": "Unfired Paxel mold (Red clay)",
+  "paxelvanilla:blockdesc-toolmold-*-raw-*": "<br><br>Fire in a pit kiln before use.",
+  "paxelvanilla:block-toolmold-blue-fired-paxel": "Ceramic Paxel mold (Dark brown)",
+  "paxelvanilla:block-toolmold-black-fired-paxel": "Ceramic Paxel mold (Black)",
+  "paxelvanilla:block-toolmold-brown-fired-paxel": "Ceramic Paxel mold (Brown)",
+  "paxelvanilla:block-toolmold-cream-fired-paxel": "Ceramic Paxel mold (Cream)",
+  "paxelvanilla:block-toolmold-fire-fired-paxel": "Ceramic Paxel mold (Fire clay)",
+  "paxelvanilla:block-toolmold-gray-fired-paxel": "Ceramic Paxel mold (Gray)",
+  "paxelvanilla:block-toolmold-orange-fired-paxel": "Ceramic Paxel mold (Orange)",
+  "paxelvanilla:block-toolmold-red-fired-paxel": "Ceramic Paxel mold (Red)",
+  "paxelvanilla:block-toolmold-tan-fired-paxel": "Ceramic Paxel mold (Tan)",
+  "paxelvanilla:block-toolmold-earthyorange-fired-paxel": "Ceramic Paxel mold (Earthy orange)",
+  "paxelvanilla:blockdesc-toolmold-fire-fired-*": "<br><br><strong>Only the fire clay mold is reusable.</strong><br><br>Do not wet a mold containing molten metal: it will shatter and some metal will be lost.",
+  "paxelvanilla:blockdesc-toolmold-*-fired-*": "<br><br><strong>This mold is single-use. Break it to remove the Paxel head.</strong><br><br>Do not wet a mold containing molten metal: it will shatter and some metal will be lost.",
+  "paxelvanilla:blockcraftdesc-toolmold-*-raw-paxel": "For casting Paxel heads directly from molten metal.",
+  "paxelvanilla:block-handbooktext-toolmold-fire-fired-paxel": "<strong>Only the fire clay mold is reusable.</strong><br><br>Do not wet a mold containing molten metal: it will shatter and some metal will be lost.",
+  "paxelvanilla:block-handbooktext-toolmold-*-fired-paxel": "<strong>This mold is single-use. Break it to remove the Paxel head.</strong><br><br>Do not wet a mold containing molten metal: it will shatter and some metal will be lost.",
+  "paxelvanilla:item-paxelhead-andesite": "Paxel head (Andesite)",
   "paxelvanilla:item-paxel-andesite": "Paxel (Andesite)",
-  "paxelvanilla:item-paxel-basalt": "Paxel (Basalt)",
-  "paxelvanilla:item-paxel-chert": "Paxel (Chert)",
-  "paxelvanilla:item-paxel-flint": "Paxel (Flint)",
-  "paxelvanilla:item-paxel-granite": "Paxel (Granite)",
-  "paxelvanilla:item-paxel-obsidian": "Paxel (Obsidian)",
-  "paxelvanilla:item-paxel-peridotite": "Paxel (Peridotite)",
-
   "paxelvanilla:item-paxel-bone-andesite": "Paxel (Andesite, Bone)",
+  "paxelvanilla:item-paxelhead-basalt": "Paxel head (Basalt)",
+  "paxelvanilla:item-paxel-basalt": "Paxel (Basalt)",
   "paxelvanilla:item-paxel-bone-basalt": "Paxel (Basalt, Bone)",
+  "paxelvanilla:item-paxelhead-chert": "Paxel head (Chert)",
+  "paxelvanilla:item-paxel-chert": "Paxel (Chert)",
   "paxelvanilla:item-paxel-bone-chert": "Paxel (Chert, Bone)",
+  "paxelvanilla:item-paxelhead-flint": "Paxel head (Flint)",
+  "paxelvanilla:item-paxel-flint": "Paxel (Flint)",
   "paxelvanilla:item-paxel-bone-flint": "Paxel (Flint, Bone)",
+  "paxelvanilla:item-paxelhead-granite": "Paxel head (Granite)",
+  "paxelvanilla:item-paxel-granite": "Paxel (Granite)",
   "paxelvanilla:item-paxel-bone-granite": "Paxel (Granite, Bone)",
+  "paxelvanilla:item-paxelhead-obsidian": "Paxel head (Obsidian)",
+  "paxelvanilla:item-paxel-obsidian": "Paxel (Obsidian)",
   "paxelvanilla:item-paxel-bone-obsidian": "Paxel (Obsidian, Bone)",
+  "paxelvanilla:item-paxelhead-peridotite": "Paxel head (Peridotite)",
+  "paxelvanilla:item-paxel-peridotite": "Paxel (Peridotite)",
   "paxelvanilla:item-paxel-bone-peridotite": "Paxel (Peridotite, Bone)",
-
-  // Vanilla Metal Paxels
-  "paxelvanilla:item-paxelhead-copper": "Paxelhead (Copper)",
-  "paxelvanilla:item-paxelhead-tinbronze": "Paxelhead (Tin bronze)",
-  "paxelvanilla:item-paxelhead-bismuthbronze": "Paxelhead (Bismuth bronze)",
-  "paxelvanilla:item-paxelhead-blackbronze": "Paxelhead (Black bronze)",
-  "paxelvanilla:item-paxelhead-gold": "Paxelhead (Gold)",
-  "paxelvanilla:item-paxelhead-silver": "Paxelhead (Silver)",
-  "paxelvanilla:item-paxelhead-iron": "Paxelhead (Iron)",
-  "paxelvanilla:item-paxelhead-meteoriciron": "Paxelhead (Meteoric iron)",
-  "paxelvanilla:item-paxelhead-steel": "Paxelhead (Steel)",
-
+  "paxelvanilla:item-paxelhead-copper": "Paxel head (Copper)",
   "paxelvanilla:item-paxel-copper": "Paxel (Copper)",
+  "paxelvanilla:item-paxelhead-tinbronze": "Paxel head (Tin bronze)",
   "paxelvanilla:item-paxel-tinbronze": "Paxel (Tin bronze)",
+  "paxelvanilla:item-paxelhead-bismuthbronze": "Paxel head (Bismuth bronze)",
   "paxelvanilla:item-paxel-bismuthbronze": "Paxel (Bismuth bronze)",
+  "paxelvanilla:item-paxelhead-blackbronze": "Paxel head (Black bronze)",
   "paxelvanilla:item-paxel-blackbronze": "Paxel (Black bronze)",
-  "paxelvanilla:item-paxel-gold": "Paxel (Gold)",
+  "paxelvanilla:item-paxelhead-silver": "Paxel head (Silver)",
   "paxelvanilla:item-paxel-silver": "Paxel (Silver)",
+  "paxelvanilla:item-paxelhead-gold": "Paxel head (Gold)",
+  "paxelvanilla:item-paxel-gold": "Paxel (Gold)",
+  "paxelvanilla:item-paxelhead-iron": "Paxel head (Iron)",
   "paxelvanilla:item-paxel-iron": "Paxel (Iron)",
+  "paxelvanilla:item-paxelhead-meteoriciron": "Paxel head (Meteoric iron)",
   "paxelvanilla:item-paxel-meteoriciron": "Paxel (Meteoric iron)",
+  "paxelvanilla:item-paxelhead-steel": "Paxel head (Steel)",
   "paxelvanilla:item-paxel-steel": "Paxel (Steel)",
-
-  // Schematics
-  "paxelvanilla:item-schematic-paxel": "Paxel Schematic",
-  "paxelvanilla:item-rolled-schematic-paxel": "Paxel Schematic Scroll",
-
-
-  // === Handbook Descriptions ===
-  "paxelvanilla:paxelhead-handbook-title": "",
-  "paxelvanilla:paxelhead-handbook-text": "",
-
-  "paxelvanilla:paxel-handbook-title": "",
-  "paxelvanilla:paxel-handbook-text": ""
-
+  "paxelvanilla:item-schematic-paxel": "Paxel schematic",
+  "paxelvanilla:item-rolled-schematic-paxel": "Rolled Paxel schematic",
+  "paxelvanilla:paxelhead-handbook-title": "Paxel head",
+  "paxelvanilla:paxelhead-handbook-text": "For casting Paxel heads directly from molten metal.",
+  "paxelvanilla:paxel-handbook-title": "Paxel",
+  "paxelvanilla:paxel-handbook-text": "Combines a pickaxe, an axe and a shovel in one tool.",
+  "paxelvanilla:item-glue-stick": "Glue stick",
+  "paxelvanilla:block-moldframe-*-*-mold0": "Paxel mold frame (0)",
+  "paxelvanilla:block-moldframe-*-*-mold1": "Paxel mold frame (1)",
+  "paxelvanilla:block-moldframe-*-*-mold2": "Paxel mold frame (2)",
+  "paxelvanilla:block-moldframe-*-*-mold3": "Paxel mold frame (3)",
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel mold frame (4)"
 }

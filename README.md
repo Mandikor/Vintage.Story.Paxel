@@ -1,5 +1,20 @@
 # paxelvanilla
 
+## Übersetzungen
+
+`paxelvanilla/assets/paxelvanilla/lang/en.json` ist die englische Referenz für alle Sprachdateien.
+Alle Übersetzungen enthalten dieselben 71 Schlüssel. Abgedeckt sind die 33 Sprachen aus dem
+Sprachmenü der lokal geprüften Spielversion sowie die ebenfalls mitgelieferte rumänische
+Sprachdatei. Materialnamen orientieren sich an den Spielübersetzungen; fehlende und fachlich
+fehlerhafte Begriffe wurden ergänzt beziehungsweise korrigiert. Werkzeug-, Gussform-, Bauplan-,
+Klebestift- und Gussrahmennamen sowie Beschreibungstexte sind lokalisiert.
+
+Neue oder geänderte englische Einträge müssen in allen Sprachdateien nachgezogen werden.
+Dabei Schlüssel, Wildcards, Platzhalter und Formatierungstags beibehalten. Die bisherigen
+japanischen Itemübersetzungen stammen ursprünglich von Macoto Hino; sie wurden hier
+vereinheitlicht und um die fehlenden Texte ergänzt. Die neuen Übersetzungen sind KI-gestützt
+und noch nicht für jede Sprache von Muttersprachlern oder im Spiel geprüft.
+
 ## Rezeptdateien
 
 Die Grid-Rezepte für Paxel und Paxelköpfe liegen gemeinsam in `recipes/grid/paxel-stone.json`
