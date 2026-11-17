@@ -4,6 +4,9 @@ namespace paxelvanilla.src.config
 {
     public class ConfigClient
     {
+        // Increment whenever the configuration schema changes. Unversioned files load as version 0.
+        public const int CurrentConfigVersion = 1;
+        public int ConfigVersion;
 
         public Dictionary<string, bool> RecipeEnabled = new()
         {
@@ -45,6 +48,7 @@ namespace paxelvanilla.src.config
 
         public ConfigClient(ConfigClient previousConfig)
         {
+            ConfigVersion = CurrentConfigVersion;
             Merge(RecipeEnabled, previousConfig?.RecipeEnabled);
             Merge(LootEnabled, previousConfig?.LootEnabled);
             Merge(TraderEnabled, previousConfig?.TraderEnabled);

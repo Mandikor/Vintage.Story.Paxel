@@ -1,15 +1,8 @@
 ﻿global using System.Collections.Generic;
 global using Vintagestory.API.Client;
 global using Vintagestory.API.Common;
-global using Vintagestory.API.Config;
-global using Vintagestory.API.Server;
 using paxelvanilla.src.config;
 using paxelvanilla.src.item;
-using System;
-using System.Linq;
-using Vintagestory.API.Datastructures;
-using Vintagestory.API.Util;
-using Vintagestory.GameContent;
 
 #nullable disable
 
@@ -80,7 +73,7 @@ namespace paxelvanilla.src.system
 
             #region Paxels
 
-            // Vanilla - recipes for all standard paxels
+            // Vanilla - recipes for all stone paxels
             api.World.Config.SetBool("Paxel.Recipe.Enabled.Andesite", ConfigClient.RecipeEnabled["andesite"]);
             api.World.Config.SetBool("Paxel.Recipe.Enabled.Basalt", ConfigClient.RecipeEnabled["basalt"]);
             api.World.Config.SetBool("Paxel.Recipe.Enabled.Chert", ConfigClient.RecipeEnabled["chert"]);

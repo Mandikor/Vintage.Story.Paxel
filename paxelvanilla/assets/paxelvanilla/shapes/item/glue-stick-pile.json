@@ -9,8 +9,8 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"resin": "block/liquid/glue-hot",
-		"oak": "block/wood/debarked/oak"
+		"resin": "game:block/liquid/glue-hot",
+		"oak": "game:block/wood/debarked/oak"
 	},
 	"elements": [
 		{

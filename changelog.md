@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Mod.
 
+## Unveröffentlicht
+
+- Die 16 materialbezogenen Grid-Rezeptdateien sind in `paxel-stone.json` und `paxel-metal.json` zusammengefasst. Je zehn Vorlagen mit benannten Material-Wildcards und `allowedVariants` erzeugen dieselben 85 Herstellungsrezepte. Die 16 Disabler-Dateien sind durch `paxel-recipes.json` ersetzt; die Konfigurationsschalter schließen Materialien über `skipVariants` aus, ohne die anderen Varianten einer Vorlage zu deaktivieren.
+- Fertige Paxel verwenden vier gemeinsame Shapes statt 23 materialbezogener Dateien: Stein und Metall, jeweils normal und glänzend. Basis sind die bisherige Flint- und Kupferform. Material-, Griff- und Bindungstexturen bleiben pro Variante erhalten; Obsidian, Gold und Silber behalten ihre Reflexionseffekte. Eisen, Meteoreisen und Stahl verwenden nun ebenfalls die gemeinsame Metallgeometrie, Andesit die gemeinsame Steingeometrie.
+- Konfiguration mit eigener Schema-Version versehen. Beim Laden werden vorhandene Werte übernommen und fehlende Einträge sowie leere Abschnitte ergänzt; die gespeicherte, bereinigte Instanz wird sofort verwendet.
+
 ## 1.1.0 – 2026-11-15
 
 ### Geändert

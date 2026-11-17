@@ -8,46 +8,40 @@ namespace paxelvanilla.src.config
 
         public static ConfigClient ReadConfig(ICoreAPI api)
         {
-            ConfigClient config;
+            ConfigClient previousConfig;
 
             try
             {
-                config = LoadConfig(api);
-
-                if (config == null)
-                {
-                    GenerateConfig(api);
-                    config = LoadConfig(api);
-                }
-                else
-                {
-                    GenerateConfig(api, config);
-                }
+                previousConfig = LoadConfig(api);
             }
-            catch
+            catch (System.Exception exception)
             {
-                GenerateConfig(api);
-                config = LoadConfig(api);
+                api.Logger.Warning("Could not read {0}; using defaults: {1}", jsonConfig, exception.Message);
+                previousConfig = null;
             }
 
+            // Normalize even current files so deleted keys and null sections are repaired.
+            // Return exactly the instance that is saved and used for this session.
+            ConfigClient config = Normalize(previousConfig);
+            api.StoreModConfig(config, jsonConfig);
             return config;
         }
 
-        public static void WriteConfig(ICoreAPI api, ConfigClient config) => GenerateConfig(api, config);
+        public static void WriteConfig(ICoreAPI api, ConfigClient config) => api.StoreModConfig(Normalize(config), jsonConfig);
+
+        private static ConfigClient Normalize(ConfigClient previousConfig)
+        {
+            if (previousConfig != null && previousConfig.ConfigVersion > ConfigClient.CurrentConfigVersion)
+            {
+                throw new System.InvalidOperationException("The Paxel configuration was written by a newer mod version and cannot be downgraded safely.");
+            }
+
+            return new ConfigClient(previousConfig);
+        }
 
         private static ConfigClient LoadConfig(ICoreAPI api)
         {
             return api.LoadModConfig<ConfigClient>(jsonConfig);
-        }
-
-        private static void GenerateConfig(ICoreAPI api)
-        {
-            api.StoreModConfig(new ConfigClient(), jsonConfig);
-        }
-
-        private static void GenerateConfig(ICoreAPI api, ConfigClient previousConfig)
-        {
-            api.StoreModConfig(new ConfigClient(previousConfig), jsonConfig);
         }
 
     }
