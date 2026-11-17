@@ -1,7 +1,10 @@
 {
 	"code": "moldframe",
 
-  "class": "Block",
+  "class": "PaxelMoldFrame",
+  "entityClass": "PaxelMoldFrame",
+  "maxStackSize": 1,
+  "entityBehaviors": [{ "name": "TemperatureSensitive" }],
 
 	"behaviors": [
 		{ "name": "Lockable" },
@@ -9,7 +12,7 @@
 	],
 
 	"variantgroups": [
-		{ "code": "metal", "states": ["copper", "tinbronze", "bismuthbronze", "blackbronze", "iron", "meteoriciron", "steel"] },
+		{ "code": "metal", "states": ["iron"] },
 		{ "code": "color", "states": ["blue", "black", "brown", "cream", "earthyorange", "fire", "gray", "orange", "red", "tan"] },
 		{ "code": "type", "states": ["mold0", "mold1", "mold2", "mold3", "mold4"] }
 	],
@@ -24,7 +27,7 @@
 		"plain1": {"base": "game:block/wood/carved/acacia/normal/plain1" }
 	},
 
-	"creativeinventory": { "paxelvanilla": ["*-mold0", "*-mold4"] },
+	"creativeinventory": { "paxelvanilla": ["*-blue-mold0"] },
 
 	"drawtype": "json",
 

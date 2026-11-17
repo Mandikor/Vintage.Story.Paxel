@@ -2,6 +2,20 @@
 
 A Vintage Story multitool combining a pickaxe, axe, and shovel. The tool type and mining animation change automatically to match the targeted block material.
 
+## Paxel mold frame
+
+The iron mold frame holds up to four fired Paxel molds. Right-click with a mold to add it. Each mold keeps its own clay color, metal content, and temperature. Pouring fills the molds from bottom to top, using 300 units per Paxel head.
+
+Placement follows the player’s viewing direction, with the upper handles on the left and right. The add-mold interaction hint disappears while all four slots are occupied.
+
+Right-click a filled, hardened mold with an empty active hand to collect its head. Single-use molds are consumed; reusable molds remain. **Ctrl + right-click** an empty mold with an empty active hand to remove that specific mold. Molds above an emptied position slide down automatically. Filled molds cannot be removed.
+
+Breaking the frame preserves its contents inside the dropped frame item, including unfinished casts. Place it again to restore them. The frame currently has no crafting recipe and is available in the creative inventory. Its metal variant remains `iron` so more metals can be added later.
+
+Rain and watering cool only the topmost mold, using the normal thermal-shock rules. A shattered mold is removed and its recoverable metal bits drop beside the frame. Contact with an exposed mold hotter than 300 °C causes the same intermittent fire damage as a normal tool mold.
+
+Single-player testing has confirmed placement orientation, state-dependent interaction hints, the metal surface height, contact damage, and hot molds shattering in rain. Automated checks cover casting, individual colors and temperatures, removal and compaction, save/load, cooling, and thermal shock. Interrupted pours, save/reload during gameplay, and multiplayer still require targeted in-game testing.
+
 ## Mining modes and preview
 
 Press **F** to select a mining pattern for each Paxel. Available modes depend on its material:

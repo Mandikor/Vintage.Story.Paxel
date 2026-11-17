@@ -3,6 +3,7 @@ global using Vintagestory.API.Client;
 global using Vintagestory.API.Common;
 using paxelvanilla.src.config;
 using paxelvanilla.src.item;
+using paxelvanilla.src.block;
 
 #nullable disable
 
@@ -103,6 +104,8 @@ namespace paxelvanilla.src.system
             base.Start(api);
 
             api.RegisterItemClass("ItemPaxelMT", typeof(ItemPaxelMT));
+            api.RegisterBlockClass("PaxelMoldFrame", typeof(BlockMoldFrame));
+            api.RegisterBlockEntityClass("PaxelMoldFrame", typeof(BlockEntityMoldFrame));
             //api.RegisterItemClass("ItemSchematicPaxel", typeof(ItemSchematicPaxel));
 
             api.World.Logger.Event("started '{0}' mod", Mod.Info.Name);
