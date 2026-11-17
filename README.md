@@ -75,6 +75,8 @@ Related tool ingredients share the name `material`, allowing the game to generat
 
 `patches/disabler/paxel-recipes.json` adds disabled materials to the `skipVariants` lists of all named material ingredients. When changing templates, update the patches' recipe indices, ingredient keys, and variant lists accordingly.
 
+`patches/disabler/paxel-smithing.json` applies the same metal switches to the Paxel-head smithing recipe by adding disabled metals to its ingredient's `skipVariants` list.
+
 ## Configuration
 
 `Paxel_Vanilla_Config.json` has its own `ConfigVersion`, independent of the mod version. Files without a version number are treated as version 0.

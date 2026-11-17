@@ -4,6 +4,7 @@ Alle nennenswerten Änderungen an diesem Mod.
 
 ## Unveröffentlicht
 
+- Materialschalter schließen deaktivierte Metalle jetzt auch im Schmiederezept für Paxelköpfe über `skipVariants` aus.
 - Abbaumodi nach Paxel-Material beschränkt: Stein (auch Knochengriffe) erhält drei, Kupfer/Bronzen/Gold/Silber fünf und Eisen/Meteoreisen/Stahl sechs Modi. Ungültige oder nicht freigegebene gespeicherte Modi fallen auf Einzelblock zurück; die Einschränkung gilt auch serverseitig.
 - Nach dem Musterabbau werden Nachbarupdates für alle tatsächlich veränderten Blockpositionen ausgelöst, damit instabile Nachbarblöcke ihre Stützung nach dem vollständigen Abbau erneut prüfen.
 - Schachbrettmuster um eine Zelle versetzt: zwölf Zielblöcke, der anvisierte Block bleibt stehen. Gewachsene Stämme verwenden unabhängig vom gewählten Modus wieder das Baumfällen; benachbarte gewachsene Stämme werden von Flächenmustern ausgenommen. Vorschau und Schachbrett-Icon angepasst.
