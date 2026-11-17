@@ -13,6 +13,7 @@ namespace paxelvanilla.src.item
     {
         const int LeafGroups = 7;
 
+        const string PickaxeHitAnimation = "pickaxe";
         const string AxeHitAnimation = "axechop";
         const string ShovelHitAnimation = "shoveldig";
         const string ShovelUseAnimation = "interactstaticlong";
@@ -145,14 +146,43 @@ namespace paxelvanilla.src.item
 
         public override string GetHeldTpHitAnimation(ItemSlot slot, Entity byEntity)
         {
-            if (!IsMining(byEntity)) return base.GetHeldTpHitAnimation(slot, byEntity);
-
-            return GetToolForBlockSelection(GetBlockSelection(byEntity)) switch
+            // The engine queries this before starting the hand action as well as while
+            // it is running. Selecting an animation must not depend on mouse timing;
+            // the engine decides whether to play it. Only the render pose is gated.
+            return GetToolForBlockSelection(GetBlockSelection(byEntity) ?? GetBlockSelection(slot)) switch
             {
                 EnumTool.Axe => AxeHitAnimation,
                 EnumTool.Shovel => ShovelHitAnimation,
                 _ => base.GetHeldTpHitAnimation(slot, byEntity)
             };
+        }
+
+        private static void EnsureMiningAnimation(EntityPlayer player, EnumTool tool)
+        {
+            if (player?.AnimManager is not PlayerAnimationManager animations) return;
+
+            string animation = tool switch
+            {
+                EnumTool.Axe => AxeHitAnimation,
+                EnumTool.Shovel => ShovelHitAnimation,
+                _ => PickaxeHitAnimation
+            };
+
+            // A material change may leave the previous (authoritative pickaxe)
+            // animation active. Stop it explicitly before changing the held action.
+            if (animations.lastRunningHeldHitAnimation != animation)
+            {
+                animations.StopAnimation(animations.lastRunningHeldHitAnimation);
+            }
+            else if (animations.IsAnimationActive(animation))
+            {
+                return;
+            }
+
+            // PlayerAnimationManager selects and synchronizes the FP/TP variants.
+            // Never reset an active animation here: that would freeze it at frame 0.
+            if (!animations.IsAnimationActive(animation)) animations.ResetAnimation(animation);
+            animations.StartHeldHitAnim(animation);
         }
 
         public override string GetHeldTpUseAnimation(ItemSlot activeHotbarSlot, Entity forEntity)
@@ -187,6 +217,11 @@ namespace paxelvanilla.src.item
 
         public override float OnBlockBreaking(IPlayer player, BlockSelection blockSel, ItemSlot itemSlot, float remainingResistance, float dt, int counter)
         {
+            if (api.Side == EnumAppSide.Client)
+            {
+                EnsureMiningAnimation(player.Entity, ToolForMaterial(GetBlockMaterial(player.Entity.World, blockSel)));
+            }
+
             if (!IsTreeMaterial(GetBlockMaterial(player?.Entity?.World, blockSel)))
             {
                 return base.OnBlockBreaking(player, blockSel, itemSlot, remainingResistance, dt, counter);
