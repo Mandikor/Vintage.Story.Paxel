@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Paxel-støperamme (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Paxel-støperamme (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Paxel-støperamme (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-støperamme (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-støperamme (4)",
+  "paxelvanilla:mode-single": "Enkeltblokk",
+  "paxelvanilla:mode-column2": "2 blokker",
+  "paxelvanilla:mode-column3": "3 blokker",
+  "paxelvanilla:mode-area3": "Område 3 × 3",
+  "paxelvanilla:mode-checker": "Sjakkbrett 5 × 5",
+  "paxelvanilla:mode-vein": "Malmåre"
 }

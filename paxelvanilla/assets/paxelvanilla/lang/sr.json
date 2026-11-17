@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Оквир калупа за Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Оквир калупа за Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Оквир калупа за Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Оквир калупа за Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Оквир калупа за Paxel (4)",
+  "paxelvanilla:mode-single": "Један блок",
+  "paxelvanilla:mode-column2": "2 блока",
+  "paxelvanilla:mode-column3": "3 блока",
+  "paxelvanilla:mode-area3": "Површина 3 × 3",
+  "paxelvanilla:mode-checker": "Шаховница 5 × 5",
+  "paxelvanilla:mode-vein": "Рудна жила"
 }

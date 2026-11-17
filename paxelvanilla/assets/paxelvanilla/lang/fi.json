@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Paxel-muotin kehys (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Paxel-muotin kehys (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Paxel-muotin kehys (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-muotin kehys (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-muotin kehys (4)",
+  "paxelvanilla:mode-single": "Yksi lohko",
+  "paxelvanilla:mode-column2": "2 lohkoa",
+  "paxelvanilla:mode-column3": "3 lohkoa",
+  "paxelvanilla:mode-area3": "3 × 3 alue",
+  "paxelvanilla:mode-checker": "5 × 5 ruudukko",
+  "paxelvanilla:mode-vein": "Malmisuoni"
 }

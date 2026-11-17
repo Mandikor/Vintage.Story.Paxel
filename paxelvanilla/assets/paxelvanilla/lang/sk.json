@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Rám formy na Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Rám formy na Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Rám formy na Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Rám formy na Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Rám formy na Paxel (4)",
+  "paxelvanilla:mode-single": "Jeden blok",
+  "paxelvanilla:mode-column2": "2 bloky",
+  "paxelvanilla:mode-column3": "3 bloky",
+  "paxelvanilla:mode-area3": "Plocha 3 × 3",
+  "paxelvanilla:mode-checker": "Šachovnica 5 × 5",
+  "paxelvanilla:mode-vein": "Rudná žila"
 }

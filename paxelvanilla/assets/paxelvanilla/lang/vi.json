@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Khung khuôn Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Khung khuôn Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Khung khuôn Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Khung khuôn Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Khung khuôn Paxel (4)",
+  "paxelvanilla:mode-single": "Một khối",
+  "paxelvanilla:mode-column2": "2 khối",
+  "paxelvanilla:mode-column3": "3 khối",
+  "paxelvanilla:mode-area3": "Vùng 3 × 3",
+  "paxelvanilla:mode-checker": "Bàn cờ 5 × 5",
+  "paxelvanilla:mode-vein": "Mạch quặng"
 }

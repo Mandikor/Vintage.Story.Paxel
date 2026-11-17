@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "パクセル鋳型の枠（1）",
   "paxelvanilla:block-moldframe-*-*-mold2": "パクセル鋳型の枠（2）",
   "paxelvanilla:block-moldframe-*-*-mold3": "パクセル鋳型の枠（3）",
-  "paxelvanilla:block-moldframe-*-*-mold4": "パクセル鋳型の枠（4）"
+  "paxelvanilla:block-moldframe-*-*-mold4": "パクセル鋳型の枠（4）",
+  "paxelvanilla:mode-single": "単一ブロック",
+  "paxelvanilla:mode-column2": "2ブロック",
+  "paxelvanilla:mode-column3": "3ブロック",
+  "paxelvanilla:mode-area3": "3 × 3の面",
+  "paxelvanilla:mode-checker": "5 × 5の市松模様",
+  "paxelvanilla:mode-vein": "鉱脈"
 }

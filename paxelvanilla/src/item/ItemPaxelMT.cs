@@ -10,7 +10,7 @@ using paxelvanilla.src.compat;
 
 namespace paxelvanilla.src.item
 {
-    public class ItemPaxelMT : Item
+    public partial class ItemPaxelMT : Item
     {
         const int LeafGroups = 7;
 
@@ -225,7 +225,7 @@ namespace paxelvanilla.src.item
                 EnsureMiningAnimation(player.Entity, ToolForMaterial(GetBlockMaterial(player.Entity.World, blockSel)));
             }
 
-            if (!IsTreeMaterial(GetBlockMaterial(player?.Entity?.World, blockSel)))
+            if ((MiningMode(itemSlot) != 0 && !MiningPatterns.IsNaturalTrunk(player.Entity.World.BlockAccessor.GetBlock(blockSel.Position))) || !IsTreeMaterial(GetBlockMaterial(player?.Entity?.World, blockSel)))
             {
                 return base.OnBlockBreaking(player, blockSel, itemSlot, remainingResistance, dt, counter);
             }
@@ -257,6 +257,8 @@ namespace paxelvanilla.src.item
 
         public override bool OnBlockBrokenWith(IWorldAccessor world, Entity byEntity, ItemSlot itemslot, BlockSelection blockSel, float dropQuantityMultiplier = 1)
         {
+            if (MiningMode(itemslot) != 0 && !MiningPatterns.IsNaturalTrunk(world.BlockAccessor.GetBlock(blockSel.Position)))
+                return BreakPattern(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
             using var toolContext = XSkillsCompatibility.ForBlock(itemslot,
                 world.BlockAccessor.GetBlock(blockSel.Position), world, blockSel.Position);
             if (!IsTreeMaterial(GetBlockMaterial(world, blockSel)))

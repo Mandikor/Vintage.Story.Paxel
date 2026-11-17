@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Cadru pentru matrița de Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Cadru pentru matrița de Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Cadru pentru matrița de Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Cadru pentru matrița de Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Cadru pentru matrița de Paxel (4)",
+  "paxelvanilla:mode-single": "Un bloc",
+  "paxelvanilla:mode-column2": "2 blocuri",
+  "paxelvanilla:mode-column3": "3 blocuri",
+  "paxelvanilla:mode-area3": "Suprafață 3 × 3",
+  "paxelvanilla:mode-checker": "Tablă de șah 5 × 5",
+  "paxelvanilla:mode-vein": "Filon de minereu"
 }

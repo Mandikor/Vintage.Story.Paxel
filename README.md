@@ -1,70 +1,92 @@
-# paxelvanilla
+# Paxel Vanilla
+
+A Vintage Story multitool combining a pickaxe, axe, and shovel. The tool type and mining animation change automatically to match the targeted block material.
+
+## Mining modes and preview
+
+Press **F** to select a mining pattern for each Paxel. Available modes depend on its material:
+
+| Material | Available modes |
+| --- | --- |
+| Stone, including bone-handle variants | Single block, 1 × 2, 1 × 3 |
+| Copper, tin bronze, bismuth bronze, black bronze, gold, silver | Single block, 1 × 2, 1 × 3, 3 × 3, checkerboard |
+| Iron, meteoric iron, steel | All six modes, including ore veins |
+
+These restrictions apply both to the selection menu and to server-side mining. Unsupported saved mode values fall back to single-block mode.
+
+On walls, the two-block mode extends upwards; the three-block mode extends above and below the target. On floors and ceilings, the rows follow the player's viewing direction. Patterns stay in the plane of the selected block face. The 5 × 5 checkerboard removes 12 blocks and leaves the targeted block intact.
+
+Targeting a naturally grown tree trunk uses the normal tree-felling behavior in every mode. Area patterns skip adjacent naturally grown trunks. Placed logs can still be mined using patterns.
+
+Configuration schema version 2 adds the following section:
+
+```json
+"MiningModes": {
+  "Enabled": true,
+  "HighlightEnabled": true,
+  "VeinRadius": 20,
+  "VeinMaxBlocks": 256
+}
+```
+
+The server controls mode availability, vein radius, and block limits. Clients receive these settings when joining the world. Players can also disable the preview locally. Radius values are restricted to 1–64 and block limits to 1–4096; invalid values are corrected when loading the configuration.
+
+The vein limit includes the starting block. Vein mining follows connected blocks of the same ore type, including diagonal connections and different ore grades or host rocks, within a sphere centered on the starting block. Non-ore targets are mined individually in vein mode.
+
+Additional targets are only searched in loaded chunks. Protected, reinforced, and insufficiently tiered blocks are skipped. Area patterns also skip block entities and blocks requiring a different tool type. Remaining durability conservatively limits the target count. Breaking or replacing the tool ends the operation. Actual mining and repeated access checks run on the server.
+
+Each block uses the normal item mining hook for drops, XP, and durability. Neighbor updates run after the complete pattern so unstable blocks can recheck their support. Paxel modes suppress the native xSkills area/vein selector to prevent duplicate mining.
+
+The preview uses the same target calculation and disappears when looking away, changing tools, or leaving the world. Vein previews are recalculated at most twice per second while targeting the same block. Changes to the world, durability, or unsynchronized claims can temporarily cause differences between the preview and actual mining.
 
 ## xSkills Fork / xLib Fork
 
-Die Kompatibilität wird automatisch aktiviert, wenn `xskillsfork` oder `xlibfork` geladen ist.
-Ohne diese Mods werden keine Kompatibilitätspatches installiert. Es gibt keine zusätzliche
-harte Mod-Abhängigkeit und keine neue Konfigurationsoption.
+Compatibility activates automatically when `xskillsfork` or `xlibfork` is loaded. Without these mods, no compatibility patches are installed. There is no additional hard mod dependency or compatibility configuration switch.
 
-Die geprüften Integrationspunkte stammen aus
-[`DeadSigma/xskills-fork_xlib-fork`](https://github.com/DeadSigma/xskills-fork_xlib-fork/tree/a9a7fa31351c751b955d413e27eb091696f09633/mods/xskills).
-Direkte `Tool`-Abfragen für Abbaugeschwindigkeit, Momentum und Haltbarkeitsboni werden bei
-Paxeln auf das Material des gerade bearbeiteten Blocks umgeleitet. Das gemeinsame `Tool`-Feld
-bleibt unverändert. Der Kontext wird pro Thread geführt, bei verschachtelten Aktionen
-wiederhergestellt und auch bei Fehlern aufgeräumt.
+The inspected integration points come from [`DeadSigma/xskills-fork_xlib-fork`](https://github.com/DeadSigma/xskills-fork_xlib-fork/tree/a9a7fa31351c751b955d413e27eb091696f09633/mods/xskills).
 
-Beim Fällen eines Baums wird der originale xSkills-Haltbarkeitshook nach dem Schaden pro
-Stammblock aufgerufen, sofern xSkills diesen Hook selbst aktiviert hat. Erfahrungspunkte
-und Drops kommen weiterhin ausschließlich aus den bestehenden Blockereignissen; die
-Kompatibilität vergibt keine zusätzlichen Erfahrungspunkte. Ersatzwerkzeuge aus der
-automatischen Slot-Auffüllung bekommen keine nachträgliche Haltbarkeitsrückerstattung.
+Direct `Tool` reads for mining speed, momentum, and durability bonuses use the currently processed block material for Paxels. The shared `Tool` field remains unchanged. Context is thread-local, restored after nested actions, and cleaned up even after exceptions.
 
-Beim Start meldet das Spielprotokoll `Paxel xSkills compatibility enabled` und die Anzahl
-angepasster Methoden. Abweichende, nicht unterstützte Integrationspunkte werden als Warnung
-gemeldet. Der Baum-Haltbarkeitshook kann beim Start noch ausstehen, da xSkills seine Patches
-teilweise erst später installiert; er wird dann beim ersten Stammblock nachgebunden.
+Tree felling invokes the original xSkills durability hook after damaging the tool for each log, provided xSkills has activated that hook. XP and drops still come exclusively from existing block events; compatibility does not award additional XP. Automatically refilled replacement tools do not receive durability refunds for the broken tool.
 
-Für den Spieltest mit beiden Forks: Stein/Erz, Erde und einen ganzen Baum abbauen und jeweils
-den zuständigen Skill, den Momentum-Bonus sowie den Haltbarkeitsverbrauch mit einem
-Vanilla-Werkzeug vergleichen. Zusätzlich ohne die Forks und mit zwei Spielern derselben
-Paxel-Variante testen. Automatisierte Integrationsprüfungen stehen unter
-`tests/CompatibilityChecks`; sie verwenden minimale Testgegenstücke der optionalen Mods
-und ersetzen keinen Spieltest mit deren tatsächlichen DLLs.
+At startup, the log reports `Paxel xSkills compatibility enabled` and the number of patched methods. Unsupported integration methods produce warnings. The tree durability hook may initially be pending because xSkills installs some patches later; it is bound when processing a log after the native hook becomes active.
 
-## Übersetzungen
+### Validation status
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` ist die englische Referenz für alle Sprachdateien.
-Alle Übersetzungen enthalten dieselben 71 Schlüssel. Abgedeckt sind die 33 Sprachen aus dem
-Sprachmenü der lokal geprüften Spielversion sowie die ebenfalls mitgelieferte rumänische
-Sprachdatei. Materialnamen orientieren sich an den Spielübersetzungen; fehlende und fachlich
-fehlerhafte Begriffe wurden ergänzt beziehungsweise korrigiert. Werkzeug-, Gussform-, Bauplan-,
-Klebestift- und Gussrahmennamen sowie Beschreibungstexte sind lokalisiert.
+Single-player testing has confirmed the mining patterns, preview, icons, material restrictions, tree-felling fallback, neighbor updates and falling unstable blocks, material-specific XP assignment, and durability consumption.
 
-Neue oder geänderte englische Einträge müssen in allen Sprachdateien nachgezogen werden.
-Dabei Schlüssel, Wildcards, Platzhalter und Formatierungstags beibehalten. Die bisherigen
-japanischen Itemübersetzungen stammen ursprünglich von Macoto Hino; sie wurden hier
-vereinheitlicht und um die fehlenden Texte ergänzt. Die neuen Übersetzungen sind KI-gestützt
-und noch nicht für jede Sprache von Muttersprachlern oder im Spiel geprüft.
+Multiplayer testing remains outstanding. Momentum and speed bonuses require further gameplay testing. The native xSkills 3 × 3 / vein-miner suppression has an automated check, but a targeted in-game test with those abilities unlocked is still pending.
 
-## Rezeptdateien
+Automated checks are available in `tests/CompatibilityChecks`. They use minimal compiled stand-ins for the optional mods and do not replace testing with the actual fork DLLs. For further testing, compare stone/ore, soil, and whole-tree mining with vanilla tools, and test two players using the same Paxel material.
 
-Die Grid-Rezepte für Paxel und Paxelköpfe liegen gemeinsam in `recipes/grid/paxel-stone.json`
-und `recipes/grid/paxel-metal.json`. Je zehn Vorlagen verwenden benannte Material-Wildcards
-mit `allowedVariants`. Alle zusammengehörigen Werkzeugzutaten tragen denselben Namen
-`material`, damit das Spiel für jede Variante passende Zutaten und Ausgaben erzeugt.
-Unterschiedliche Zutatenmengen, Rückgaben und Herstellungswege bleiben getrennte Vorlagen.
-`patches/disabler/paxel-recipes.json` ergänzt bei deaktivierten Materialien die `skipVariants`
-aller benannten Materialzutaten. Beim Ändern der Vorlagen müssen Rezeptindizes, Zutatenkeys
-und Variantenlisten dieser Patches entsprechend angepasst werden.
+## Translations
 
-## Konfiguration
+`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 77 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
 
-`Paxel_Vanilla_Config.json` enthält eine eigene `ConfigVersion`, unabhängig von der Mod-Version.
-Dateien ohne Versionsnummer gelten als Version 0. Beim Laden werden vorhandene Einstellungen
-übernommen, fehlende Einträge und leere (`null`) Abschnitte mit Standardwerten ergänzt und die
-aktuelle Konfiguration unter demselben Dateinamen gespeichert. Diese bereinigte Konfiguration
-wird sofort verwendet. Auch Dateien mit aktueller Versionsnummer werden auf diese Weise ergänzt.
+Material names follow the game's translations where appropriate; missing or technically incorrect terms have been supplied or corrected. Tool, mold, schematic, glue-stick, mold-frame, and mining-mode names are localized, along with description text.
 
-Bei Änderungen am Konfigurationsschema `ConfigClient.CurrentConfigVersion` erhöhen und neue
-Einträge mit ihren Standardwerten in `Config.cs` hinzufügen. Eine Konfiguration mit einer höheren
-Versionsnummer als von der Mod unterstützt wird nicht überschrieben; das Laden meldet einen Fehler.
+New or modified English entries must be reflected in every locale. Preserve keys, wildcards, placeholders, and formatting tags. The original Japanese item translations were contributed by Macoto Hino and have been standardized and completed here. New translations are AI-assisted and have not all been reviewed by native speakers or tested in-game.
+
+## Recipe files
+
+Paxel and Paxel-head grid recipes are grouped in `recipes/grid/paxel-stone.json` and `recipes/grid/paxel-metal.json`. Each file contains ten templates using named material wildcards and `allowedVariants`.
+
+Related tool ingredients share the name `material`, allowing the game to generate matching ingredients and outputs for each variant. Different quantities, returned items, and crafting layouts remain separate templates.
+
+`patches/disabler/paxel-recipes.json` adds disabled materials to the `skipVariants` lists of all named material ingredients. When changing templates, update the patches' recipe indices, ingredient keys, and variant lists accordingly.
+
+## Configuration
+
+`Paxel_Vanilla_Config.json` has its own `ConfigVersion`, independent of the mod version. Files without a version number are treated as version 0.
+
+Loading preserves existing settings, fills missing entries and null sections with defaults, and saves the normalized configuration under the same filename. The normalized instance is used immediately. Files already carrying the current version are normalized as well.
+
+When changing the configuration schema, increment `ConfigClient.CurrentConfigVersion` and add defaults in `Config.cs` or the relevant settings class. Files carrying a newer schema version than the mod supports are not overwritten; loading reports an error.
+
+## Automated checks
+
+With the .NET 10 SDK installed and `VINTAGE_STORY` pointing to the game installation:
+
+```powershell
+dotnet run --project tests/CompatibilityChecks/CompatibilityChecks.csproj
+```

@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "多用途工具模具框架（1）",
   "paxelvanilla:block-moldframe-*-*-mold2": "多用途工具模具框架（2）",
   "paxelvanilla:block-moldframe-*-*-mold3": "多用途工具模具框架（3）",
-  "paxelvanilla:block-moldframe-*-*-mold4": "多用途工具模具框架（4）"
+  "paxelvanilla:block-moldframe-*-*-mold4": "多用途工具模具框架（4）",
+  "paxelvanilla:mode-single": "單個方塊",
+  "paxelvanilla:mode-column2": "2個方塊",
+  "paxelvanilla:mode-column3": "3個方塊",
+  "paxelvanilla:mode-area3": "3 × 3區域",
+  "paxelvanilla:mode-checker": "5 × 5棋盤格",
+  "paxelvanilla:mode-vein": "礦脈"
 }

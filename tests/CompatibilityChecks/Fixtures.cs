@@ -33,6 +33,12 @@ namespace XLib.XEffects
 
 namespace XSkills
 {
+    public static class PickaxeBehavior
+    {
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static Vintagestory.API.Client.SkillItem? GetToolModeItem(ItemSlot slot) =>
+            new() { Code = new AssetLocation("vein") };
+    }
     public class CollectingBehavior
     {
         [MethodImpl(MethodImplOptions.NoInlining)]

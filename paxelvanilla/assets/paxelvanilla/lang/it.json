@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Telaio dello stampo per Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Telaio dello stampo per Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Telaio dello stampo per Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Telaio dello stampo per Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Telaio dello stampo per Paxel (4)",
+  "paxelvanilla:mode-single": "Blocco singolo",
+  "paxelvanilla:mode-column2": "2 blocchi",
+  "paxelvanilla:mode-column3": "3 blocchi",
+  "paxelvanilla:mode-area3": "Area 3 × 3",
+  "paxelvanilla:mode-checker": "Scacchiera 5 × 5",
+  "paxelvanilla:mode-vein": "Vena di minerale"
 }

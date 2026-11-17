@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Paxel kalıp çerçevesi (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Paxel kalıp çerçevesi (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Paxel kalıp çerçevesi (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel kalıp çerçevesi (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel kalıp çerçevesi (4)",
+  "paxelvanilla:mode-single": "Tek blok",
+  "paxelvanilla:mode-column2": "2 blok",
+  "paxelvanilla:mode-column3": "3 blok",
+  "paxelvanilla:mode-area3": "3 × 3 alan",
+  "paxelvanilla:mode-checker": "5 × 5 dama deseni",
+  "paxelvanilla:mode-vein": "Cevher damarı"
 }

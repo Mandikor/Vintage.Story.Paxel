@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Rama formy na Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Rama formy na Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Rama formy na Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Rama formy na Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Rama formy na Paxel (4)",
+  "paxelvanilla:mode-single": "Jeden blok",
+  "paxelvanilla:mode-column2": "2 bloki",
+  "paxelvanilla:mode-column3": "3 bloki",
+  "paxelvanilla:mode-area3": "Obszar 3 × 3",
+  "paxelvanilla:mode-checker": "Szachownica 5 × 5",
+  "paxelvanilla:mode-vein": "Żyła rudy"
 }

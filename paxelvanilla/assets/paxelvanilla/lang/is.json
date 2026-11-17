@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Rammi fyrir Paxel-mót (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Rammi fyrir Paxel-mót (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Rammi fyrir Paxel-mót (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Rammi fyrir Paxel-mót (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Rammi fyrir Paxel-mót (4)",
+  "paxelvanilla:mode-single": "Einn kubbur",
+  "paxelvanilla:mode-column2": "2 kubbar",
+  "paxelvanilla:mode-column3": "3 kubbar",
+  "paxelvanilla:mode-area3": "3 × 3 svæði",
+  "paxelvanilla:mode-checker": "5 × 5 skákborð",
+  "paxelvanilla:mode-vein": "Málmæð"
 }

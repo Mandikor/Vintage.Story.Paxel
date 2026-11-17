@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Paxel mold frame (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Paxel mold frame (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Paxel mold frame (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel mold frame (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel mold frame (4)",
+  "paxelvanilla:mode-single": "Single block",
+  "paxelvanilla:mode-column2": "2 blocks",
+  "paxelvanilla:mode-column3": "3 blocks",
+  "paxelvanilla:mode-area3": "3 × 3 area",
+  "paxelvanilla:mode-checker": "5 × 5 checkerboard",
+  "paxelvanilla:mode-vein": "Ore vein"
 }

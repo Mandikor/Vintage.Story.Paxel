@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Paxel liejimo formos rėmas (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Paxel liejimo formos rėmas (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Paxel liejimo formos rėmas (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel liejimo formos rėmas (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel liejimo formos rėmas (4)",
+  "paxelvanilla:mode-single": "Vienas blokas",
+  "paxelvanilla:mode-column2": "2 blokai",
+  "paxelvanilla:mode-column3": "3 blokai",
+  "paxelvanilla:mode-area3": "3 × 3 plotas",
+  "paxelvanilla:mode-checker": "5 × 5 šachmatų lenta",
+  "paxelvanilla:mode-vein": "Rūdos gysla"
 }

@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "กรอบแม่พิมพ์แพ็กเซล (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "กรอบแม่พิมพ์แพ็กเซล (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "กรอบแม่พิมพ์แพ็กเซล (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "กรอบแม่พิมพ์แพ็กเซล (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "กรอบแม่พิมพ์แพ็กเซล (4)",
+  "paxelvanilla:mode-single": "บล็อกเดียว",
+  "paxelvanilla:mode-column2": "2 บล็อก",
+  "paxelvanilla:mode-column3": "3 บล็อก",
+  "paxelvanilla:mode-area3": "พื้นที่ 3 × 3",
+  "paxelvanilla:mode-checker": "ตารางหมากรุก 5 × 5",
+  "paxelvanilla:mode-vein": "สายแร่"
 }

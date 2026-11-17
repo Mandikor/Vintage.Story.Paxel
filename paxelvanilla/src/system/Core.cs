@@ -16,6 +16,7 @@ namespace paxelvanilla.src.system
         {
 
             ConfigClient = ModConfig.ReadConfig(api);
+            api.ObjectCache["paxelvanilla:mining-settings"] = ConfigClient.MiningModes;
 
 
             #region Mods

@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Рамка на калъп за Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Рамка на калъп за Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Рамка на калъп за Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Рамка на калъп за Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Рамка на калъп за Paxel (4)",
+  "paxelvanilla:mode-single": "Един блок",
+  "paxelvanilla:mode-column2": "2 блока",
+  "paxelvanilla:mode-column3": "3 блока",
+  "paxelvanilla:mode-area3": "Площ 3 × 3",
+  "paxelvanilla:mode-checker": "Шахматна дъска 5 × 5",
+  "paxelvanilla:mode-vein": "Рудна жила"
 }

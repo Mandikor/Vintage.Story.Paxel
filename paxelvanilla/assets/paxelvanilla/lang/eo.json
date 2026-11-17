@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Kadro de Paxel-muldilo (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Kadro de Paxel-muldilo (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Kadro de Paxel-muldilo (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Kadro de Paxel-muldilo (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Kadro de Paxel-muldilo (4)",
+  "paxelvanilla:mode-single": "Unu bloko",
+  "paxelvanilla:mode-column2": "2 blokoj",
+  "paxelvanilla:mode-column3": "3 blokoj",
+  "paxelvanilla:mode-area3": "Areo 3 × 3",
+  "paxelvanilla:mode-checker": "Ŝaktabulo 5 × 5",
+  "paxelvanilla:mode-vein": "Ercvejno"
 }

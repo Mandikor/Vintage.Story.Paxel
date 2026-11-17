@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Paxel-gietvormframe (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Paxel-gietvormframe (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Paxel-gietvormframe (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-gietvormframe (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-gietvormframe (4)",
+  "paxelvanilla:mode-single": "Eén blok",
+  "paxelvanilla:mode-column2": "2 blokken",
+  "paxelvanilla:mode-column3": "3 blokken",
+  "paxelvanilla:mode-area3": "Vlak 3 × 3",
+  "paxelvanilla:mode-checker": "Schaakbord 5 × 5",
+  "paxelvanilla:mode-vein": "Ertsader"
 }

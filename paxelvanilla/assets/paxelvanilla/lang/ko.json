@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "팩셀 주형 틀 (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "팩셀 주형 틀 (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "팩셀 주형 틀 (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "팩셀 주형 틀 (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "팩셀 주형 틀 (4)",
+  "paxelvanilla:mode-single": "블록 하나",
+  "paxelvanilla:mode-column2": "블록 2개",
+  "paxelvanilla:mode-column3": "블록 3개",
+  "paxelvanilla:mode-area3": "3 × 3 영역",
+  "paxelvanilla:mode-checker": "5 × 5 바둑판",
+  "paxelvanilla:mode-vein": "광맥"
 }

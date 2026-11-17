@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Marco de molde de Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Marco de molde de Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Marco de molde de Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Marco de molde de Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Marco de molde de Paxel (4)",
+  "paxelvanilla:mode-single": "Un bloque",
+  "paxelvanilla:mode-column2": "2 bloques",
+  "paxelvanilla:mode-column3": "3 bloques",
+  "paxelvanilla:mode-area3": "Área de 3 × 3",
+  "paxelvanilla:mode-checker": "Damero de 5 × 5",
+  "paxelvanilla:mode-vein": "Veta de mineral"
 }

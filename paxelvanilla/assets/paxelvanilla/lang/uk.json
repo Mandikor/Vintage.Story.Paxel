@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Рама форми для Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Рама форми для Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Рама форми для Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Рама форми для Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Рама форми для Paxel (4)",
+  "paxelvanilla:mode-single": "Один блок",
+  "paxelvanilla:mode-column2": "2 блоки",
+  "paxelvanilla:mode-column3": "3 блоки",
+  "paxelvanilla:mode-area3": "Площа 3 × 3",
+  "paxelvanilla:mode-checker": "Шахівниця 5 × 5",
+  "paxelvanilla:mode-vein": "Рудна жила"
 }

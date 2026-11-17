@@ -77,6 +77,7 @@ internal static class Program
         {
             Check((bool)Call("Acquire", Api(true))!, "optional integration installs against compiled fixture methods");
             Check((bool)Call("Acquire", Api(true))!, "client and server share the integration lifecycle");
+            Check(XSkills.PickaxeBehavior.GetToolModeItem(slot) == null, "Paxel modes cannot trigger duplicate native xSkills area mining");
             var speed = new XLib.XEffects.XLibToolBehavior(paxel);
             var momentum = new XSkills.CollectingBehavior();
             var durability = new XSkills.XSkillsToolBehavior();
@@ -159,6 +160,53 @@ internal static class Program
             native.UnpatchAll(native.Id);
         }
         Console.WriteLine($"All {checks} compatibility checks passed.");
+        foreach (BlockFacing face in BlockFacing.ALLFACES)
+        {
+            foreach (float yaw in new[] { 0f, 1.57f, 3.14f, 4.71f })
+            {
+                foreach (var entry in new[] { (0, 1), (1, 2), (2, 3), (3, 9), (4, 12) })
+                {
+                    var offsets = MiningPatterns.Offsets(entry.Item1, face, yaw);
+                    Check(offsets.Count == entry.Item2 && offsets.Select(v => $"{v.X},{v.Y},{v.Z}").Distinct().Count() == entry.Item2,
+                        $"mode {entry.Item1} has unique targets on {face.Code}");
+                    Check(offsets.All(v => v.X * face.Normali.X + v.Y * face.Normali.Y + v.Z * face.Normali.Z == 0),
+                        "all targets stay in the selected face plane");
+                }
+            }
+        }
+        Check(MiningPatterns.InsideSphere(20, 0, 0, 20) && !MiningPatterns.InsideSphere(20, 1, 0, 20)
+            && !MiningPatterns.InsideSphere(20, 20, 20, 20), "vein boundary is spherical rather than cubic");
+        Check(MiningPatterns.Offsets(4, BlockFacing.NORTH, 0).All(p => p.X != 0 || p.Y != 0 || p.Z != 0), "checkerboard leaves the target intact");
+        Check(MiningPatterns.IsNaturalTrunk(new Block { BlockMaterial = EnumBlockMaterial.Wood, Code = new AssetLocation("game:log-grown-oak-ud") })
+            && !MiningPatterns.IsNaturalTrunk(new Block { BlockMaterial = EnumBlockMaterial.Wood, Code = new AssetLocation("game:log-placed-oak-ud") }), "natural trunks fall back while placed logs retain patterns");
+        var migrated = new paxelvanilla.src.config.ConfigClient(new paxelvanilla.src.config.ConfigClient { MiningModes = null! });
+        Check(migrated.ConfigVersion == 2 && migrated.MiningModes.VeinRadius == 20 && migrated.MiningModes.VeinMaxBlocks == 256,
+            "old configuration gains the agreed mining defaults");
+        var clamped = new paxelvanilla.src.config.MiningModeConfig(new() { VeinRadius = -1, VeinMaxBlocks = int.MaxValue });
+        Check(clamped.VeinRadius == 1 && clamped.VeinMaxBlocks == 4096, "invalid configuration is bounded");
+        using (var buffer = new MemoryStream())
+        {
+            ProtoBuf.Serializer.Serialize(buffer, new paxelvanilla.src.config.MiningModeConfig { Enabled = false, HighlightEnabled = false, VeinRadius = 7, VeinMaxBlocks = 12 });
+            buffer.Position = 0;
+            var synced = ProtoBuf.Serializer.Deserialize<paxelvanilla.src.config.MiningModeConfig>(buffer);
+            Check(!synced.Enabled && !synced.HighlightEnabled && synced.VeinRadius == 7 && synced.VeinMaxBlocks == 12,
+                "server settings preserve disabled features and limits across the network");
+        }
+        Console.WriteLine($"All {checks} checks passed.");
+        MiningTargetChecks.Run();
+        foreach (string material in new[] { "andesite", "basalt", "chert", "flint", "granite", "obsidian", "peridotite",
+            "bone-andesite", "bone-basalt", "bone-chert", "bone-flint", "bone-granite", "bone-obsidian", "bone-peridotite",
+            "copper", "tinbronze", "bismuthbronze", "blackbronze", "gold", "silver", "iron", "meteoriciron", "steel" })
+        {
+            int expected = material is "iron" or "meteoriciron" or "steel" ? 6
+                : material is "copper" or "tinbronze" or "bismuthbronze" or "blackbronze" or "gold" or "silver" ? 5 : 3;
+            Check(ItemPaxelMT.AllowedModeCount(material) == expected
+                && Enumerable.Range(0, expected).All(mode => ItemPaxelMT.RestrictMode(material, mode) == mode)
+                && ItemPaxelMT.RestrictMode(material, expected) == 0
+                && ItemPaxelMT.RestrictMode(material, -1) == 0
+                && ItemPaxelMT.RestrictMode(material, int.MaxValue) == 0,
+                $"{material}: permitted modes remain stable; unsupported and invalid modes fall back to single block");
+        }
     }
 }
 

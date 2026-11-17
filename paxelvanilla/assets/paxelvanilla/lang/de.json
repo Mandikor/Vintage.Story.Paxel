@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Paxel-Gussrahmen (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Paxel-Gussrahmen (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Paxel-Gussrahmen (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-Gussrahmen (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Paxel-Gussrahmen (4)",
+  "paxelvanilla:mode-single": "Einzelblock",
+  "paxelvanilla:mode-column2": "2 Blöcke",
+  "paxelvanilla:mode-column3": "3 Blöcke",
+  "paxelvanilla:mode-area3": "3 × 3 Fläche",
+  "paxelvanilla:mode-checker": "5 × 5 Schachbrett",
+  "paxelvanilla:mode-vein": "Erzader"
 }

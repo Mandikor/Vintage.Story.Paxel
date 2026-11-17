@@ -69,5 +69,11 @@
   "paxelvanilla:block-moldframe-*-*-mold1": "Cadre de moule à Paxel (1)",
   "paxelvanilla:block-moldframe-*-*-mold2": "Cadre de moule à Paxel (2)",
   "paxelvanilla:block-moldframe-*-*-mold3": "Cadre de moule à Paxel (3)",
-  "paxelvanilla:block-moldframe-*-*-mold4": "Cadre de moule à Paxel (4)"
+  "paxelvanilla:block-moldframe-*-*-mold4": "Cadre de moule à Paxel (4)",
+  "paxelvanilla:mode-single": "Bloc unique",
+  "paxelvanilla:mode-column2": "2 blocs",
+  "paxelvanilla:mode-column3": "3 blocs",
+  "paxelvanilla:mode-area3": "Zone 3 × 3",
+  "paxelvanilla:mode-checker": "Damier 5 × 5",
+  "paxelvanilla:mode-vein": "Filon de minerai"
 }

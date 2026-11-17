@@ -121,6 +121,10 @@ namespace paxelvanilla.src.compat
                 finalizer: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AfterBlockBreaking)));
 
             BindTreeDurability();
+            Type? pickaxeBehavior = FindType("XSkills.PickaxeBehavior");
+            MethodInfo? nativeMode = pickaxeBehavior == null ? null : AccessTools.DeclaredMethod(pickaxeBehavior, "GetToolModeItem");
+            if (nativeMode != null)
+                patcher.Patch(nativeMode, prefix: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AllowNativePattern)));
             logger.Notification("Paxel xSkills compatibility enabled: {0} tool readers patched; tree durability hook: {1}.",
                 patched, treeDurability != null ? "active" : "pending or unavailable");
         }
@@ -171,6 +175,13 @@ namespace paxelvanilla.src.compat
             return current != null && ReferenceEquals(current.Collectible, collectible)
                 ? current.Tool
                 : collectible.Tool;
+        }
+
+        private static bool AllowNativePattern(ItemSlot slot, ref SkillItem? __result)
+        {
+            if (slot?.Itemstack?.Collectible is not ItemPaxelMT) return true;
+            __result = null;
+            return false;
         }
 
         public static ToolContext? ForBlock(ItemSlot? slot, Block? block, IWorldAccessor? world, BlockPos? pos)
