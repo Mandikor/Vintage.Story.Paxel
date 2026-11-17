@@ -4,6 +4,7 @@ using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
 using Vintagestory.GameContent;
+using paxelvanilla.src.compat;
 
 #nullable disable
 
@@ -83,7 +84,7 @@ namespace paxelvanilla.src.item
             return (entity as EntityPlayer)?.BlockSelection;
         }
 
-        private static EnumTool ToolForMaterial(EnumBlockMaterial material)
+        internal static EnumTool ToolForMaterial(EnumBlockMaterial material)
         {
             return material switch
             {
@@ -217,6 +218,8 @@ namespace paxelvanilla.src.item
 
         public override float OnBlockBreaking(IPlayer player, BlockSelection blockSel, ItemSlot itemSlot, float remainingResistance, float dt, int counter)
         {
+            using var toolContext = XSkillsCompatibility.ForBlock(itemSlot,
+                player?.Entity?.World?.BlockAccessor.GetBlock(blockSel.Position), player?.Entity?.World, blockSel.Position);
             if (api.Side == EnumAppSide.Client)
             {
                 EnsureMiningAnimation(player.Entity, ToolForMaterial(GetBlockMaterial(player.Entity.World, blockSel)));
@@ -254,6 +257,8 @@ namespace paxelvanilla.src.item
 
         public override bool OnBlockBrokenWith(IWorldAccessor world, Entity byEntity, ItemSlot itemslot, BlockSelection blockSel, float dropQuantityMultiplier = 1)
         {
+            using var toolContext = XSkillsCompatibility.ForBlock(itemslot,
+                world.BlockAccessor.GetBlock(blockSel.Position), world, blockSel.Position);
             if (!IsTreeMaterial(GetBlockMaterial(world, blockSel)))
             {
                 return base.OnBlockBrokenWith(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
@@ -284,6 +289,7 @@ namespace paxelvanilla.src.item
                 BlockPos pos = foundPositions.Pop();
 
                 Block block = world.BlockAccessor.GetBlock(pos);
+                using var treeToolContext = XSkillsCompatibility.ForBlock(itemslot, block, world, pos);
 
                 bool isLog = block.BlockMaterial == EnumBlockMaterial.Wood;
                 if (isLog && !axeHasDurability) continue;
@@ -320,7 +326,9 @@ namespace paxelvanilla.src.item
 
                 if (damageable && isLog)
                 {
+                    ItemStack damagedStack = itemslot.Itemstack;
                     DamageItem(world, byEntity, itemslot);
+                    XSkillsCompatibility.AfterTreeDamage(this, block, world, byEntity, itemslot, damagedStack);
                     if (itemslot.Itemstack == null) axeHasDurability = false;
                 }
 

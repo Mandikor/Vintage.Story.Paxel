@@ -4,6 +4,7 @@ Alle nennenswerten Änderungen an diesem Mod.
 
 ## Unveröffentlicht
 
+- Optionale Kompatibilität für xSkills Fork und xLib Fork ergänzt. Werkzeugabfragen für Geschwindigkeit, Momentum und Haltbarkeitsboni verwenden bei Paxeln den tatsächlichen Abbaukontext, ohne das gemeinsame `Tool`-Feld zu ändern. Beim Baumfällen wird der originale Haltbarkeitshook pro Stammblock berücksichtigt; Erfahrungspunkte bleiben bei den bestehenden Blockereignissen.
 - Abbauanimationen der Paxel werden beim clientseitigen Abbau explizit über den FP-/TP-Animationsmanager gestartet. Laufende Animationen werden nicht bei jedem Abbau-Tick zurückgesetzt; beim Materialwechsel wird die vorherige Animation beendet. Die Auswahl des Animationscodes ist unabhängig vom Zeitpunkt des Mausklicks, die Haltepose bleibt auf den Einsatz beschränkt.
 - Sprachabdeckung von vier auf 34 Dateien erweitert, mit Englisch als Referenz. Vorhandene Übersetzungen korrigiert, fehlende Beschreibungen ergänzt und Anzeigenamen für Klebestifte und Gussrahmen hinzugefügt. Alle Sprachen enthalten dieselben 71 Schlüssel und decken alle 405 Item- und Blockvarianten ab.
 - Die 16 materialbezogenen Grid-Rezeptdateien sind in `paxel-stone.json` und `paxel-metal.json` zusammengefasst. Je zehn Vorlagen mit benannten Material-Wildcards und `allowedVariants` erzeugen dieselben 85 Herstellungsrezepte. Die 16 Disabler-Dateien sind durch `paxel-recipes.json` ersetzt; die Konfigurationsschalter schließen Materialien über `skipVariants` aus, ohne die anderen Varianten einer Vorlage zu deaktivieren.
