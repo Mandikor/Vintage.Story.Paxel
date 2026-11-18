@@ -62,7 +62,10 @@
 		},
 
 		"handbook": {
-			"groupBy": ["paxelvanilla:toolmold-*-{materialtype}-{tooltype}"]
+			"groupBy": ["paxelvanilla:toolmold-*-{materialtype}-{tooltype}"],
+      "extraSections": [
+        { "title": "paxelvanilla:paxelmold-handbook-title", "text": "paxelvanilla:paxelmold-raw-handbook-text" }
+      ]
 		}
 	
 	},

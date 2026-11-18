@@ -46,7 +46,10 @@
   "attributes": {
 
     "handbook": {
-      "groupBy": [ "paxelhead-*" ]
+      "groupBy": [ "paxelhead-*" ],
+      "extraSections": [
+        { "title": "paxelvanilla:paxelhead-handbook-title", "text": "paxelvanilla:paxelhead-handbook-text" }
+      ]
     },
 
     "helvehammerworkableByType": {

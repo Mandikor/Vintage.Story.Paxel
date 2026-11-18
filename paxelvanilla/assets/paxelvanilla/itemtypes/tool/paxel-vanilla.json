@@ -36,7 +36,10 @@
     "heldItemPitchFollow": 0.9,
 
     "handbook": {
-      "groupBy": [ "paxel-*" ]
+      "groupBy": [ "paxel-*" ],
+      "extraSections": [
+        { "title": "paxelvanilla:paxel-handbook-title", "text": "paxelvanilla:paxel-handbook-text" }
+      ]
     },
 
     "rackable": true,
