@@ -128,83 +128,69 @@
   },
 
   "texturesByType": {
-    "@paxel-bone-(andesite|basalt|chert|granite|obsidian|peridotite)": {
-      "string": {
-        "base": "game:item/resource/rope"
-      },
-      "handle": {
-        "base": "game:block/creature/bone-yellow"
-      },
-      "material": {
-        "base": "game:block/stone/rock/{material}1"
-      },
-      "resin": {
-        "base": "game:block/stone/rock/{material}1"
-      }
+    "paxel-bone-andesite": {
+      "string": { "base": "game:item/resource/rope" },
+      "handle": { "base": "game:block/creature/bone-yellow" },
+      "material": { "base": "game:block/stone/rock/andesite1" },
+      "resin": { "base": "game:block/stone/rock/andesite1" }
+    },
+    "paxel-bone-basalt": {
+      "string": { "base": "game:item/resource/rope" },
+      "handle": { "base": "game:block/creature/bone-yellow" },
+      "material": { "base": "game:block/stone/rock/basalt1" },
+      "resin": { "base": "game:block/stone/rock/basalt1" }
+    },
+    "paxel-bone-chert": {
+      "string": { "base": "game:item/resource/rope" },
+      "handle": { "base": "game:block/creature/bone-yellow" },
+      "material": { "base": "game:block/stone/rock/chert1" },
+      "resin": { "base": "game:block/stone/rock/chert1" }
+    },
+    "paxel-bone-granite": {
+      "string": { "base": "game:item/resource/rope" },
+      "handle": { "base": "game:block/creature/bone-yellow" },
+      "material": { "base": "game:block/stone/rock/granite1" },
+      "resin": { "base": "game:block/stone/rock/granite1" }
+    },
+    "paxel-bone-obsidian": {
+      "string": { "base": "game:item/resource/rope" },
+      "handle": { "base": "game:block/creature/bone-yellow" },
+      "material": { "base": "game:block/stone/rock/obsidian1" },
+      "resin": { "base": "game:block/stone/rock/obsidian1" }
+    },
+    "paxel-bone-peridotite": {
+      "string": { "base": "game:item/resource/rope" },
+      "handle": { "base": "game:block/creature/bone-yellow" },
+      "material": { "base": "game:block/stone/rock/peridotite1" },
+      "resin": { "base": "game:block/stone/rock/peridotite1" }
     },
     "paxel-bone-flint": {
-      "resin": {
-        "base": "game:block/stone/flint"
-      },
-      "string": {
-        "base": "game:item/resource/rope"
-      },
-      "material": {
-        "base": "game:block/stone/flint"
-      },
-      "handle": {
-        "base": "game:block/creature/bone-yellow"
-      }
+      "resin": { "base": "game:block/stone/flint" },
+      "string": { "base": "game:item/resource/rope" },
+      "material": { "base": "game:block/stone/flint" },
+      "handle": { "base": "game:block/creature/bone-yellow" }
     },
     "@paxel-(andesite|basalt|chert|granite|obsidian|peridotite)": {
-      "resin": {
-        "base": "game:block/stone/rock/{material}1"
-      },
-      "string": {
-        "base": "game:item/resource/rope"
-      },
-      "material": {
-        "base": "game:block/stone/rock/{material}1"
-      },
-      "handle": {
-        "base": "game:item/tool/handle"
-      }
+      "resin": { "base": "game:block/stone/rock/{material}1" },
+      "string": { "base": "game:item/resource/rope" },
+      "material": { "base": "game:block/stone/rock/{material}1" },
+      "handle": { "base": "game:item/tool/handle" }
     },
     "paxel-flint": {
-      "resin": {
-        "base": "game:block/stone/flint"
-      },
-      "string": {
-        "base": "game:item/resource/rope"
-      },
-      "material": {
-        "base": "game:block/stone/flint"
-      },
-      "handle": {
-        "base": "game:item/tool/handle"
-      }
+      "resin": { "base": "game:block/stone/flint" },
+      "string": { "base": "game:item/resource/rope" },
+      "material": { "base": "game:block/stone/flint" },
+      "handle": { "base": "game:item/tool/handle" }
     },
     "@paxel-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver)": {
-      "string": {
-        "base": "game:item/resource/string"
-      },
-      "material": {
-        "base": "game:block/metal/ingot/{material}"
-      },
-      "handle": {
-        "base": "game:item/tool/handle"
-      }
+      "string": { "base": "game:item/resource/string" },
+      "material": { "base": "game:block/metal/ingot/{material}" },
+      "handle": { "base": "game:item/tool/handle" }
     },
     "@paxel-(iron|meteoriciron|steel)": {
-      "string": {
-        "base": "game:item/resource/string"
-      },
-      "material": {
-        "base": "game:block/metal/ingot/{material}"
-      },
-      "handle": {
-        "base": "game:block/metal/tarnished/rusty-iron"
-      }
+      "string": { "base": "game:item/resource/string" },
+      "material": { "base": "game:block/metal/ingot/{material}" },
+      "handle": { "base": "game:block/metal/tarnished/rusty-iron" }
     }
   },
 
