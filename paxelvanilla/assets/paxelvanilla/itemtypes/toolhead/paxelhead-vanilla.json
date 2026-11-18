@@ -36,11 +36,10 @@
     },
     "paxelhead-flint": {
       "material": { "base": "game:block/stone/{material}" },
-      "resin": { "base": "game:block/stone/rock/{material}1" }
+      "resin": { "base": "game:block/stone/{material}" }
     },
     "*": {
-      "material": { "base": "game:block/metal/ingot/{material}" },
-      "string": { "base": "game:block/transparent" }
+      "material": { "base": "game:block/metal/ingot/{material}" }
     }
   },
 
@@ -123,10 +122,10 @@
         "scale": 0.9
 			},
 			"*": {
-				"translation": { "x": 0.03, "y": -0.055, "z": 0 },
 				"rotation": { "x": 0, "y": -22, "z": -3 },
-				"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+				"origin": { "x": 0.5, "y": 0, "z": -0.7 },
         "scale": 0.9
+
 			}
 		},
 

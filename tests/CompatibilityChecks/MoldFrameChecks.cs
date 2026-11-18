@@ -89,11 +89,11 @@ internal static class MoldFrameChecks
         frame.ReceiveLiquidMetal(new ItemStack(copper), ref amount, 1100);
         Check(amount == 450 && frame.Molds.All(m => m.FillLevel == 300) && !frame.CanReceiveAny,
             "four molds cap at 1200 units and return unconsumed metal");
-        var source = new ShapeElement { Name = "Mold2", FacesResolved = new[] { new ShapeElementFace { Texture = "Core" } } };
+        var source = new ShapeElement { Name = "Mold2", FacesResolved = new[] { new ShapeElementFace { Texture = "floor" } } };
         var clone = source.Clone();
         typeof(BlockEntityMoldFrame).GetMethod("Remap", BindingFlags.NonPublic | BindingFlags.Static)!
             .Invoke(null, new object[] { new[] { clone }, -1 });
-        Check(clone.FacesResolved![0].Texture == "slot1Core" && source.FacesResolved[0].Texture == "Core",
+        Check(clone.FacesResolved![0].Texture == "slot1floor" && source.FacesResolved[0].Texture == "floor",
             "slot colors remap independently without modifying shared shape assets");
         frame.CoolNow(1, null!);
         Check(frame.Molds[3].Temperature == 1080 && frame.Molds[2].Temperature == 1100 && frame.IsHot,

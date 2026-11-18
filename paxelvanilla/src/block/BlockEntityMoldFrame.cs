@@ -279,7 +279,7 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
                 for (int f = 0; f < element.FacesResolved.Length; f++)
                 {
                     var face = element.FacesResolved[f];
-                    if (face == null || (face.Texture != "Core" && face.Texture != "inside")) continue;
+                    if (face == null || (face.Texture != "other" && face.Texture != "floor")) continue;
                     // Shape.Clone shares face objects; never modify the cached asset.
                     element.FacesResolved[f] = new ShapeElementFace {
                         Texture = "slot" + own + face.Texture, Uv = face.Uv, Rotation = face.Rotation,

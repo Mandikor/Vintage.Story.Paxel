@@ -195,6 +195,7 @@ internal static class Program
         Console.WriteLine($"All {checks} checks passed.");
         MiningTargetChecks.Run();
         MoldFrameChecks.Run();
+        ShapeAssetChecks.Run();
         foreach (string material in new[] { "andesite", "basalt", "chert", "flint", "granite", "obsidian", "peridotite",
             "bone-andesite", "bone-basalt", "bone-chert", "bone-flint", "bone-granite", "bone-obsidian", "bone-peridotite",
             "copper", "tinbronze", "bismuthbronze", "blackbronze", "gold", "silver", "iron", "meteoriciron", "steel" })
