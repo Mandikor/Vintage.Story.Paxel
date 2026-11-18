@@ -5,6 +5,16 @@
   "entityClass": "PaxelMoldFrame",
   "maxStackSize": 1,
   "entityBehaviors": [{ "name": "TemperatureSensitive" }],
+  "attributes": {
+    "handbook": {
+      "extraSections": [
+        {
+          "title": "paxelvanilla:moldframe-handbook-title",
+          "text": "paxelvanilla:moldframe-handbook-text"
+        }
+      ]
+    }
+  },
 
 	"behaviors": [
 		{ "name": "Lockable" },

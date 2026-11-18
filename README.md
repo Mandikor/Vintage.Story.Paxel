@@ -85,7 +85,9 @@ Automated checks are available in `tests/CompatibilityChecks`. They use minimal 
 
 ## Translations
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 77 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 79 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+
+The mold frame has a localized handbook description covering insertion, pouring, cast collection, empty-mold removal, compaction, heat, rain, and relocation. VTML hotkey tags render Ctrl and the right mouse button as native input symbols. The handbook layout and input symbols have been confirmed in game.
 
 Material names follow the game's translations where appropriate; missing or technically incorrect terms have been supplied or corrected. Tool, mold, schematic, glue-stick, mold-frame, and mining-mode names are localized, along with description text.
 

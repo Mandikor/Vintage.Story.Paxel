@@ -10,12 +10,14 @@ Work through the following items in order. Focus on completing and explaining ex
 
 ## 2. Complete the in-game handbook documentation
 
-Next: add a mold-frame description covering its purpose, four-mold capacity, operation, heat, and rain.
+Next: draft the Paxel tool documentation. The mold-frame description and VTML input symbols have been confirmed in game.
 
 - [ ] Explain automatic tool selection, mining patterns, and material restrictions.
-- [ ] Explain mold insertion, pouring, cast collection, Ctrl-removal, and automatic compaction.
-- [ ] Explain single-use versus reusable molds, heat damage, rain cooling, and thermal shock.
-- [ ] Use English as the reference and update the supported translations without changing localization keys or placeholders.
+- [x] Explain mold insertion, pouring, cast collection, Ctrl-removal, and automatic compaction.
+- [x] Explain single-use versus reusable molds, heat damage, rain cooling, and thermal shock.
+- [x] Add the approved mold-frame text to the English reference and all 34 language files, with native VTML input symbols.
+- [x] Verify the mold-frame description and VTML input symbols in the in-game handbook.
+- [ ] Translate subsequent Paxel handbook additions using English as the reference and preserve localization keys and placeholders.
 - [ ] Check the instructions and links in the in-game handbook.
 
 ## 3. Improve status information and interaction feedback

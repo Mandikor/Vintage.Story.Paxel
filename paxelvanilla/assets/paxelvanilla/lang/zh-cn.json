@@ -75,5 +75,7 @@
   "paxelvanilla:mode-column3": "3个方块",
   "paxelvanilla:mode-area3": "3 × 3区域",
   "paxelvanilla:mode-checker": "5 × 5棋盘格",
-  "paxelvanilla:mode-vein": "矿脉"
+  "paxelvanilla:mode-vein": "矿脉",
+  "paxelvanilla:moldframe-handbook-title": "多用工具模具框架",
+  "paxelvanilla:moldframe-handbook-text": "铁制 Paxel 铸模框架最多可容纳四个烧制好的 Paxel 铸模，让你在同一处浇铸多个 Paxel 工具头。每个铸模都会保留原来的黏土颜色。<br><br><strong>放入铸模与浇注</strong><br>手持烧制好的 Paxel 铸模，对框架使用<hk>rightmouse</hk>即可放入。新铸模会放在已有铸模的上方。<br><br>将坩埚中适用的熔融金属倒入框架。铸模按从下到上的顺序依次填满。每个工具头需要<strong>300单位金属</strong>；填满四个空铸模共需<strong>1200单位</strong>。<br><br><strong>取出 Paxel 工具头</strong><br>等待金属充分冷却并硬化。清空当前手持槽位，对目标铸模使用<hk>rightmouse</hk>即可取出完成的工具头。<br><br>一次性铸模会被消耗。可重复使用的铸模会留在框架内，可再次浇注。被消耗铸模上方的其他铸模会向下滑落。<br><br><strong>移除空铸模</strong><br>清空当前手持槽位，按住<hk>ctrl</hk>并对目标空铸模使用<hk>rightmouse</hk>。<br><br>你可以按任意顺序移除铸模。上方的铸模会自动向下滑落。仍含有金属的铸模无法移除。<br><br><strong>高温与雨水</strong><br>接触高温铸模可能造成灼伤。雨水只会额外冷却最上方的铸模。热冲击可能使高温铸模破裂：部分金属会损失，其余金属会以金属碎粒的形式掉落。<br><br>上方的铸模会保护下方的铸模，使其不会直接受到雨水冷却。<br><br><strong>移动框架</strong><br>破坏框架时，铸模、金属填充量和温度会保存在掉落的框架物品中。重新放置框架后，这些状态会恢复。"
 }

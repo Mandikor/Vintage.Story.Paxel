@@ -75,5 +75,7 @@
   "paxelvanilla:mode-column3": "3ブロック",
   "paxelvanilla:mode-area3": "3 × 3の面",
   "paxelvanilla:mode-checker": "5 × 5の市松模様",
-  "paxelvanilla:mode-vein": "鉱脈"
+  "paxelvanilla:mode-vein": "鉱脈",
+  "paxelvanilla:moldframe-handbook-title": "パクセル鋳型の枠",
+  "paxelvanilla:moldframe-handbook-text": "鉄製のPaxel鋳型枠には、焼成済みのPaxel鋳型を最大4個収納できます。同じ場所で複数のPaxelヘッドを鋳造でき、各鋳型は元の粘土の色を保ちます。<br><br><strong>鋳型の挿入と注湯</strong><br>焼成済みのPaxel鋳型を持って<hk>rightmouse</hk>を使うと、枠に挿入できます。新しい鋳型は、既存の鋳型の上に追加されます。<br><br>るつぼから適切な溶融金属を枠に注いでください。鋳型は下から上へ順番に満たされます。ヘッド1個につき<strong>300単位の金属</strong>が必要で、空の鋳型4個には合計<strong>1200単位</strong>が必要です。<br><br><strong>Paxelヘッドの取り出し</strong><br>金属が十分に冷えて硬くなるまで待ってください。選択中の手のスロットを空にして、目的の鋳型に<hk>rightmouse</hk>を使うと、完成したヘッドを取り出せます。<br><br>使い捨ての鋳型は消費されます。再使用可能な鋳型は枠に残り、再び金属を注げます。消費された鋳型より上の鋳型は下に移動します。<br><br><strong>空の鋳型の取り外し</strong><br>選択中の手のスロットを空にして、<hk>ctrl</hk>を押しながら、目的の空の鋳型に<hk>rightmouse</hk>を使ってください。<br><br>鋳型は好きな順番で取り外せます。上の鋳型は自動的に下に移動します。金属が残っている鋳型は取り外せません。<br><br><strong>熱と雨</strong><br>熱い鋳型に触れると、火傷によるダメージを受けることがあります。雨による追加の冷却は、一番上の鋳型にだけ作用します。熱衝撃で熱い鋳型が割れることがあり、その場合は金属の一部が失われ、残りは金属片として落ちます。<br><br>上にある鋳型は、下の鋳型を雨による直接の冷却から守ります。<br><br><strong>枠の移動</strong><br>枠を壊すと、収納した鋳型、充填量、温度がドロップした枠アイテムに保存されます。枠を再設置すると元に戻ります。"
 }
