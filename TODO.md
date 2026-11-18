@@ -4,11 +4,13 @@ Work through the following items in order. Focus on completing and explaining ex
 
 ## 1. Add a survival crafting recipe for the mold frame
 
-- [ ] Choose the recipe layout and quantities. Iron plates and rivets are proposed ingredients; the exact recipe is still to be decided.
-- [ ] Craft only an empty iron frame and retain the metal variant structure for future additions.
-- [ ] Check handbook discoverability and verify the recipe in survival mode.
+- [x] Define a 3 × 3 recipe: hammer/saw/chisel in the top row, plank/nails and strips/plank in the middle row, and two rods/plate/two rods in the bottom row. Use iron metal parts, any wood planks, and any tool material; each tool costs 20 durability.
+- [x] Craft only an empty iron frame and retain the metal variant structure for future additions.
+- [x] Check handbook discoverability and verify the recipe in survival mode. Both were confirmed in game.
 
 ## 2. Complete the in-game handbook documentation
+
+Next: add a mold-frame description covering its purpose, four-mold capacity, operation, heat, and rain.
 
 - [ ] Explain automatic tool selection, mining patterns, and material restrictions.
 - [ ] Explain mold insertion, pouring, cast collection, Ctrl-removal, and automatic compaction.

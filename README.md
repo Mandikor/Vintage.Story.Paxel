@@ -10,7 +10,17 @@ Placement follows the player’s viewing direction, with the upper handles on th
 
 Right-click a filled, hardened mold with an empty active hand to collect its head. Single-use molds are consumed; reusable molds remain. **Ctrl + right-click** an empty mold with an empty active hand to remove that specific mold. Molds above an emptied position slide down automatically. Filled molds cannot be removed.
 
-Breaking the frame preserves its contents inside the dropped frame item, including unfinished casts. Place it again to restore them. The frame currently has no crafting recipe and is available in the creative inventory. Its metal variant remains `iron` so more metals can be added later.
+Breaking the frame preserves its contents inside the dropped frame item, including unfinished casts. Place it again to restore them. Its metal variant remains `iron` so more metals can be added later.
+
+Craft an empty frame in a 3 × 3 grid:
+
+| | | |
+| --- | --- | --- |
+| Hammer | Saw | Chisel |
+| Plank | Iron nails and strips | Plank |
+| 2 iron rods | Iron plate | 2 iron rods |
+
+Each plank can be any wood type. Tools can be made from any material and each loses 20 durability per frame. The recipe consumes two planks, one unit of iron nails and strips, four iron rods, and one iron plate. It produces one empty iron frame without molds. Survival crafting and recipe visibility in the handbook have been confirmed in game.
 
 Rain and watering cool only the topmost mold, using the normal thermal-shock rules. A shattered mold is removed and its recoverable metal bits drop beside the frame. Contact with an exposed mold hotter than 300 °C causes the same intermittent fire damage as a normal tool mold.
 
