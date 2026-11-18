@@ -32,11 +32,11 @@
   "texturesByType": {
     "@paxelhead-(andesite|basalt|chert|granite|obsidian|peridotite)": {
       "material": { "base": "game:block/stone/rock/{material}1" },
-      "resin": { "base": "game:block/resin" }
+      "resin": { "base": "game:block/stone/rock/{material}1" }
     },
     "paxelhead-flint": {
       "material": { "base": "game:block/stone/{material}" },
-      "resin": { "base": "game:block/resin" }
+      "resin": { "base": "game:block/stone/rock/{material}1" }
     },
     "*": {
       "material": { "base": "game:block/metal/ingot/{material}" },
@@ -164,15 +164,8 @@
   },
 
   "shapeByType": {
-    "*-copper": { "base": "paxelvanilla:item/tool/paxelhead" },
-    "*-tinbronze": { "base": "paxelvanilla:item/tool/paxelhead" },
-    "*-bismuthbronze": { "base": "paxelvanilla:item/tool/paxelhead" },
-    "*-blackbronze": { "base": "paxelvanilla:item/tool/paxelhead" },
-    "*-silver": { "base": "paxelvanilla:item/tool/paxelhead-shiny" },
-    "*-gold": { "base": "paxelvanilla:item/tool/paxelhead-shiny" },
-    "*-iron": { "base": "paxelvanilla:item/tool/paxelhead" },
-    "*-meteoriciron": { "base": "paxelvanilla:item/tool/paxelhead" },
-    "*-steel": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "@*-(copper|tinbronze|bismuthbronze|blackbronze|iron|meteoriciron|steel)": { "base": "paxelvanilla:item/tool/paxelhead" },
+    "@*-(gold|silver)": { "base": "paxelvanilla:item/tool/paxelhead-shiny" },
     "*-obsidian": { "base": "paxelvanilla:item/tool/paxelhead-stone-shiny" },
     "*": { "base": "paxelvanilla:item/tool/paxelhead-stone" }
   },

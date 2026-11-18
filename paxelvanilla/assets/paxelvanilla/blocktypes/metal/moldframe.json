@@ -20,8 +20,8 @@
 	"shape": { "base": "paxelvanilla:block/metal/moldframe/{type}" },
 
 	"textures": {
-		"inside": { "base": "game:block/clay/hardened/{color}" },
-		"Core": { "base": "game:block/clay/hardened/{color}" },
+		"other": { "base": "game:block/clay/hardened/{color}" },
+		"floor": { "base": "game:block/clay/hardened/{color}" },
 		"copper4": {"base": "game:block/metal/sheet-plain/{metal}4" },
 		"copper1": {"base": "game:block/metal/sheet/{metal}1" },
 		"plain1": {"base": "game:block/wood/carved/acacia/normal/plain1" }

@@ -9,8 +9,8 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"copper4": "block/metal/sheet-plain/copper4",
-		"copper1": "block/metal/sheet/copper1",
+		"copper4": "block/metal/sheet-plain/iron4",
+		"copper1": "block/metal/sheet/iron1",
 		"plain1": "block/wood/carved/acacia/normal/plain1"
 	},
 	"elements": [
