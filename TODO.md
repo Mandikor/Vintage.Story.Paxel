@@ -10,7 +10,7 @@ Work through the following items in order. Focus on completing and explaining ex
 
 ## 2. Complete the in-game handbook documentation
 
-Next: verify the standalone Paxel Guide, concise item descriptions, and bidirectional links in game. The original mold-frame text and VTML input symbols were confirmed before moving the detailed text into the guide.
+Completed: the Paxel Guide, concise item descriptions, mold distinctions, readability, and bidirectional links have been confirmed in game. Next: improve status information and interaction feedback (section 3).
 
 - [x] Explain automatic tool selection, mining patterns, and material restrictions in a standalone Paxel Guide.
 - [x] Add concise descriptions for the Paxel, Paxel heads, raw molds, single-use molds, reusable molds, and mold frame, with links back to the guide.
@@ -19,7 +19,7 @@ Next: verify the standalone Paxel Guide, concise item descriptions, and bidirect
 - [x] Add the approved mold-frame text to the English reference and all 34 language files, with native VTML input symbols.
 - [x] Verify the mold-frame description and VTML input symbols in the in-game handbook.
 - [x] Translate the guide and item descriptions into all 34 supported locales, using English as the reference and preserving localization keys and placeholders.
-- [ ] Check the instructions and links in the in-game handbook.
+- [x] Check the instructions and links in the in-game handbook. All links, mold descriptions, and readability were confirmed in game.
 
 ## 3. Improve status information and interaction feedback
 

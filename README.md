@@ -89,7 +89,7 @@ Automated checks are available in `tests/CompatibilityChecks`. They use minimal 
 
 The Paxel Guide is a standalone page in the handbook guide category. It explains tool selection, material restrictions, mining patterns, preview and durability limits, tree felling, ore veins, crafting, casting, and mold-frame operation. It links to concrete Paxel, head, raw mold, single-use mold, reusable mold, and frame entries. Those entries provide short descriptions and a link back to the guide.
 
-The detailed mold-frame text, previously confirmed in game, now appears in the guide. VTML tags render tool-mode selection, Ctrl, and the right mouse button as native input symbols. The new guide placement, concise entries, and bidirectional links still need an in-game visual check. Automated checks validate all localized markup, link page codes, and material-dependent handbook sections using the native game resolver.
+The detailed mold-frame text now appears in the guide. VTML tags render tool-mode selection, Ctrl, and the right mouse button as native input symbols. In-game testing has confirmed all bidirectional links, the correct descriptions for different mold types, and text readability. Automated checks validate all localized markup, link page codes, and material-dependent handbook sections using the native game resolver.
 
 Material names follow the game's translations where appropriate; missing or technically incorrect terms have been supplied or corrected. Tool, mold, schematic, glue-stick, mold-frame, and mining-mode names are localized, along with description text.
 
