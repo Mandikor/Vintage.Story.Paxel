@@ -36,7 +36,7 @@ internal static class HandbookChecks
         }
         string[] bodyKeys = { textKey, "paxelvanilla:paxel-handbook-text", "paxelvanilla:paxelhead-handbook-text",
             "paxelvanilla:paxelmold-raw-handbook-text", "paxelvanilla:paxelmold-single-handbook-text",
-            "paxelvanilla:paxelmold-reusable-handbook-text", guideText };
+            "paxelvanilla:paxelmold-reusable-handbook-text", "paxelvanilla:paxelmold-reusable-config-handbook-text", guideText };
         foreach (string file in files)
         {
             var language = JObject.Parse(File.ReadAllText(file));

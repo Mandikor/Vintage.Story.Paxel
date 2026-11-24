@@ -57,6 +57,15 @@ This is a proposal, not yet an agreed implementation.
 - [ ] While held, use single-block mining and a matching preview without changing the saved mode; releasing the key restores the selected pattern.
 - [ ] Verify client/server agreement and interactions with tree felling and xSkills.
 
+## Mold reuse configuration
+
+- [x] Add `MoldSingleUse` (default `true`) with migration to configuration schema 3.
+- [x] Apply the setting to standalone Paxel molds and framed molds; fire clay molds always remain reusable when collecting heads.
+- [x] Preserve existing rain cooling and thermal-shock rules, including for fire clay.
+- [x] Update configuration-sensitive tooltips, handbook entries, and guide notes in all 34 locales.
+- [x] Verify both settings in game. Correct switching and display were confirmed for `true` and `false`.
+- [ ] Complete targeted checks of head collection and mold retention inside and outside the frame, existing saved molds, and multiplayer server/client agreement.
+
 ## Working constraints
 
 - Preserve existing gameplay and item codes unless a change is explicitly agreed.

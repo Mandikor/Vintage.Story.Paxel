@@ -180,7 +180,7 @@ internal static class Program
         Check(MiningPatterns.IsNaturalTrunk(new Block { BlockMaterial = EnumBlockMaterial.Wood, Code = new AssetLocation("game:log-grown-oak-ud") })
             && !MiningPatterns.IsNaturalTrunk(new Block { BlockMaterial = EnumBlockMaterial.Wood, Code = new AssetLocation("game:log-placed-oak-ud") }), "natural trunks fall back while placed logs retain patterns");
         var migrated = new paxelvanilla.src.config.ConfigClient(new paxelvanilla.src.config.ConfigClient { MiningModes = null! });
-        Check(migrated.ConfigVersion == 2 && migrated.MiningModes.VeinRadius == 20 && migrated.MiningModes.VeinMaxBlocks == 256,
+        Check(migrated.ConfigVersion == 3 && migrated.MoldSingleUse && migrated.MiningModes.VeinRadius == 20 && migrated.MiningModes.VeinMaxBlocks == 256,
             "old configuration gains the agreed mining defaults");
         var clamped = new paxelvanilla.src.config.MiningModeConfig(new() { VeinRadius = -1, VeinMaxBlocks = int.MaxValue });
         Check(clamped.VeinRadius == 1 && clamped.VeinMaxBlocks == 4096, "invalid configuration is bounded");
@@ -199,6 +199,7 @@ internal static class Program
         HandbookChecks.Run();
         TooltipChecks.Run();
         MoldSelectionChecks.Run();
+        MoldConfigChecks.Run();
         foreach (string material in new[] { "andesite", "basalt", "chert", "flint", "granite", "obsidian", "peridotite",
             "bone-andesite", "bone-basalt", "bone-chert", "bone-flint", "bone-granite", "bone-obsidian", "bone-peridotite",
             "copper", "tinbronze", "bismuthbronze", "blackbronze", "gold", "silver", "iron", "meteoriciron", "steel" })

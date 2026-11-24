@@ -18,6 +18,7 @@ namespace paxelvanilla.src.system
 
             ConfigClient = ModConfig.ReadConfig(api);
             api.ObjectCache["paxelvanilla:mining-settings"] = ConfigClient.MiningModes;
+            api.World.Config.SetBool("Paxel.Mold.SingleUse", ConfigClient.MoldSingleUse);
 
 
             #region Mods
@@ -105,6 +106,7 @@ namespace paxelvanilla.src.system
 
             api.RegisterItemClass("ItemPaxelMT", typeof(ItemPaxelMT));
             api.RegisterBlockClass("PaxelMoldFrame", typeof(BlockMoldFrame));
+            api.RegisterBlockClass("PaxelToolMold", typeof(BlockPaxelToolMold));
             api.RegisterBlockEntityClass("PaxelMoldFrame", typeof(BlockEntityMoldFrame));
             //api.RegisterItemClass("ItemSchematicPaxel", typeof(ItemSchematicPaxel));
 

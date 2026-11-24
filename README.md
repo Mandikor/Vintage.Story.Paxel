@@ -91,7 +91,7 @@ Automated checks are available in `tests/CompatibilityChecks`. They use minimal 
 
 ## Translations
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 87 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 89 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
 
 The Paxel Guide is a standalone page in the handbook guide category. It explains tool selection, material restrictions, mining patterns, preview and durability limits, tree felling, ore veins, crafting, casting, and mold-frame operation. It links to concrete Paxel, head, raw mold, single-use mold, reusable mold, and frame entries. Those entries provide short descriptions and a link back to the guide.
 
@@ -114,6 +114,10 @@ Related tool ingredients share the name `material`, allowing the game to generat
 ## Configuration
 
 `Paxel_Vanilla_Config.json` has its own `ConfigVersion`, independent of the mod version. Files without a version number are treated as version 0.
+
+Schema version 3 adds the top-level option `"MoldSingleUse": true`. With the default `true`, ordinary Paxel molds are consumed when releasing a completed cast. Set it to `false` to make all Paxel molds reusable, both individually placed and inside the mold frame. Fire clay molds are always retained when collecting a head, regardless of this setting. Rain cooling and possible thermal-shock breakage remain unchanged for every mold type.
+
+The setting is applied when the world starts; restart the world or server after changing it. The server patches the mold block attributes, which the game synchronizes to clients. Tooltips and handbook entries use these effective attributes. Existing configuration files gain the new default while keeping their previous settings. In-game testing has confirmed correct switching and display for both values. Dedicated multiplayer synchronization checks remain pending.
 
 Loading preserves existing settings, fills missing entries and null sections with defaults, and saves the normalized configuration under the same filename. The normalized instance is used immediately. Files already carrying the current version are normalized as well.
 
