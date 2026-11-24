@@ -33,6 +33,19 @@ namespace XLib.XEffects
 
 namespace XSkills
 {
+    // Only the native hook's block lookup and fill delta are modeled here. The
+    // callback represents xSkills' skill system, which remains an external dependency.
+    public static class BlockSmeltedContainerPatch
+    {
+        public static Action<Vintagestory.GameContent.BlockEntityToolMold, ItemSlot, int>? Apply;
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void OnHeldInteractStepPostfix(ItemSlot slot, EntityAgent byEntity,
+            BlockSelection blockSel, int __state)
+        {
+            if (byEntity.World.BlockAccessor.GetBlockEntity(blockSel.Position) is Vintagestory.GameContent.BlockEntityToolMold mold
+                && mold.FillLevel > __state) Apply?.Invoke(mold, slot, mold.FillLevel - __state);
+        }
+    }
     public static class PickaxeBehavior
     {
         [MethodImpl(MethodImplOptions.NoInlining)]

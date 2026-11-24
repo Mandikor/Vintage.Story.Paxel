@@ -29,13 +29,13 @@ Completed: the Paxel Guide, concise item descriptions, mold distinctions, readab
 - [x] Verify that re-enabling mining modes restores each Paxel’s previously selected mode in its tooltip.
 - [x] Disable the native F-key mode dialog and its interaction hint when mining modes are disabled, preserving other hints and the saved mode.
 - [x] Verify in game that disabling mining modes prevents the F-key dialog. The single-block tooltip was also confirmed.
-- [ ] Verify F-key hint visibility and restoration of the dialog and hint after re-enabling mining modes in game (automated checks pass).
+- [x] Verify F-key hint visibility and restoration of the dialog and hint after re-enabling mining modes in game. Confirmed in single-player testing.
 - [x] Use the native partial-selection outline for the targeted mold and prioritize its localized slot, color, fill quantity, temperature, and casting state in the information display. Keep the full overview when targeting the frame base.
 - [x] Give a short explanation in all 34 locales when removal is blocked by remaining metal, a cast has not hardened, a mold is incomplete, or the frame is full. Limit feedback to one message per frame every two seconds.
 - [x] Verify blocked-action messages in game. All messages and the feedback limit while holding the right mouse button were confirmed.
 - [x] Keep interaction hints consistent with the actual action requirements and limit repeated messages while a button is held. State-dependent hints and held-button feedback were confirmed in game.
 - [x] Verify the targeted outline and information display in game, the frame-base overview with one through four molds, and updates after molds slide down.
-- [ ] Perform targeted in-game checks of the focused information for empty, partially filled, hot, and hardened molds (automated checks pass).
+- [x] Verify the focused information for empty, partially filled, hot, and hardened molds. Confirmed in single-player testing.
 
 ## 4. Complete multiplayer and xSkills validation
 
@@ -44,8 +44,12 @@ Complete these checks before implementing further gameplay features. Fix any fai
 - [ ] Test two players using Paxels of the same material with different mining modes and target materials.
 - [ ] Verify server-controlled settings, previews, permissions, drops, XP, durability, and neighbor updates in multiplayer.
 - [ ] Test simultaneous pouring, insertion, cast collection, and mold removal at the same frame; check for duplicated or lost items and metal.
-- [ ] Test interrupted pours, reconnects, chunk reloads, and world save/load with mixed-color molds and unfinished casts.
+- [x] Verify world save/load with partially filled molds. Contents were preserved and filling could continue with the same metal in single-player testing.
+- [ ] Test interrupted pours, multiplayer reconnects, and chunk reloads with mixed-color molds and unfinished casts.
 - [ ] Test xSkills momentum, mining-speed bonuses, and durability bonuses with the actual fork mods.
+- [x] Add xSkills casting compatibility for the mold frame by invoking the native casting hook for each mold's actual fill delta on the server. Preserve XP modifiers, Smelter rules, and last-pour overflow refunds without duplicating the standalone mold path.
+- [x] Verify casting XP gains and the Smelter bonus for framed Paxel molds in single-player gameplay. Both were confirmed.
+- [ ] Complete targeted casting checks for standalone molds, partial pours, multiple molds, last-pour refunds, and multiplayer.
 - [ ] Unlock the native xSkills area and vein-miner abilities and confirm they remain suppressed for Paxels while vanilla tools retain them.
 - [ ] Update the README validation status with the actual results.
 
@@ -65,7 +69,8 @@ This is a proposal, not yet an agreed implementation.
 - [x] Preserve existing rain cooling and thermal-shock rules, including for fire clay.
 - [x] Update configuration-sensitive tooltips, handbook entries, and guide notes in all 34 locales.
 - [x] Verify both settings in game. Correct switching and display were confirmed for `true` and `false`.
-- [ ] Complete targeted checks of head collection and mold retention inside and outside the frame, existing saved molds, and multiplayer server/client agreement.
+- [x] Verify head collection and mold retention inside and outside the frame, including existing saved molds. Confirmed in single-player testing.
+- [ ] Verify mold reuse settings and retention agree between the multiplayer server and clients.
 
 ## Working constraints
 

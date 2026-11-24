@@ -52,6 +52,7 @@ namespace paxelvanilla.src.compat
                     harmony.UnpatchAll(HarmonyId);
                     harmony = null;
                     treeDurability = null;
+                    XSkillsCastingCompatibility.Clear();
                     api.Logger.Warning("Paxel xSkills compatibility could not be enabled: {0}", exception.Message);
                     return false;
                 }
@@ -67,6 +68,7 @@ namespace paxelvanilla.src.compat
                 harmony?.UnpatchAll(HarmonyId);
                 harmony = null;
                 treeDurability = null;
+                XSkillsCastingCompatibility.Clear();
                 current = null;
             }
         }
@@ -121,6 +123,7 @@ namespace paxelvanilla.src.compat
                 finalizer: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AfterBlockBreaking)));
 
             BindTreeDurability();
+            XSkillsCastingCompatibility.Install(patcher, logger);
             Type? pickaxeBehavior = FindType("XSkills.PickaxeBehavior");
             MethodInfo? nativeMode = pickaxeBehavior == null ? null : AccessTools.DeclaredMethod(pickaxeBehavior, "GetToolModeItem");
             if (nativeMode != null)

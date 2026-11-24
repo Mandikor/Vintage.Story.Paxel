@@ -8,7 +8,7 @@ The iron mold frame holds up to four fired Paxel molds. Right-click with a mold 
 
 Placement follows the player’s viewing direction, with the upper handles on the left and right. The add-mold interaction hint disappears while all four slots are occupied.
 
-The native selection outline marks only the targeted mold. Its information display highlights that mold’s slot and clay-colored name and shows the normal fill, temperature, and casting-state information. Targeting the frame base shows the overview of all inserted molds. Selection is evaluated per player and follows the current slot positions after molds slide down. In-game testing has confirmed the individual outline and information display, the base overview with one through four molds, and correct information updates after compaction. Targeted checks of empty, partially filled, hot, and hardened states remain pending; automated checks cover these states.
+The native selection outline marks only the targeted mold. Its information display highlights that mold’s slot and clay-colored name and shows the normal fill, temperature, and casting-state information. Targeting the frame base shows the overview of all inserted molds. Selection is evaluated per player and follows the current slot positions after molds slide down. In-game testing has confirmed the individual outline and information display, the base overview with one through four molds, and correct information updates after compaction. Single-player testing has also confirmed the focused information for empty, partially filled, hot, and hardened molds.
 
 Right-click a filled, hardened mold with an empty active hand to collect its head. Single-use molds are consumed; reusable molds remain. **Ctrl + right-click** an empty mold with an empty active hand to remove that specific mold. Molds above an emptied position slide down automatically. Filled molds cannot be removed.
 
@@ -26,7 +26,7 @@ Each plank can be any wood type. Tools can be made from any material and each lo
 
 Rain and watering cool only the topmost mold, using the normal thermal-shock rules. A shattered mold is removed and its recoverable metal bits drop beside the frame. Contact with an exposed mold hotter than 300 °C causes the same intermittent fire damage as a normal tool mold.
 
-Single-player testing has confirmed placement orientation, state-dependent interaction hints, the metal surface height, contact damage, and hot molds shattering in rain. Automated checks cover casting, individual colors and temperatures, removal and compaction, save/load, cooling, and thermal shock. Interrupted pours, save/reload during gameplay, and multiplayer still require targeted in-game testing.
+Single-player testing has confirmed placement orientation, state-dependent interaction hints, the metal surface height, contact damage, and hot molds shattering in rain. Automated checks cover casting, individual colors and temperatures, removal and compaction, save/load, cooling, and thermal shock. Single-player save/load testing has confirmed that partially filled molds retain their contents and can subsequently be filled with the same metal. Interrupted pours, chunk reloads, multiplayer reconnects, and multiplayer interaction still require targeted in-game testing.
 
 ## Mining modes and preview
 
@@ -42,7 +42,7 @@ These restrictions apply both to the selection menu and to server-side mining. U
 
 The Paxel item tooltip displays the effective mining mode using the same material restrictions and configuration as mining itself. Invalid saved modes or globally disabled mining modes display single-block mode without changing the saved choice. The tooltip label and mode names are localized in all supported languages. In-game testing has confirmed that each Paxel displays its own mode independently, disabling mining modes displays single-block mode, and re-enabling them restores each Paxel’s previously selected mode in its tooltip.
 
-With mining modes disabled, the Paxel exposes no tool-mode selection to the native F-key dialog and hides its F-key interaction hint. Other interaction hints remain available. In-game testing has confirmed that pressing F does not open the dialog and the tooltip displays single-block mode. Hint visibility and restoring the selection after re-enabling modes are covered by automated checks; their targeted in-game verification remains pending.
+With mining modes disabled, the Paxel exposes no tool-mode selection to the native F-key dialog and hides its F-key interaction hint. Other interaction hints remain available. In-game testing has confirmed that pressing F does not open the dialog and the tooltip displays single-block mode. Single-player testing has also confirmed F-key hint visibility and restoration of the dialog and hint after re-enabling mining modes.
 
 On walls, the two-block mode extends upwards; the three-block mode extends above and below the target. On floors and ceilings, the rows follow the player's viewing direction. Patterns stay in the plane of the selected block face. The 5 × 5 checkerboard removes 12 blocks and leaves the targeted block intact.
 
@@ -87,6 +87,10 @@ Single-player testing has confirmed the mining patterns, preview, icons, materia
 
 Multiplayer testing remains outstanding. Momentum and speed bonuses require further gameplay testing. The native xSkills 3 × 3 / vein-miner suppression has an automated check, but a targeted in-game test with those abilities unlocked is still pending.
 
+Casting integration also covers framed Paxel molds. On the server, the bridge records each mold's fill before a crucible pour and invokes xSkills' own casting hook for each mold that received metal. This preserves its Metalworking XP calculation, player modifiers, Smelter bonus, and restrictions on remeltable products. Bonus metal does not earn additional XP. Any overflow refund on the last pour returns to the original filled crucible instead of being attached to an empty crucible item. Standalone molds retain the native xSkills path, and client prediction does not award additional XP. The bridge only runs while xSkills' native crucible hook is active. Single-player gameplay testing has confirmed casting XP gains and the Smelter bonus for the mold frame.
+
+Automated checks cover the casting adapter's fill accounting, refund handling, native standalone path, and cleanup. The scoped lookup patch was also verified against the installed xSkills Fork 1.1.16 binary; targeted edge-case checks and multiplayer behavior still require in-game testing.
+
 Automated checks are available in `tests/CompatibilityChecks`. They use minimal compiled stand-ins for the optional mods and do not replace testing with the actual fork DLLs. For further testing, compare stone/ore, soil, and whole-tree mining with vanilla tools, and test two players using the same Paxel material.
 
 ## Translations
@@ -119,7 +123,7 @@ Related tool ingredients share the name `material`, allowing the game to generat
 
 Schema version 3 adds the top-level option `"MoldSingleUse": true`. With the default `true`, ordinary Paxel molds are consumed when releasing a completed cast. Set it to `false` to make all Paxel molds reusable, both individually placed and inside the mold frame. Fire clay molds are always retained when collecting a head, regardless of this setting. Rain cooling and possible thermal-shock breakage remain unchanged for every mold type.
 
-The setting is applied when the world starts; restart the world or server after changing it. The server patches the mold block attributes, which the game synchronizes to clients. Tooltips and handbook entries use these effective attributes. Existing configuration files gain the new default while keeping their previous settings. In-game testing has confirmed correct switching and display for both values. Dedicated multiplayer synchronization checks remain pending.
+The setting is applied when the world starts; restart the world or server after changing it. The server patches the mold block attributes, which the game synchronizes to clients. Tooltips and handbook entries use these effective attributes. Existing configuration files gain the new default while keeping their previous settings. Single-player testing has confirmed correct switching and display for both values, head collection and mold retention inside and outside the frame, and behavior with existing saved molds. Dedicated multiplayer synchronization checks remain pending.
 
 Loading preserves existing settings, fills missing entries and null sections with defaults, and saves the normalized configuration under the same filename. The normalized instance is used immediately. Files already carrying the current version are normalized as well.
 

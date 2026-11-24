@@ -46,7 +46,8 @@ internal static class Program
         ILogger logger = DispatchProxy.Create<ILogger, StubProxy>();
         ((StubProxy)(object)logger).Handle = (method, args) =>
         {
-            if (method.Name.Contains("Warning")) throw new InvalidOperationException("Unexpected compatibility warning: " + args?[0]);
+            if (method.Name.Contains("Warning")) throw new InvalidOperationException("Unexpected compatibility warning: "
+                + string.Format((string)args![0]!, (object[])args[1]!));
             return null;
         };
         ICoreAPI api = DispatchProxy.Create<ICoreAPI, StubProxy>();
@@ -195,6 +196,7 @@ internal static class Program
         Console.WriteLine($"All {checks} checks passed.");
         MiningTargetChecks.Run();
         MoldFrameChecks.Run();
+        CastingChecks.Run();
         ShapeAssetChecks.Run();
         HandbookChecks.Run();
         TooltipChecks.Run();
