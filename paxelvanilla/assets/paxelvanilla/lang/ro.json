@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Mod de minerit: {0}",
   "paxelvanilla:moldframe-info-slot": "Formă {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Această formă este reutilizabilă. Lasă metalul să se răcească și colectează capul Paxel înainte de o nouă umplere. Ploaia poate în continuare să spargă o formă fierbinte.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Această formă este reutilizabilă. Lasă metalul să se răcească și colectează capul Paxel înainte de o nouă umplere. Ploaia poate în continuare să spargă o formă fierbinte.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ghid Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Această formă este reutilizabilă. Lasă metalul să se răcească și colectează capul Paxel înainte de o nouă umplere. Ploaia poate în continuare să spargă o formă fierbinte.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ghid Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "Această matriță mai conține metal.",
+  "paxelvanilla:moldframe-error-cool": "Lasă mai întâi metalul să se răcească.",
+  "paxelvanilla:moldframe-error-incomplete": "Umple mai întâi complet matrița.",
+  "paxelvanilla:moldframe-error-full": "Cadrul pentru matrițe este plin."
 }

@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Mode de minage : {0}",
   "paxelvanilla:moldframe-info-slot": "Moule {0}/{1} : {2}",
   "paxelvanilla:paxelmold-reusable-description": "Ce moule est réutilisable. Laissez le métal refroidir et récupérez la tête de Paxel avant de le remplir à nouveau. La pluie peut toujours briser un moule chaud.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ce moule est réutilisable. Laissez le métal refroidir et récupérez la tête de Paxel avant de le remplir à nouveau. La pluie peut toujours briser un moule chaud.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guide du Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ce moule est réutilisable. Laissez le métal refroidir et récupérez la tête de Paxel avant de le remplir à nouveau. La pluie peut toujours briser un moule chaud.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guide du Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "Ce moule contient encore du métal.",
+  "paxelvanilla:moldframe-error-cool": "Laissez d’abord refroidir le métal.",
+  "paxelvanilla:moldframe-error-incomplete": "Remplissez d’abord complètement le moule.",
+  "paxelvanilla:moldframe-error-full": "Le cadre de moules est plein."
 }

@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "採掘モード: {0}",
   "paxelvanilla:moldframe-info-slot": "鋳型 {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "この鋳型は再使用できます。金属を冷まし、完成したPaxelヘッドを取り出してから再び注いでください。熱い鋳型は引き続き雨で割れることがあります。",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "この鋳型は再使用できます。金属を冷まし、完成したPaxelヘッドを取り出してから再び注いでください。熱い鋳型は引き続き雨で割れることがあります。<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxelガイド</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "この鋳型は再使用できます。金属を冷まし、完成したPaxelヘッドを取り出してから再び注いでください。熱い鋳型は引き続き雨で割れることがあります。<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxelガイド</a>",
+  "paxelvanilla:moldframe-error-metal": "この鋳型にはまだ金属が入っています。",
+  "paxelvanilla:moldframe-error-cool": "先に金属を冷ましてください。",
+  "paxelvanilla:moldframe-error-incomplete": "先に鋳型を完全に満たしてください。",
+  "paxelvanilla:moldframe-error-full": "鋳型フレームはいっぱいです。"
 }

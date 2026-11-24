@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Tryb wydobycia: {0}",
   "paxelvanilla:moldframe-info-slot": "Forma {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Ta forma jest wielorazowa. Przed ponownym napełnieniem ostudź metal i odbierz gotową głowicę Paxel. Deszcz nadal może rozbić gorącą formę.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ta forma jest wielorazowa. Przed ponownym napełnieniem ostudź metal i odbierz gotową głowicę Paxel. Deszcz nadal może rozbić gorącą formę.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Poradnik Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ta forma jest wielorazowa. Przed ponownym napełnieniem ostudź metal i odbierz gotową głowicę Paxel. Deszcz nadal może rozbić gorącą formę.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Poradnik Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "Ta forma nadal zawiera metal.",
+  "paxelvanilla:moldframe-error-cool": "Najpierw poczekaj, aż metal ostygnie.",
+  "paxelvanilla:moldframe-error-incomplete": "Najpierw całkowicie wypełnij formę.",
+  "paxelvanilla:moldframe-error-full": "Rama na formy jest pełna."
 }

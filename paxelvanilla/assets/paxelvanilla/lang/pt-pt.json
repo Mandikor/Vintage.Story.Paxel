@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Modo de mineração: {0}",
   "paxelvanilla:moldframe-info-slot": "Molde {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Este molde é reutilizável. Deixa o metal arrefecer e recolhe a cabeça de Paxel antes de o encher novamente. A chuva ainda pode quebrar um molde quente.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Este molde é reutilizável. Deixa o metal arrefecer e recolhe a cabeça de Paxel antes de o encher novamente. A chuva ainda pode quebrar um molde quente.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guia do Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Este molde é reutilizável. Deixa o metal arrefecer e recolhe a cabeça de Paxel antes de o encher novamente. A chuva ainda pode quebrar um molde quente.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guia do Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "Este molde ainda contém metal.",
+  "paxelvanilla:moldframe-error-cool": "Deixa o metal arrefecer primeiro.",
+  "paxelvanilla:moldframe-error-incomplete": "Enche primeiro o molde por completo.",
+  "paxelvanilla:moldframe-error-full": "A estrutura de moldes está cheia."
 }

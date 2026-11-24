@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Chế độ khai thác: {0}",
   "paxelvanilla:moldframe-info-slot": "Khuôn {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Khuôn này có thể tái sử dụng. Để kim loại nguội và lấy đầu Paxel hoàn chỉnh ra trước khi đổ đầy lại. Mưa vẫn có thể làm vỡ khuôn nóng.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Khuôn này có thể tái sử dụng. Để kim loại nguội và lấy đầu Paxel hoàn chỉnh ra trước khi đổ đầy lại. Mưa vẫn có thể làm vỡ khuôn nóng.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Hướng dẫn Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Khuôn này có thể tái sử dụng. Để kim loại nguội và lấy đầu Paxel hoàn chỉnh ra trước khi đổ đầy lại. Mưa vẫn có thể làm vỡ khuôn nóng.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Hướng dẫn Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "Khuôn này vẫn còn kim loại.",
+  "paxelvanilla:moldframe-error-cool": "Hãy để kim loại nguội trước.",
+  "paxelvanilla:moldframe-error-incomplete": "Hãy đổ đầy khuôn trước.",
+  "paxelvanilla:moldframe-error-full": "Khung khuôn đã đầy."
 }

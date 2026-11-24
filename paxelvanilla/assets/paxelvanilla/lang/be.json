@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Рэжым здабычы: {0}",
   "paxelvanilla:moldframe-info-slot": "Форма {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Гэтая форма шматразовая. Дайце металу астыць і забярыце гатовую галоўку Paxel перад паўторным запаўненнем. Дождж усё яшчэ можа разбурыць гарачую форму.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Гэтая форма шматразовая. Дайце металу астыць і забярыце гатовую галоўку Paxel перад паўторным запаўненнем. Дождж усё яшчэ можа разбурыць гарачую форму.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Дапаможнік па Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Гэтая форма шматразовая. Дайце металу астыць і забярыце гатовую галоўку Paxel перад паўторным запаўненнем. Дождж усё яшчэ можа разбурыць гарачую форму.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Дапаможнік па Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "У гэтай форме яшчэ ёсць метал.",
+  "paxelvanilla:moldframe-error-cool": "Спачатку дайце металу астыць.",
+  "paxelvanilla:moldframe-error-incomplete": "Спачатку цалкам запоўніце форму.",
+  "paxelvanilla:moldframe-error-full": "Рама для формаў поўная."
 }

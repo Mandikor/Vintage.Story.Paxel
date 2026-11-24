@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "挖掘模式：{0}",
   "paxelvanilla:moldframe-info-slot": "鑄模 {0}/{1}：{2}",
   "paxelvanilla:paxelmold-reusable-description": "此鑄模可重複使用。待金屬冷卻並取出完成的 Paxel 工具頭後，即可再次澆注。雨水仍可能使高溫鑄模破裂。",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "此鑄模可重複使用。待金屬冷卻並取出完成的 Paxel 工具頭後，即可再次澆注。雨水仍可能使高溫鑄模破裂。<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 指南</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "此鑄模可重複使用。待金屬冷卻並取出完成的 Paxel 工具頭後，即可再次澆注。雨水仍可能使高溫鑄模破裂。<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 指南</a>",
+  "paxelvanilla:moldframe-error-metal": "此鑄模中仍有金屬。",
+  "paxelvanilla:moldframe-error-cool": "請先讓金屬冷卻。",
+  "paxelvanilla:moldframe-error-incomplete": "請先將鑄模填滿。",
+  "paxelvanilla:moldframe-error-full": "鑄模框架已滿。"
 }

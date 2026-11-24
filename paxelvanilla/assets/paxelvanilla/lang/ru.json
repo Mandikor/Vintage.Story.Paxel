@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Режим добычи: {0}",
   "paxelvanilla:moldframe-info-slot": "Форма {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Эта форма многоразовая. Перед повторным заполнением остудите металл и заберите готовую головку Paxel. Дождь по-прежнему может разрушить горячую форму.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Эта форма многоразовая. Перед повторным заполнением остудите металл и заберите готовую головку Paxel. Дождь по-прежнему может разрушить горячую форму.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Руководство по Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Эта форма многоразовая. Перед повторным заполнением остудите металл и заберите готовую головку Paxel. Дождь по-прежнему может разрушить горячую форму.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Руководство по Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "В этой форме ещё есть металл.",
+  "paxelvanilla:moldframe-error-cool": "Сначала дайте металлу остыть.",
+  "paxelvanilla:moldframe-error-incomplete": "Сначала полностью заполните форму.",
+  "paxelvanilla:moldframe-error-full": "Рама для форм заполнена."
 }

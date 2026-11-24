@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Mining mode: {0}",
   "paxelvanilla:moldframe-info-slot": "Mold {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "This mold is reusable. Let the metal cool and collect the finished Paxel head before filling it again. Rain can still shatter a hot mold.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "This mold is reusable. Let the metal cool and collect the finished Paxel head before filling it again. Rain can still shatter a hot mold.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Guide</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "This mold is reusable. Let the metal cool and collect the finished Paxel head before filling it again. Rain can still shatter a hot mold.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Guide</a>",
+  "paxelvanilla:moldframe-error-metal": "This mold still contains metal.",
+  "paxelvanilla:moldframe-error-cool": "Let the metal cool first.",
+  "paxelvanilla:moldframe-error-incomplete": "Fill the mold completely first.",
+  "paxelvanilla:moldframe-error-full": "The mold frame is full."
 }

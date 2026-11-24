@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Modalità di scavo: {0}",
   "paxelvanilla:moldframe-info-slot": "Stampo {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Questo stampo è riutilizzabile. Lascia raffreddare il metallo e raccogli la testa di Paxel prima di riempirlo di nuovo. La pioggia può ancora rompere uno stampo caldo.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Questo stampo è riutilizzabile. Lascia raffreddare il metallo e raccogli la testa di Paxel prima di riempirlo di nuovo. La pioggia può ancora rompere uno stampo caldo.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guida al Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Questo stampo è riutilizzabile. Lascia raffreddare il metallo e raccogli la testa di Paxel prima di riempirlo di nuovo. La pioggia può ancora rompere uno stampo caldo.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guida al Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "Questo stampo contiene ancora metallo.",
+  "paxelvanilla:moldframe-error-cool": "Lascia prima raffreddare il metallo.",
+  "paxelvanilla:moldframe-error-incomplete": "Riempi prima completamente lo stampo.",
+  "paxelvanilla:moldframe-error-full": "Il telaio per stampi è pieno."
 }

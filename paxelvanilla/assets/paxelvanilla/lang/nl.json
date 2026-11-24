@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Mijnmodus: {0}",
   "paxelvanilla:moldframe-info-slot": "Gietvorm {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Deze gietvorm is herbruikbaar. Laat het metaal afkoelen en haal de voltooide Paxel-kop eruit voordat je opnieuw vult. Regen kan een hete vorm nog steeds laten barsten.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Deze gietvorm is herbruikbaar. Laat het metaal afkoelen en haal de voltooide Paxel-kop eruit voordat je opnieuw vult. Regen kan een hete vorm nog steeds laten barsten.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gids</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Deze gietvorm is herbruikbaar. Laat het metaal afkoelen en haal de voltooide Paxel-kop eruit voordat je opnieuw vult. Regen kan een hete vorm nog steeds laten barsten.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gids</a>",
+  "paxelvanilla:moldframe-error-metal": "Deze gietvorm bevat nog metaal.",
+  "paxelvanilla:moldframe-error-cool": "Laat het metaal eerst afkoelen.",
+  "paxelvanilla:moldframe-error-incomplete": "Vul de gietvorm eerst helemaal.",
+  "paxelvanilla:moldframe-error-full": "Het gietvormframe is vol."
 }

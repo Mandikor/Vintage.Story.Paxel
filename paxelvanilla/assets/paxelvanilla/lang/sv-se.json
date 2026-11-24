@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Brytningsläge: {0}",
   "paxelvanilla:moldframe-info-slot": "Form {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Denna form kan återanvändas. Låt metallen svalna och ta ut det färdiga Paxel-huvudet innan du fyller igen. Regn kan fortfarande spräcka en het form.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Denna form kan återanvändas. Låt metallen svalna och ta ut det färdiga Paxel-huvudet innan du fyller igen. Regn kan fortfarande spräcka en het form.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Denna form kan återanvändas. Låt metallen svalna och ta ut det färdiga Paxel-huvudet innan du fyller igen. Regn kan fortfarande spräcka en het form.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
+  "paxelvanilla:moldframe-error-metal": "Den här gjutformen innehåller fortfarande metall.",
+  "paxelvanilla:moldframe-error-cool": "Låt metallen svalna först.",
+  "paxelvanilla:moldframe-error-incomplete": "Fyll gjutformen helt först.",
+  "paxelvanilla:moldframe-error-full": "Gjutformsramen är full."
 }

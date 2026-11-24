@@ -31,8 +31,9 @@ Completed: the Paxel Guide, concise item descriptions, mold distinctions, readab
 - [x] Verify in game that disabling mining modes prevents the F-key dialog. The single-block tooltip was also confirmed.
 - [ ] Verify F-key hint visibility and restoration of the dialog and hint after re-enabling mining modes in game (automated checks pass).
 - [x] Use the native partial-selection outline for the targeted mold and prioritize its localized slot, color, fill quantity, temperature, and casting state in the information display. Keep the full overview when targeting the frame base.
-- [ ] Give a short, localized explanation when removal is blocked by remaining metal or when a cast has not cooled sufficiently.
-- [ ] Keep interaction hints consistent with the actual action requirements and avoid repeated messages while a button is held.
+- [x] Give a short explanation in all 34 locales when removal is blocked by remaining metal, a cast has not hardened, a mold is incomplete, or the frame is full. Limit feedback to one message per frame every two seconds.
+- [x] Verify blocked-action messages in game. All messages and the feedback limit while holding the right mouse button were confirmed.
+- [x] Keep interaction hints consistent with the actual action requirements and limit repeated messages while a button is held. State-dependent hints and held-button feedback were confirmed in game.
 - [x] Verify the targeted outline and information display in game, the frame-base overview with one through four molds, and updates after molds slide down.
 - [ ] Perform targeted in-game checks of the focused information for empty, partially filled, hot, and hardened molds (automated checks pass).
 

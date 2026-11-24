@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Louhintatila: {0}",
   "paxelvanilla:moldframe-info-slot": "Muotti {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Tämä muotti on uudelleenkäytettävä. Anna metallin jäähtyä ja ota valmis Paxel-terä ennen uutta täyttöä. Sade voi silti rikkoa kuuman muotin.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Tämä muotti on uudelleenkäytettävä. Anna metallin jäähtyä ja ota valmis Paxel-terä ennen uutta täyttöä. Sade voi silti rikkoa kuuman muotin.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-opas</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Tämä muotti on uudelleenkäytettävä. Anna metallin jäähtyä ja ota valmis Paxel-terä ennen uutta täyttöä. Sade voi silti rikkoa kuuman muotin.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-opas</a>",
+  "paxelvanilla:moldframe-error-metal": "Tässä muotissa on vielä metallia.",
+  "paxelvanilla:moldframe-error-cool": "Anna metallin ensin jäähtyä.",
+  "paxelvanilla:moldframe-error-incomplete": "Täytä muotti ensin kokonaan.",
+  "paxelvanilla:moldframe-error-full": "Muottikehikko on täynnä."
 }

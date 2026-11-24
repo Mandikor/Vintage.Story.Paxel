@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Abbaumodus: {0}",
   "paxelvanilla:moldframe-info-slot": "Gussform {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Diese Gussform ist wiederverwendbar. Lasse das Metall abkühlen und entnimm den fertigen Paxelkopf, bevor du sie erneut befüllst. Regen kann eine heiße Form weiterhin zum Bersten bringen.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Diese Gussform ist wiederverwendbar. Lasse das Metall abkühlen und entnimm den fertigen Paxelkopf, bevor du sie erneut befüllst. Regen kann eine heiße Form weiterhin zum Bersten bringen.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-Guide</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Diese Gussform ist wiederverwendbar. Lasse das Metall abkühlen und entnimm den fertigen Paxelkopf, bevor du sie erneut befüllst. Regen kann eine heiße Form weiterhin zum Bersten bringen.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-Guide</a>",
+  "paxelvanilla:moldframe-error-metal": "Diese Gussform enthält noch Metall.",
+  "paxelvanilla:moldframe-error-cool": "Lass das Metall zuerst abkühlen.",
+  "paxelvanilla:moldframe-error-incomplete": "Fülle die Gussform zuerst vollständig.",
+  "paxelvanilla:moldframe-error-full": "Der Gussrahmen ist voll."
 }

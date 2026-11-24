@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Minada reĝimo: {0}",
   "paxelvanilla:moldframe-info-slot": "Muldilo {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Ĉi tiu muldilo estas reuzebla. Lasu la metalon malvarmiĝi kaj prenu la pretan Paxel-kapon antaŭ replenigo. Pluvo ankoraŭ povas frakasi varman muldilon.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ĉi tiu muldilo estas reuzebla. Lasu la metalon malvarmiĝi kaj prenu la pretan Paxel-kapon antaŭ replenigo. Pluvo ankoraŭ povas frakasi varman muldilon.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gvidilo</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ĉi tiu muldilo estas reuzebla. Lasu la metalon malvarmiĝi kaj prenu la pretan Paxel-kapon antaŭ replenigo. Pluvo ankoraŭ povas frakasi varman muldilon.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gvidilo</a>",
+  "paxelvanilla:moldframe-error-metal": "Ĉi tiu muldilo ankoraŭ enhavas metalon.",
+  "paxelvanilla:moldframe-error-cool": "Unue lasu la metalon malvarmiĝi.",
+  "paxelvanilla:moldframe-error-incomplete": "Unue plenigu la muldilon tute.",
+  "paxelvanilla:moldframe-error-full": "La muldilkadro estas plena."
 }

@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "نمط التعدين: {0}",
   "paxelvanilla:moldframe-info-slot": "القالب {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "هذا القالب قابل لإعادة الاستخدام. دع المعدن يبرد وخذ رأس Paxel المكتمل قبل ملئه مجددًا. قد يظل المطر قادرًا على تحطيم القالب الساخن.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "هذا القالب قابل لإعادة الاستخدام. دع المعدن يبرد وخذ رأس Paxel المكتمل قبل ملئه مجددًا. قد يظل المطر قادرًا على تحطيم القالب الساخن.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">دليل Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "هذا القالب قابل لإعادة الاستخدام. دع المعدن يبرد وخذ رأس Paxel المكتمل قبل ملئه مجددًا. قد يظل المطر قادرًا على تحطيم القالب الساخن.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">دليل Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "لا يزال هذا القالب يحتوي على معدن.",
+  "paxelvanilla:moldframe-error-cool": "دع المعدن يبرد أولاً.",
+  "paxelvanilla:moldframe-error-incomplete": "املأ القالب بالكامل أولاً.",
+  "paxelvanilla:moldframe-error-full": "إطار القوالب ممتلئ."
 }

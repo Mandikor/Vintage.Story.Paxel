@@ -91,7 +91,9 @@ Automated checks are available in `tests/CompatibilityChecks`. They use minimal 
 
 ## Translations
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 89 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 93 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+
+Blocked mold-frame actions display localized feedback: molds containing metal cannot be removed, unfinished casts must be filled completely, finished casts must harden before collection, and a full frame cannot accept another mold. Feedback is limited to one message per frame every two seconds on the client. In-game testing has confirmed all blocked-action messages and the feedback limit while holding the right mouse button.
 
 The Paxel Guide is a standalone page in the handbook guide category. It explains tool selection, material restrictions, mining patterns, preview and durability limits, tree felling, ore veins, crafting, casting, and mold-frame operation. It links to concrete Paxel, head, raw mold, single-use mold, reusable mold, and frame entries. Those entries provide short descriptions and a link back to the guide.
 

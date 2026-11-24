@@ -5,6 +5,7 @@ using System.Text;
 using Newtonsoft.Json.Linq;
 using paxelvanilla.src.block;
 using Vintagestory.API.Common;
+using Vintagestory.API.Client;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
@@ -77,6 +78,30 @@ internal static class MoldSelectionChecks
         Lang.ChangeLanguage(testLocale);
         try
         {
+            string? Error(string method, int index) => (string?)typeof(BlockEntityMoldFrame)
+                .GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, new object[] { frame.Molds[index] });
+            Check(Error("RemovalError", 0) == null && Error("RemovalError", 1) == "metal"
+                && Error("RemovalError", 3) == "metal", "only empty, cool molds can be removed; even cold metal blocks removal");
+            Check(Error("CollectionError", 0) == "incomplete" && Error("CollectionError", 1) == "incomplete"
+                && Error("CollectionError", 2) == "cool" && Error("CollectionError", 3) == null,
+                "collection feedback distinguishes incomplete, soft, and finished casts");
+            long elapsed = 0;
+            int errors = 0;
+            var clientWorld = Proxy<IClientWorldAccessor>((method, _) => method.Name == "get_ElapsedMilliseconds" ? elapsed : null);
+            var client = Proxy<ICoreClientAPI>((method, _) => {
+                if (method.Name == "TriggerIngameError") errors++;
+                return method.Name == "get_World" ? clientWorld : null;
+            });
+            var feedbackFrame = new BlockEntityMoldFrame { Api = client };
+            void Report(string reason) => typeof(BlockEntityMoldFrame).GetMethod("Blocked", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .Invoke(feedbackFrame, new object[] { reason });
+            Report("full"); Report("full"); elapsed = 1999; Report("metal");
+            Check(errors == 1, "held interactions and changing failure reasons cannot flood feedback during the cooldown");
+            elapsed = 2000; Report("cool");
+            Check(errors == 2, "feedback becomes available again after two seconds");
+            feedbackFrame.Api = api;
+            Report("full");
+            Check(errors == 2, "the server never emits duplicate client interface errors");
             string Render()
             {
                 var text = new StringBuilder();
@@ -88,6 +113,9 @@ internal static class MoldSelectionChecks
             foreach (string file in Directory.GetFiles(Path.Combine(repo, "paxelvanilla/assets/paxelvanilla/lang"), "*.json"))
             {
                 entries = JObject.Parse(File.ReadAllText(file)).Properties().ToDictionary(p => p.Name, p => (string)p.Value!);
+                Check(new[] { "metal", "cool", "incomplete", "full" }.All(reason =>
+                    entries.TryGetValue("paxelvanilla:moldframe-error-" + reason, out string? value) && !string.IsNullOrWhiteSpace(value)),
+                    Path.GetFileNameWithoutExtension(file) + ": all blocked frame actions have translated feedback");
                 entries["metalmold-blockinfo-unitsofmetal"] = "{0}/{4} units of {1} {2} ({3})";
                 entries["metalmold-blockinfo-emptymold"] = "0/{0} units of metal";
                 entries["liquid"] = "liquid"; entries["soft"] = "soft"; entries["hardened"] = "hardened";

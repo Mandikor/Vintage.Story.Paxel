@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Kazma modu: {0}",
   "paxelvanilla:moldframe-info-slot": "Kalıp {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Bu kalıp yeniden kullanılabilir. Tekrar doldurmadan önce metali soğutup bitmiş Paxel başlığını alın. Yağmur sıcak kalıbı hâlâ parçalayabilir.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Bu kalıp yeniden kullanılabilir. Tekrar doldurmadan önce metali soğutup bitmiş Paxel başlığını alın. Yağmur sıcak kalıbı hâlâ parçalayabilir.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Rehberi</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Bu kalıp yeniden kullanılabilir. Tekrar doldurmadan önce metali soğutup bitmiş Paxel başlığını alın. Yağmur sıcak kalıbı hâlâ parçalayabilir.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Rehberi</a>",
+  "paxelvanilla:moldframe-error-metal": "Bu kalıpta hâlâ metal var.",
+  "paxelvanilla:moldframe-error-cool": "Önce metalin soğumasını bekleyin.",
+  "paxelvanilla:moldframe-error-incomplete": "Önce kalıbı tamamen doldurun.",
+  "paxelvanilla:moldframe-error-full": "Kalıp çerçevesi dolu."
 }

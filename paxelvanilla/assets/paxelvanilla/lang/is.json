@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Vinnsluhamur: {0}",
   "paxelvanilla:moldframe-info-slot": "Mót {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Þetta mót er endurnýtanlegt. Láttu málminn kólna og taktu fullgerðan Paxel-haus áður en þú fyllir aftur. Rigning getur enn brotið heitt mót.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Þetta mót er endurnýtanlegt. Láttu málminn kólna og taktu fullgerðan Paxel-haus áður en þú fyllir aftur. Rigning getur enn brotið heitt mót.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-leiðarvísir</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Þetta mót er endurnýtanlegt. Láttu málminn kólna og taktu fullgerðan Paxel-haus áður en þú fyllir aftur. Rigning getur enn brotið heitt mót.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-leiðarvísir</a>",
+  "paxelvanilla:moldframe-error-metal": "Þetta mót inniheldur enn málm.",
+  "paxelvanilla:moldframe-error-cool": "Leyfðu málminum að kólna fyrst.",
+  "paxelvanilla:moldframe-error-incomplete": "Fylltu mótið alveg fyrst.",
+  "paxelvanilla:moldframe-error-full": "Mótagrindin er full."
 }

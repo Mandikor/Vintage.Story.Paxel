@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Bányászati mód: {0}",
   "paxelvanilla:moldframe-info-slot": "Forma {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Ez a forma újrahasználható. Újratöltés előtt hagyd a fémet lehűlni és vedd ki a kész Paxel-fejet. Az eső továbbra is széttörheti a forró formát.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ez a forma újrahasználható. Újratöltés előtt hagyd a fémet lehűlni és vedd ki a kész Paxel-fejet. Az eső továbbra is széttörheti a forró formát.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-útmutató</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ez a forma újrahasználható. Újratöltés előtt hagyd a fémet lehűlni és vedd ki a kész Paxel-fejet. Az eső továbbra is széttörheti a forró formát.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-útmutató</a>",
+  "paxelvanilla:moldframe-error-metal": "Ebben az öntőformában még van fém.",
+  "paxelvanilla:moldframe-error-cool": "Előbb hagyd kihűlni a fémet.",
+  "paxelvanilla:moldframe-error-incomplete": "Előbb töltsd meg teljesen az öntőformát.",
+  "paxelvanilla:moldframe-error-full": "Az öntőformakeret megtelt."
 }

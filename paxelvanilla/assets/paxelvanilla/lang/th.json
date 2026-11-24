@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "โหมดขุด: {0}",
   "paxelvanilla:moldframe-info-slot": "แม่พิมพ์ {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "แม่พิมพ์นี้ใช้ซ้ำได้ รอให้โลหะเย็นและนำหัว Paxel ที่เสร็จแล้วออกก่อนเติมใหม่ ฝนยังคงทำให้แม่พิมพ์ร้อนแตกได้",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "แม่พิมพ์นี้ใช้ซ้ำได้ รอให้โลหะเย็นและนำหัว Paxel ที่เสร็จแล้วออกก่อนเติมใหม่ ฝนยังคงทำให้แม่พิมพ์ร้อนแตกได้<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">คู่มือ Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "แม่พิมพ์นี้ใช้ซ้ำได้ รอให้โลหะเย็นและนำหัว Paxel ที่เสร็จแล้วออกก่อนเติมใหม่ ฝนยังคงทำให้แม่พิมพ์ร้อนแตกได้<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">คู่มือ Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "แม่พิมพ์นี้ยังมีโลหะอยู่",
+  "paxelvanilla:moldframe-error-cool": "รอให้โลหะเย็นลงก่อน",
+  "paxelvanilla:moldframe-error-incomplete": "เติมแม่พิมพ์ให้เต็มก่อน",
+  "paxelvanilla:moldframe-error-full": "กรอบแม่พิมพ์เต็มแล้ว"
 }

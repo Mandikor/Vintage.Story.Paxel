@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Gravemodus: {0}",
   "paxelvanilla:moldframe-info-slot": "Form {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Denne formen kan gjenbrukes. La metallet kjøles ned og ta ut det ferdige Paxel-hodet før ny påfylling. Regn kan fortsatt få en varm form til å sprekke.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Denne formen kan gjenbrukes. La metallet kjøles ned og ta ut det ferdige Paxel-hodet før ny påfylling. Regn kan fortsatt få en varm form til å sprekke.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Denne formen kan gjenbrukes. La metallet kjøles ned og ta ut det ferdige Paxel-hodet før ny påfylling. Regn kan fortsatt få en varm form til å sprekke.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
+  "paxelvanilla:moldframe-error-metal": "Denne støpeformen inneholder fortsatt metall.",
+  "paxelvanilla:moldframe-error-cool": "La metallet kjøle seg ned først.",
+  "paxelvanilla:moldframe-error-incomplete": "Fyll støpeformen helt først.",
+  "paxelvanilla:moldframe-error-full": "Rammen til støpeformer er full."
 }

@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Режим копања: {0}",
   "paxelvanilla:moldframe-info-slot": "Калуп {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Овај калуп је вишекратан. Пре поновног пуњења охладите метал и узмите готову главу Paxel. Киша и даље може разбити врео калуп.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Овај калуп је вишекратан. Пре поновног пуњења охладите метал и узмите готову главу Paxel. Киша и даље може разбити врео калуп.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Водич за Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Овај калуп је вишекратан. Пре поновног пуњења охладите метал и узмите готову главу Paxel. Киша и даље може разбити врео калуп.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Водич за Paxel</a>",
+  "paxelvanilla:moldframe-error-metal": "Овај калуп још садржи метал.",
+  "paxelvanilla:moldframe-error-cool": "Прво пустите метал да се охлади.",
+  "paxelvanilla:moldframe-error-incomplete": "Прво потпуно напуните калуп.",
+  "paxelvanilla:moldframe-error-full": "Оквир за калупе је пун."
 }

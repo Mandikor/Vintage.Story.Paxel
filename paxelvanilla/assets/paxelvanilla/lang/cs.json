@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Režim těžby: {0}",
   "paxelvanilla:moldframe-info-slot": "Forma {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Tato forma je opakovaně použitelná. Před dalším plněním nech kov vychladnout a vyzvedni hotovou hlavici Paxel. Déšť může horkou formu stále rozbít.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Tato forma je opakovaně použitelná. Před dalším plněním nech kov vychladnout a vyzvedni hotovou hlavici Paxel. Déšť může horkou formu stále rozbít.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Průvodce Paxelem</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Tato forma je opakovaně použitelná. Před dalším plněním nech kov vychladnout a vyzvedni hotovou hlavici Paxel. Déšť může horkou formu stále rozbít.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Průvodce Paxelem</a>",
+  "paxelvanilla:moldframe-error-metal": "Tato forma stále obsahuje kov.",
+  "paxelvanilla:moldframe-error-cool": "Nejprve nechte kov vychladnout.",
+  "paxelvanilla:moldframe-error-incomplete": "Nejprve formu zcela naplňte.",
+  "paxelvanilla:moldframe-error-full": "Rám na formy je plný."
 }

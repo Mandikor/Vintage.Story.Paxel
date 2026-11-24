@@ -87,5 +87,9 @@
   "paxelvanilla:tooltip-miningmode": "Kasimo režimas: {0}",
   "paxelvanilla:moldframe-info-slot": "Forma {0}/{1}: {2}",
   "paxelvanilla:paxelmold-reusable-description": "Ši forma daugkartinė. Prieš vėl pildydami leiskite metalui atvėsti ir paimkite paruoštą Paxel galvutę. Lietus vis dar gali suskaldyti karštą formą.",
-  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ši forma daugkartinė. Prieš vėl pildydami leiskite metalui atvėsti ir paimkite paruoštą Paxel galvutę. Lietus vis dar gali suskaldyti karštą formą.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel vadovas</a>"
+  "paxelvanilla:paxelmold-reusable-config-handbook-text": "Ši forma daugkartinė. Prieš vėl pildydami leiskite metalui atvėsti ir paimkite paruoštą Paxel galvutę. Lietus vis dar gali suskaldyti karštą formą.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel vadovas</a>",
+  "paxelvanilla:moldframe-error-metal": "Šioje liejimo formoje dar yra metalo.",
+  "paxelvanilla:moldframe-error-cool": "Pirmiausia leiskite metalui atvėsti.",
+  "paxelvanilla:moldframe-error-incomplete": "Pirmiausia visiškai užpildykite liejimo formą.",
+  "paxelvanilla:moldframe-error-full": "Liejimo formų rėmas pilnas."
 }

@@ -32,6 +32,28 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
     private readonly List<ToolMoldRenderer> renderers = new();
     private MeshData? mesh;
     private string? meshKey;
+    private long nextFeedbackAt;
+
+    private bool Blocked(string reason)
+    {
+        if (Api is ICoreClientAPI client)
+        {
+            long now = client.World.ElapsedMilliseconds;
+            if (now >= nextFeedbackAt)
+            {
+                nextFeedbackAt = now + 2000;
+                client.TriggerIngameError(this, "paxelvanilla:moldframe-" + reason,
+                    Lang.Get("paxelvanilla:moldframe-error-" + reason));
+            }
+        }
+        return true;
+    }
+
+    internal static string? RemovalError(FrameMold mold) => mold.FillLevel > 0 ? "metal"
+        : mold.IsHot ? "cool" : null;
+
+    internal static string? CollectionError(FrameMold mold) => !mold.IsFull ? "incomplete"
+        : !mold.IsHardened ? "cool" : null;
     public int Count => Molds.Count;
     public float MeshAngle { get; private set; }
     public static float PlacementAngle(float yaw) => (float)(Math.Round(yaw / (Math.PI / 2)) * (Math.PI / 2));
@@ -99,7 +121,7 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
         {
             if (!slot.Empty || index < 0) return false;
             var mold = Molds[index];
-            if (mold.FillLevel > 0 || mold.IsHot) return true;
+            if (RemovalError(mold) is string removalError) return Blocked(removalError);
             if (Api.Side == EnumAppSide.Server)
             {
                 if (TryRemoveMold(index, out var removed)) Give(player, removed!);
@@ -109,7 +131,7 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
         if (slot.Itemstack?.Block is BlockToolMold block && block.Code.Domain == "paxelvanilla"
             && block.Variant["materialtype"] == "fired" && block.Variant["tooltype"] == "paxel")
         {
-            if (Count >= MaxMolds) return true;
+            if (Count >= MaxMolds) return Blocked("full");
             if (Api.Side == EnumAppSide.Server)
             {
                 var mold = new FrameMold { Mold = slot.TakeOut(1) };
@@ -122,7 +144,7 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
         }
         if (player.Entity.Controls.ShiftKey || !slot.Empty || index < 0) return false;
         var target = Molds[index];
-        if (!target.IsFull || !target.IsHardened) return false;
+        if (CollectionError(target) is string collectionError) return Blocked(collectionError);
         if (Api.Side == EnumAppSide.Server)
         {
             ItemStack[]? drops = target.GetStateAwareMoldedStacks();
