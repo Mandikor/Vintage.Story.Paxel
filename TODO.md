@@ -46,11 +46,12 @@ Complete these checks before implementing further gameplay features. Fix any fai
 - [ ] Test simultaneous pouring, insertion, cast collection, and mold removal at the same frame; check for duplicated or lost items and metal.
 - [x] Verify world save/load with partially filled molds. Contents were preserved and filling could continue with the same metal in single-player testing.
 - [ ] Test interrupted pours, multiplayer reconnects, and chunk reloads with mixed-color molds and unfinished casts.
-- [ ] Test xSkills momentum, mining-speed bonuses, and durability bonuses with the actual fork mods.
+- [x] Verify xSkills mining-speed and durability bonuses with the actual fork mods. Both were confirmed in single-player gameplay.
+- [ ] Verify xSkills momentum separately in gameplay.
 - [x] Add xSkills casting compatibility for the mold frame by invoking the native casting hook for each mold's actual fill delta on the server. Preserve XP modifiers, Smelter rules, and last-pour overflow refunds without duplicating the standalone mold path.
 - [x] Verify casting XP gains and the Smelter bonus for framed Paxel molds in single-player gameplay. Both were confirmed.
 - [ ] Complete targeted casting checks for standalone molds, partial pours, multiple molds, last-pour refunds, and multiplayer.
-- [ ] Unlock the native xSkills area and vein-miner abilities and confirm they remain suppressed for Paxels while vanilla tools retain them.
+- [ ] Unlock the native xSkills Tunneler and Veinminer abilities and confirm they remain suppressed for Paxels while vanilla tools retain them. Gameplay verification remains pending.
 - [ ] Update the README validation status with the actual results.
 
 ## 5. Optional: temporary single-block override

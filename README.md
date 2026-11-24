@@ -85,7 +85,7 @@ At startup, the log reports `Paxel xSkills compatibility enabled` and the number
 
 Single-player testing has confirmed the mining patterns, preview, icons, material restrictions, tree-felling fallback, neighbor updates and falling unstable blocks, material-specific XP assignment, and durability consumption.
 
-Multiplayer testing remains outstanding. Momentum and speed bonuses require further gameplay testing. The native xSkills 3 × 3 / vein-miner suppression has an automated check, but a targeted in-game test with those abilities unlocked is still pending.
+Single-player gameplay testing has confirmed xSkills mining-speed and durability bonuses. Momentum still requires a separate gameplay check, and multiplayer testing remains outstanding. Suppression of the native xSkills Tunneler and Veinminer abilities has an automated check, but a targeted in-game test with those abilities unlocked is still pending.
 
 Casting integration also covers framed Paxel molds. On the server, the bridge records each mold's fill before a crucible pour and invokes xSkills' own casting hook for each mold that received metal. This preserves its Metalworking XP calculation, player modifiers, Smelter bonus, and restrictions on remeltable products. Bonus metal does not earn additional XP. Any overflow refund on the last pour returns to the original filled crucible instead of being attached to an empty crucible item. Standalone molds retain the native xSkills path, and client prediction does not award additional XP. The bridge only runs while xSkills' native crucible hook is active. Single-player gameplay testing has confirmed casting XP gains and the Smelter bonus for the mold frame.
 
