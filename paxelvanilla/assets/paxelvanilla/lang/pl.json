@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Formy Paxel",
   "paxelvanilla:paxelmold-raw-handbook-text": "Przed użyciem wypal w piecu ziemnym.<br><br>Do odlewania głowic Paxela bezpośrednio z roztopionego metalu.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Poradnik Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Ta forma jest jednorazowa. Rozbij ją, aby wyjąć głowicę Paxela.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Poradnik Paxel</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Tylko forma z gliny ogniotrwałej nadaje się do ponownego użycia.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Poradnik Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Tylko forma z gliny ogniotrwałej nadaje się do ponownego użycia.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Poradnik Paxel</a>",
+  "paxelvanilla:tooltip-miningmode": "Tryb wydobycia: {0}"
 }

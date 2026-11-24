@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Форми Paxel",
   "paxelvanilla:paxelmold-raw-handbook-text": "Изпечете в ямна пещ преди употреба.<br><br>За отливане на глави на Paxel директно от разтопен метал.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ръководство за Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Този калъп е за еднократна употреба. Счупете го, за да извадите главата на Paxel.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ръководство за Paxel</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Само калъпът от огнеупорна глина може да се използва повторно.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ръководство за Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Само калъпът от огнеупорна глина може да се използва повторно.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ръководство за Paxel</a>",
+  "paxelvanilla:tooltip-miningmode": "Режим на добив: {0}"
 }

@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel-gietvormen",
   "paxelvanilla:paxelmold-raw-handbook-text": "Bak voor gebruik in een kuiloven.<br><br>Voor het rechtstreeks gieten van Paxelkoppen uit gesmolten metaal.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gids</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Deze gietvorm is voor eenmalig gebruik. Breek hem om de Paxelkop eruit te halen.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gids</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Alleen de gietvorm van vuurvaste klei is herbruikbaar.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gids</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Alleen de gietvorm van vuurvaste klei is herbruikbaar.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gids</a>",
+  "paxelvanilla:tooltip-miningmode": "Mijnmodus: {0}"
 }

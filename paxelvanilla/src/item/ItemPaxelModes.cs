@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Text;
 using Vintagestory.API.Config;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
@@ -37,6 +38,14 @@ public partial class ItemPaxelMT
 
     public override int GetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSelection) => MiningMode(slot);
 
+    public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+    {
+        base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+        if (dsc.Length > 0 && dsc[dsc.Length - 1] != '\n') dsc.AppendLine();
+        string modeName = Lang.Get("paxelvanilla:mode-" + ModeNames[MiningMode(inSlot)]);
+        dsc.AppendLine(Lang.Get("paxelvanilla:tooltip-miningmode", modeName));
+    }
+
     public override void SetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSelection, int toolMode)
     {
         if (slot?.Itemstack?.Collectible != this) return;
@@ -44,9 +53,10 @@ public partial class ItemPaxelMT
         slot.MarkDirty();
     }
 
-    public override SkillItem[] GetToolModes(ItemSlot slot, IClientPlayer forPlayer, BlockSelection blockSel)
+    public override SkillItem[]? GetToolModes(ItemSlot slot, IClientPlayer forPlayer, BlockSelection blockSel)
     {
-        if (!Settings(api).Enabled) return Array.Empty<SkillItem>();
+        // The native F-key dialog treats null as unavailable; an empty array still opens it.
+        if (!Settings(api).Enabled) return null;
         if (miningModes != null) return miningModes;
         miningModes = ModeNames.Take(AllowedModeCount(PaxelMaterial)).Select(name => new SkillItem
         {
@@ -67,8 +77,13 @@ public partial class ItemPaxelMT
         base.OnUnloaded(api);
     }
 
-    public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot) => base.GetHeldInteractionHelp(inSlot)
-        .Append(new WorldInteraction { ActionLangCode = "blockhelp-selecttoolmode", HotKeyCode = "toolmodeselect", MouseButton = EnumMouseButton.None }).ToArray();
+    public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot)
+    {
+        WorldInteraction[] help = base.GetHeldInteractionHelp(inSlot);
+        return Settings(api).Enabled
+            ? help.Append(new WorldInteraction { ActionLangCode = "blockhelp-selecttoolmode", HotKeyCode = "toolmodeselect", MouseButton = EnumMouseButton.None }).ToArray()
+            : help;
+    }
 
     private bool BreakPattern(IWorldAccessor world, Entity entity, ItemSlot slot, BlockSelection selection, float drops)
     {

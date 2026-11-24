@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Khuôn đúc Paxel",
   "paxelvanilla:paxelmold-raw-handbook-text": "Nung trong lò hố trước khi sử dụng.<br><br>Dùng để đúc đầu Paxel trực tiếp từ kim loại nóng chảy.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Hướng dẫn Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Khuôn này chỉ dùng một lần. Đập vỡ khuôn để lấy đầu Paxel ra.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Hướng dẫn Paxel</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Chỉ khuôn đất sét chịu lửa mới có thể tái sử dụng.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Hướng dẫn Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Chỉ khuôn đất sét chịu lửa mới có thể tái sử dụng.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Hướng dẫn Paxel</a>",
+  "paxelvanilla:tooltip-miningmode": "Chế độ khai thác: {0}"
 }

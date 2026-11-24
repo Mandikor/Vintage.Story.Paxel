@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Moules de Paxel",
   "paxelvanilla:paxelmold-raw-handbook-text": "Cuire dans un four en fosse avant utilisation.<br><br>Pour couler des têtes de Paxel directement à partir de métal fondu.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guide du Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Ce moule est à usage unique. Brisez-le pour récupérer la tête de Paxel.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guide du Paxel</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Seul le moule en argile réfractaire est réutilisable.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guide du Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Seul le moule en argile réfractaire est réutilisable.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guide du Paxel</a>",
+  "paxelvanilla:tooltip-miningmode": "Mode de minage : {0}"
 }

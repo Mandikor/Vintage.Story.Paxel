@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Stampi Paxel",
   "paxelvanilla:paxelmold-raw-handbook-text": "Cuocere in una fornace a fossa prima dell'uso.<br><br>Per fondere teste di Paxel direttamente dal metallo fuso.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guida al Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Questo stampo è monouso. Rompilo per estrarre la testa di Paxel.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guida al Paxel</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Solo lo stampo in argilla refrattaria è riutilizzabile.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guida al Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Solo lo stampo in argilla refrattaria è riutilizzabile.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guida al Paxel</a>",
+  "paxelvanilla:tooltip-miningmode": "Modalità di scavo: {0}"
 }

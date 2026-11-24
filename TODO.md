@@ -23,7 +23,13 @@ Completed: the Paxel Guide, concise item descriptions, mold distinctions, readab
 
 ## 3. Improve status information and interaction feedback
 
-- [ ] Show the selected mining mode in the Paxel item tooltip, including a correct fallback for unsupported saved modes.
+- [x] Show the selected mining mode in the Paxel item tooltip, including a correct fallback for unsupported saved modes and labels in all 34 locales.
+- [x] Verify the mode tooltip in game. Each Paxel was confirmed to display its own selected mode independently.
+- [x] Verify the single-block tooltip fallback in game with mining modes disabled in the configuration. Single-block mode was displayed correctly.
+- [x] Verify that re-enabling mining modes restores each Paxel’s previously selected mode in its tooltip.
+- [x] Disable the native F-key mode dialog and its interaction hint when mining modes are disabled, preserving other hints and the saved mode.
+- [x] Verify in game that disabling mining modes prevents the F-key dialog. The single-block tooltip was also confirmed.
+- [ ] Verify F-key hint visibility and restoration of the dialog and hint after re-enabling mining modes in game (automated checks pass).
 - [ ] Prioritize the targeted mold in the frame information display, showing its color, fill quantity, temperature, and casting state.
 - [ ] Give a short, localized explanation when removal is blocked by remaining metal or when a cast has not cooled sufficiently.
 - [ ] Keep interaction hints consistent with the actual action requirements and avoid repeated messages while a button is held.

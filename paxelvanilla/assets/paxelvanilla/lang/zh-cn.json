@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel 铸模",
   "paxelvanilla:paxelmold-raw-handbook-text": "使用前需在坑窑中烧制。<br><br>用于直接将熔融金属浇铸成多用工具头。<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 指南</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>此模具为一次性用品。需要打碎模具才能取出多用工具头。</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 指南</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>只有耐火黏土模具可以重复使用。</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 指南</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>只有耐火黏土模具可以重复使用。</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 指南</a>",
+  "paxelvanilla:tooltip-miningmode": "挖掘模式：{0}"
 }

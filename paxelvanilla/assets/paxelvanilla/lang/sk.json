@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Formy Paxel",
   "paxelvanilla:paxelmold-raw-handbook-text": "Pred použitím vypáľte v jamovej peci.<br><br>Na odlievanie hláv Paxelu priamo z roztaveného kovu.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Sprievodca Paxelom</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Táto forma je jednorazová. Rozbite ju a vyberte hlavu Paxelu.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Sprievodca Paxelom</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Iba formu zo žiaruvzdorného ílu možno použiť opakovane.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Sprievodca Paxelom</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Iba formu zo žiaruvzdorného ílu možno použiť opakovane.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Sprievodca Paxelom</a>",
+  "paxelvanilla:tooltip-miningmode": "Režim ťažby: {0}"
 }

@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Калупи Paxel",
   "paxelvanilla:paxelmold-raw-handbook-text": "Пре употребе испеците у јамској пећи.<br><br>За ливење глава Paxel-а директно од растопљеног метала.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Водич за Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Овај калуп је за једнократну употребу. Разбијте га да извадите главу Paxel-а.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Водич за Paxel</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Само калуп од ватросталне глине може се поново користити.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Водич за Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Само калуп од ватросталне глине може се поново користити.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Водич за Paxel</a>",
+  "paxelvanilla:tooltip-miningmode": "Режим копања: {0}"
 }

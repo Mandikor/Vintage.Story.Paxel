@@ -38,6 +38,10 @@ Press **F** to select a mining pattern for each Paxel. Available modes depend on
 
 These restrictions apply both to the selection menu and to server-side mining. Unsupported saved mode values fall back to single-block mode.
 
+The Paxel item tooltip displays the effective mining mode using the same material restrictions and configuration as mining itself. Invalid saved modes or globally disabled mining modes display single-block mode without changing the saved choice. The tooltip label and mode names are localized in all supported languages. In-game testing has confirmed that each Paxel displays its own mode independently, disabling mining modes displays single-block mode, and re-enabling them restores each Paxel’s previously selected mode in its tooltip.
+
+With mining modes disabled, the Paxel exposes no tool-mode selection to the native F-key dialog and hides its F-key interaction hint. Other interaction hints remain available. In-game testing has confirmed that pressing F does not open the dialog and the tooltip displays single-block mode. Hint visibility and restoring the selection after re-enabling modes are covered by automated checks; their targeted in-game verification remains pending.
+
 On walls, the two-block mode extends upwards; the three-block mode extends above and below the target. On floors and ceilings, the rows follow the player's viewing direction. Patterns stay in the plane of the selected block face. The 5 × 5 checkerboard removes 12 blocks and leaves the targeted block intact.
 
 Targeting a naturally grown tree trunk uses the normal tree-felling behavior in every mode. Area patterns skip adjacent naturally grown trunks. Placed logs can still be mined using patterns.
@@ -85,7 +89,7 @@ Automated checks are available in `tests/CompatibilityChecks`. They use minimal 
 
 ## Translations
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 85 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 86 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
 
 The Paxel Guide is a standalone page in the handbook guide category. It explains tool selection, material restrictions, mining patterns, preview and durability limits, tree felling, ore veins, crafting, casting, and mold-frame operation. It links to concrete Paxel, head, raw mold, single-use mold, reusable mold, and frame entries. Those entries provide short descriptions and a link back to the guide.
 

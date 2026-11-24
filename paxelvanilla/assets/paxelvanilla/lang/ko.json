@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel 주형",
   "paxelvanilla:paxelmold-raw-handbook-text": "사용하기 전에 구덩이 가마에서 구우세요.<br><br>녹인 금속으로 팩셀 머리를 직접 주조하는 데 사용합니다.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 가이드</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>이 주형은 일회용입니다. 팩셀 머리를 꺼내려면 주형을 깨세요.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 가이드</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>내화 점토 주형만 재사용할 수 있습니다.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 가이드</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>내화 점토 주형만 재사용할 수 있습니다.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel 가이드</a>",
+  "paxelvanilla:tooltip-miningmode": "채굴 모드: {0}"
 }

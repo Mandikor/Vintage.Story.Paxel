@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel鋳型",
   "paxelvanilla:paxelmold-raw-handbook-text": "使用前に穴窯で焼成してください。<br><br>溶けた金属からパクセルヘッドを直接鋳造するための鋳型です。<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxelガイド</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>この鋳型は使い捨てです。パクセルヘッドを取り出すには鋳型を壊してください。</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxelガイド</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>耐火粘土の鋳型のみ繰り返し使用できます。</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxelガイド</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>耐火粘土の鋳型のみ繰り返し使用できます。</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxelガイド</a>",
+  "paxelvanilla:tooltip-miningmode": "採掘モード: {0}"
 }

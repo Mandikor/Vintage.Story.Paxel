@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel molds",
   "paxelvanilla:paxelmold-raw-handbook-text": "Fire in a pit kiln before use.<br><br>For casting Paxel heads directly from molten metal.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Guide</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>This mold is single-use. Break it to remove the Paxel head.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Guide</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Only the fire clay mold is reusable.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Guide</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Only the fire clay mold is reusable.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Guide</a>",
+  "paxelvanilla:tooltip-miningmode": "Mining mode: {0}"
 }

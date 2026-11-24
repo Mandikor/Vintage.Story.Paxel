@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel-støpeformer",
   "paxelvanilla:paxelmold-raw-handbook-text": "Brenn i en gropovn før bruk.<br><br>For å støpe Paxelhoder direkte av smeltet metall.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Denne støpeformen er til engangsbruk. Knus den for å få ut Paxelhodet.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Bare støpeformen av ildfast leire kan brukes om igjen.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Bare støpeformen av ildfast leire kan brukes om igjen.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
+  "paxelvanilla:tooltip-miningmode": "Gravemodus: {0}"
 }

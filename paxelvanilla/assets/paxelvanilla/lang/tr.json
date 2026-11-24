@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel döküm kalıpları",
   "paxelvanilla:paxelmold-raw-handbook-text": "Kullanmadan önce çukur fırında pişirin.<br><br>Erimiş metalden doğrudan Paxel başları dökmek için.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Rehberi</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Bu kalıp tek kullanımlıktır. Paxel başını çıkarmak için kalıbı kırın.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Rehberi</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Yalnızca ateş kili kalıbı yeniden kullanılabilir.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Rehberi</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Yalnızca ateş kili kalıbı yeniden kullanılabilir.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel Rehberi</a>",
+  "paxelvanilla:tooltip-miningmode": "Kazma modu: {0}"
 }

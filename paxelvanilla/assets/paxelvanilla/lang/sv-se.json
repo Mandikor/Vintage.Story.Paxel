@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel-gjutformar",
   "paxelvanilla:paxelmold-raw-handbook-text": "Bränn i en gropugn före användning.<br><br>För att gjuta Paxelhuvuden direkt av smält metall.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Denna gjutform är för engångsbruk. Slå sönder den för att ta ut Paxelhuvudet.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Endast gjutformen av eldfast lera kan återanvändas.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Endast gjutformen av eldfast lera kan återanvändas.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
+  "paxelvanilla:tooltip-miningmode": "Brytningsläge: {0}"
 }

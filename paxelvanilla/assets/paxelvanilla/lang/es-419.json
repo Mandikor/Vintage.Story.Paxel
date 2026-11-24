@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Moldes de Paxel",
   "paxelvanilla:paxelmold-raw-handbook-text": "Cocer en un horno de pozo antes de usar.<br><br>Para fundir cabezas de Paxel directamente con metal fundido.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guía del Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Este molde es de un solo uso. Rómpelo para extraer la cabeza de Paxel.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guía del Paxel</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Solo el molde de arcilla refractaria es reutilizable.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guía del Paxel</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Solo el molde de arcilla refractaria es reutilizable.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guía del Paxel</a>",
+  "paxelvanilla:tooltip-miningmode": "Modo de minería: {0}"
 }

@@ -83,5 +83,6 @@
   "paxelvanilla:paxelmold-handbook-title": "Paxel-steypumót",
   "paxelvanilla:paxelmold-raw-handbook-text": "Brennið í gryfjuofni fyrir notkun.<br><br>Til að steypa Paxel-hausa beint úr bráðnum málmi.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-leiðarvísir</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Þetta mót er einnota. Brjótið það til að ná Paxel-hausnum úr.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-leiðarvísir</a>",
-  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Aðeins má endurnýta mótið úr eldföstum leir.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-leiðarvísir</a>"
+  "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Aðeins má endurnýta mótið úr eldföstum leir.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-leiðarvísir</a>",
+  "paxelvanilla:tooltip-miningmode": "Vinnsluhamur: {0}"
 }
