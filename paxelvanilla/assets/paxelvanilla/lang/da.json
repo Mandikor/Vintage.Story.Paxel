@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Brænd i en grubeovn før brug.<br><br>Til at støbe Paxelhoveder direkte af smeltet metal.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Denne støbeform er til engangsbrug. Knus den for at få Paxelhovedet ud.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Kun støbeformen af ildfast ler kan genbruges.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-guide</a>",
-  "paxelvanilla:tooltip-miningmode": "Minetilstand: {0}"
+  "paxelvanilla:tooltip-miningmode": "Minetilstand: {0}",
+  "paxelvanilla:moldframe-info-slot": "Form {0}/{1}: {2}"
 }

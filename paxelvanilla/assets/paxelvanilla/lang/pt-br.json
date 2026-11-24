@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Queime em um forno de cova antes de usar.<br><br>Para fundir cabeças de Paxel diretamente com metal fundido.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guia do Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Este molde é de uso único. Quebre-o para retirar a cabeça de Paxel.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guia do Paxel</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Somente o molde de argila refratária é reutilizável.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Guia do Paxel</a>",
-  "paxelvanilla:tooltip-miningmode": "Modo de mineração: {0}"
+  "paxelvanilla:tooltip-miningmode": "Modo de mineração: {0}",
+  "paxelvanilla:moldframe-info-slot": "Molde {0}/{1}: {2}"
 }

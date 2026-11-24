@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "เผาในเตาหลุมก่อนใช้งาน<br><br>สำหรับหล่อหัวแพ็กเซลจากโลหะหลอมเหลวโดยตรง<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">คู่มือ Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>แม่พิมพ์นี้ใช้ได้ครั้งเดียว ต้องทุบแม่พิมพ์เพื่อเอาหัวแพ็กเซลออก</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">คู่มือ Paxel</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>เฉพาะแม่พิมพ์ดินทนไฟเท่านั้นที่ใช้ซ้ำได้</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">คู่มือ Paxel</a>",
-  "paxelvanilla:tooltip-miningmode": "โหมดขุด: {0}"
+  "paxelvanilla:tooltip-miningmode": "โหมดขุด: {0}",
+  "paxelvanilla:moldframe-info-slot": "แม่พิมพ์ {0}/{1}: {2}"
 }

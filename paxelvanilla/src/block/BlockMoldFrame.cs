@@ -46,9 +46,12 @@ public class BlockMoldFrame : Block
     private static FrameMold? SelectedMold(IWorldAccessor world, BlockSelection selection)
     {
         if (world.BlockAccessor.GetBlockEntity(selection.Position) is not BlockEntityMoldFrame frame) return null;
-        int index = selection.SelectionBoxIndex - 1;
-        return index >= 0 && index < frame.Count ? frame.Molds[index] : null;
+        int index = frame.SelectedMoldIndex(selection);
+        return index >= 0 ? frame.Molds[index] : null;
     }
+
+    // Let the native outline renderer highlight only the targeted selection box.
+    public override bool DoPartialSelection(IWorldAccessor world, BlockPos pos) => true;
 
     public override bool DoPlaceBlock(IWorldAccessor world, IPlayer player, BlockSelection selection, ItemStack stack)
     {

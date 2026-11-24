@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Vor der Verwendung im Grubenofen brennen.<br><br>Zum Gießen von Paxelköpfen direkt aus flüssigem Metall.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-Guide</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Diese Form ist nur einmal verwendbar. Zerbrich sie, um den Paxelkopf zu entnehmen.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-Guide</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Nur die Schamottform ist wiederverwendbar.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-Guide</a>",
-  "paxelvanilla:tooltip-miningmode": "Abbaumodus: {0}"
+  "paxelvanilla:tooltip-miningmode": "Abbaumodus: {0}",
+  "paxelvanilla:moldframe-info-slot": "Gussform {0}/{1}: {2}"
 }

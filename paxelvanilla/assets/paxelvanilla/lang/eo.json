@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Baku en forno en kavo antaŭ uzo.<br><br>Por muldi Paxel-kapojn rekte el fandita metalo.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gvidilo</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Ĉi tiu muldilo estas unu-uza. Rompu ĝin por elpreni la Paxel-kapon.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gvidilo</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Nur la muldilo el fajrorezista argilo estas reuzebla.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-gvidilo</a>",
-  "paxelvanilla:tooltip-miningmode": "Minada reĝimo: {0}"
+  "paxelvanilla:tooltip-miningmode": "Minada reĝimo: {0}",
+  "paxelvanilla:moldframe-info-slot": "Muldilo {0}/{1}: {2}"
 }

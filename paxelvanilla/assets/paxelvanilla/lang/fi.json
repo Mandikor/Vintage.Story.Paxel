@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Polta kuoppauunissa ennen käyttöä.<br><br>Paxelin terien valamiseen suoraan sulasta metallista.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-opas</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Tämä muotti on kertakäyttöinen. Riko se saadaksesi Paxelin terän ulos.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-opas</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Vain tulisavimuottia voi käyttää uudelleen.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-opas</a>",
-  "paxelvanilla:tooltip-miningmode": "Louhintatila: {0}"
+  "paxelvanilla:tooltip-miningmode": "Louhintatila: {0}",
+  "paxelvanilla:moldframe-info-slot": "Muotti {0}/{1}: {2}"
 }

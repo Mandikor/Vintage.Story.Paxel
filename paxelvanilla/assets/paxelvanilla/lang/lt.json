@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Prieš naudodami išdekite duobinėje krosnyje.<br><br>Paxel galvutėms lieti tiesiai iš išlydyto metalo.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel vadovas</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Ši forma yra vienkartinė. Sudaužykite ją, kad išimtumėte Paxel galvutę.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel vadovas</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Pakartotinai galima naudoti tik ugniai atsparaus molio formą.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel vadovas</a>",
-  "paxelvanilla:tooltip-miningmode": "Kasimo režimas: {0}"
+  "paxelvanilla:tooltip-miningmode": "Kasimo režimas: {0}",
+  "paxelvanilla:moldframe-info-slot": "Forma {0}/{1}: {2}"
 }

@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Használat előtt égesd ki gödörkemencében.<br><br>Paxelfejek közvetlen öntéséhez olvadt fémből.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-útmutató</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Ez a forma egyszer használható. Törd szét a Paxelfej kivételéhez.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-útmutató</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Csak a tűzálló agyagból készült forma használható újra.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Paxel-útmutató</a>",
-  "paxelvanilla:tooltip-miningmode": "Bányászati mód: {0}"
+  "paxelvanilla:tooltip-miningmode": "Bányászati mód: {0}",
+  "paxelvanilla:moldframe-info-slot": "Forma {0}/{1}: {2}"
 }

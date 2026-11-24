@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Перед використанням випаліть у ямній печі.<br><br>Для відливання головок Paxel безпосередньо з розплавленого металу.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Посібник із Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Ця форма одноразова. Розбийте її, щоб вийняти головку Paxel.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Посібник із Paxel</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Лише форму з вогнетривкої глини можна використовувати повторно.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Посібник із Paxel</a>",
-  "paxelvanilla:tooltip-miningmode": "Режим видобутку: {0}"
+  "paxelvanilla:tooltip-miningmode": "Режим видобутку: {0}",
+  "paxelvanilla:moldframe-info-slot": "Форма {0}/{1}: {2}"
 }

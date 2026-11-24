@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Ardeți într-un cuptor de groapă înainte de utilizare.<br><br>Pentru turnarea capetelor de Paxel direct din metal topit.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ghid Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Această matriță este de unică folosință. Spargeți-o pentru a scoate capul de Paxel.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ghid Paxel</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Doar matrița din argilă refractară poate fi refolosită.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Ghid Paxel</a>",
-  "paxelvanilla:tooltip-miningmode": "Mod de minerit: {0}"
+  "paxelvanilla:tooltip-miningmode": "Mod de minerit: {0}",
+  "paxelvanilla:moldframe-info-slot": "Formă {0}/{1}: {2}"
 }

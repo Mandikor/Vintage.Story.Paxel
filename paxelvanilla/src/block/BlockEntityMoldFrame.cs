@@ -94,8 +94,7 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
     public bool Interact(IPlayer player, BlockSelection selection)
     {
         ItemSlot slot = player.InventoryManager.ActiveHotbarSlot;
-        int index = selection.SelectionBoxIndex - 1;
-        if (index < 0 || index >= Count) index = -1;
+        int index = SelectedMoldIndex(selection);
         if (player.Entity.Controls.CtrlKey)
         {
             if (!slot.Empty || index < 0) return false;
@@ -217,11 +216,28 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
     public override void GetBlockInfo(IPlayer player, StringBuilder text)
     {
         base.GetBlockInfo(player, text);
-        for (int i = 0; i < Count; i++)
+        int selected = SelectedMoldIndex(player?.CurrentBlockSelection);
+        if (selected >= 0)
         {
-            text.AppendLine($"{i + 1}: {Molds[i].Mold.GetName()}");
-            Molds[i].GetBlockInfo(player, text);
+            AppendMoldInfo(player!, text, selected, true);
+            return;
         }
+        for (int i = 0; i < Count; i++)
+            AppendMoldInfo(player!, text, i, false);
+    }
+
+    public int SelectedMoldIndex(BlockSelection? selection)
+    {
+        if (selection?.Position == null || !selection.Position.Equals(Pos)) return -1;
+        int index = selection.SelectionBoxIndex - 1;
+        return index >= 0 && index < Count ? index : -1;
+    }
+
+    private void AppendMoldInfo(IPlayer player, StringBuilder text, int index, bool selected)
+    {
+        string heading = Lang.Get("paxelvanilla:moldframe-info-slot", index + 1, Count, Molds[index].Mold.GetName());
+        text.AppendLine(selected ? "<strong>" + heading + "</strong>" : heading);
+        Molds[index].GetBlockInfo(player, text);
     }
 
     public override void OnStoreCollectibleMappings(Dictionary<int, AssetLocation> blocks, Dictionary<int, AssetLocation> items)

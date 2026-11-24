@@ -84,5 +84,6 @@
   "paxelvanilla:paxelmold-raw-handbook-text": "Перад выкарыстаннем абпаліце ў ямнай печы.<br><br>Для адліўкі галовак Paxel непасрэдна з расплаўленага металу.<br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Дапаможнік па Paxel</a>",
   "paxelvanilla:paxelmold-single-handbook-text": "<strong>Гэтая форма аднаразовая. Разбіце яе, каб выняць галоўку Paxel.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Дапаможнік па Paxel</a>",
   "paxelvanilla:paxelmold-reusable-handbook-text": "<strong>Толькі форму з вогнетрывалай гліны можна выкарыстоўваць паўторна.</strong><br><br><a href=\"handbook://paxelvanilla:paxel-guide\">Дапаможнік па Paxel</a>",
-  "paxelvanilla:tooltip-miningmode": "Рэжым здабычы: {0}"
+  "paxelvanilla:tooltip-miningmode": "Рэжым здабычы: {0}",
+  "paxelvanilla:moldframe-info-slot": "Форма {0}/{1}: {2}"
 }

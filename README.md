@@ -8,6 +8,8 @@ The iron mold frame holds up to four fired Paxel molds. Right-click with a mold 
 
 Placement follows the player’s viewing direction, with the upper handles on the left and right. The add-mold interaction hint disappears while all four slots are occupied.
 
+The native selection outline marks only the targeted mold. Its information display highlights that mold’s slot and clay-colored name and shows the normal fill, temperature, and casting-state information. Targeting the frame base shows the overview of all inserted molds. Selection is evaluated per player and follows the current slot positions after molds slide down. In-game testing has confirmed the individual outline and information display, the base overview with one through four molds, and correct information updates after compaction. Targeted checks of empty, partially filled, hot, and hardened states remain pending; automated checks cover these states.
+
 Right-click a filled, hardened mold with an empty active hand to collect its head. Single-use molds are consumed; reusable molds remain. **Ctrl + right-click** an empty mold with an empty active hand to remove that specific mold. Molds above an emptied position slide down automatically. Filled molds cannot be removed.
 
 Breaking the frame preserves its contents inside the dropped frame item, including unfinished casts. Place it again to restore them. Its metal variant remains `iron` so more metals can be added later.
@@ -89,7 +91,7 @@ Automated checks are available in `tests/CompatibilityChecks`. They use minimal 
 
 ## Translations
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 86 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 87 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
 
 The Paxel Guide is a standalone page in the handbook guide category. It explains tool selection, material restrictions, mining patterns, preview and durability limits, tree felling, ore veins, crafting, casting, and mold-frame operation. It links to concrete Paxel, head, raw mold, single-use mold, reusable mold, and frame entries. Those entries provide short descriptions and a link back to the guide.
 
