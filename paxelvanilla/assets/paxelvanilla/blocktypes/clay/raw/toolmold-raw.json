@@ -15,7 +15,7 @@
 		  { "code": "tooltype", "states": [ "paxel" ] }
   ],
 
-  "shape": { "base": "paxelvanilla:block/clay/mold/{tooltype}", "rotateY": 0 },
+  "shape": { "base": "paxelvanilla:block/clay/mold/{tooltype}head", "rotateY": 0 },
 
   "textures": {
     "all": { "base": "game:block/clay/{color}clay" }

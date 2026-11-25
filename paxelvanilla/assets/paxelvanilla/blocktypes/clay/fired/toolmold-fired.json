@@ -19,8 +19,8 @@
   ],
 
 	"shapeByType": {
-		"*-fire-*": { "base": "paxelvanilla:block/clay/mold/{tooltype}", "rotateY": 0 },
-		"*": { "base": "paxelvanilla:block/clay/mold/{tooltype}", "rotateY": 0 }
+		"*-fire-*": { "base": "paxelvanilla:block/clay/mold/{tooltype}head", "rotateY": 0 },
+		"*": { "base": "paxelvanilla:block/clay/mold/{tooltype}head", "rotateY": 0 }
 	},
 
   "textures": { "other": { "base": "game:block/clay/hardened/{color}" }, "floor": { "base": "game:block/clay/hardened/{color}" } },

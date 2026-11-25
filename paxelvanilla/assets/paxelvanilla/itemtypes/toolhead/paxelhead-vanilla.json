@@ -112,24 +112,21 @@
 		},
 
 		"groundStorageTransformByType": {
-			"@*-(copper|tinbronze|bismuthbronze|blackbronze)": {
-				"translation": { "x": 0.03, "y": -0.055, "z": 0 },
-				"rotation": { "x": 0, "y": -22, "z": -3 },
-				"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+      "@*-(copper|tinbronze|bismuthbronze|blackbronze)": {
+        "translation": { "x": -0.02, "y": -0.055, "z": -0.01 },
+        "rotation": { "x": 0, "y": 83, "z": -3 },
         "scale": 0.9
-			},
-			"@*-(gold|silver|iron|meteoriciron|steel)": {
-				"translation": { "x": 0.03, "y": -0.055, "z": 0 },
-				"rotation": { "x": 0, "y": -22, "z": -3 },
-				"origin": { "x": 0.5, "y": 0.5, "z": 0.5 },
+      },
+      "@*-(gold|silver|iron|meteoriciron|steel)": {
+        "translation": { "x": -0.02, "y": -0.055, "z": -0.01 },
+        "rotation": { "x": 0, "y": 83, "z": -3 },
         "scale": 0.9
-			},
-			"*": {
-				"rotation": { "x": 0, "y": -22, "z": -3 },
-				"origin": { "x": 0.5, "y": 0, "z": -0.7 },
+      },
+      "*": {
+        "translation": { "x": -0.12, "y": -0.02, "z": 0.47 },
+        "rotation": { "x": 0, "y": 78, "z": -5 },
         "scale": 0.9
-
-			}
+      }
 		},
 
     "displayable": {
