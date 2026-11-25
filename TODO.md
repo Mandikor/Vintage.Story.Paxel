@@ -47,11 +47,12 @@ Complete these checks before implementing further gameplay features. Fix any fai
 - [x] Verify world save/load with partially filled molds. Contents were preserved and filling could continue with the same metal in single-player testing.
 - [ ] Test interrupted pours, multiplayer reconnects, and chunk reloads with mixed-color molds and unfinished casts.
 - [x] Verify xSkills mining-speed and durability bonuses with the actual fork mods. Both were confirmed in single-player gameplay.
-- [ ] Verify xSkills momentum separately in gameplay.
+- [x] Verify xSkills momentum in gameplay. Confirmed in single-player testing.
 - [x] Add xSkills casting compatibility for the mold frame by invoking the native casting hook for each mold's actual fill delta on the server. Preserve XP modifiers, Smelter rules, and last-pour overflow refunds without duplicating the standalone mold path.
 - [x] Verify casting XP gains and the Smelter bonus for framed Paxel molds in single-player gameplay. Both were confirmed.
 - [ ] Complete targeted casting checks for standalone molds, partial pours, multiple molds, last-pour refunds, and multiplayer.
-- [ ] Unlock the native xSkills Tunneler and Veinminer abilities and confirm they remain suppressed for Paxels while vanilla tools retain them. Gameplay verification remains pending.
+- [x] Verify that native xSkills Tunneler and Veinminer abilities do not activate for Paxels. Confirmed in single-player gameplay.
+- [x] Verify that native xSkills Tunneler and Veinminer abilities remain available for vanilla pickaxes while staying suppressed for Paxels. Confirmed in single-player gameplay.
 - [ ] Update the README validation status with the actual results.
 
 ## 5. Optional: temporary single-block override
@@ -72,6 +73,30 @@ This is a proposal, not yet an agreed implementation.
 - [x] Verify both settings in game. Correct switching and display were confirmed for `true` and `false`.
 - [x] Verify head collection and mold retention inside and outside the frame, including existing saved molds. Confirmed in single-player testing.
 - [ ] Verify mold reuse settings and retention agree between the multiplayer server and clients.
+
+## Mixed vanilla and Paxel mold stacks
+
+- [x] Use twelve voxels of stack height: four Paxel molds, six flat vanilla molds, or mixed stacks.
+- [x] Support fired vanilla axe, pickaxe, shovel, falx blade, ordinary hammer, hoe, prospecting pick, and lamellae molds.
+- [x] Reject anvil, helve-hammer-head, and ingot molds with localized feedback; report insufficient remaining height separately.
+- [x] Compose original mold models with the empty frame; calculate selection boxes and fill heights from the mixed stack.
+- [x] Remove the four prefilled frame shapes and rename the unchanged empty frame model to `moldframe.json`. Update all model references.
+- [x] Preserve individual casting rules, temperatures, colors, compaction, save/load, and xSkills fill accounting in all six slots.
+- [x] Update mold-frame handbook text, filling instructions, and feedback in all 34 locales.
+- [x] Color the native selection outline orange only when targeting an inserted mold; retain the normal color on the frame base.
+- [x] Verify insertion, removal, and compaction for Paxel-only, vanilla-only, and mixed stacks. Confirmed in single-player gameplay.
+- [x] Verify the orange outline on the targeted mold, default outlines elsewhere, and correct warning messages. Confirmed in single-player gameplay.
+- [x] Verify pouring molten metal into Paxel-only, vanilla-only, and mixed stacks. Confirmed in single-player gameplay.
+- [ ] Complete targeted checks of six-mold capacity, visual clipping, and insertion-hint filtering in game.
+- [ ] Verify native and Paxel outputs, partial-fill persistence, reuse, and save/load for mixed stacks in game.
+- [ ] Verify mixed-stack rain cooling, thermal shock, heat damage, xSkills XP/Smelter bonuses, and multiplayer.
+
+## Frame definition and handbook container discovery
+
+- [x] Remove frame color/count variants and unused clay textures, retain the metal variant, and update recipe output, names, guide links, and packed-frame drops.
+- [x] Include the frame exactly once in the native display-container row for supported fired molds, preserving existing containers and excluding unsupported/raw molds.
+- [x] Verify that the frame appears as a handbook container for every supported mold. Confirmed in single-player gameplay.
+- [ ] Verify the new frame recipe, name, creative listing, handbook icon link, and excluded-form pages in game.
 
 ## Working constraints
 

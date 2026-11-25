@@ -4,11 +4,13 @@ A Vintage Story multitool combining a pickaxe, axe, and shovel. The tool type an
 
 ## Paxel mold frame
 
-The iron mold frame holds up to four fired Paxel molds. Right-click with a mold to add it. Each mold keeps its own clay color, metal content, and temperature. Pouring fills the molds from bottom to top, using 300 units per Paxel head.
+The iron mold frame has twelve voxels of usable stack height. It holds four fired Paxel molds (three voxels each), six flat vanilla molds (two voxels each), or mixed stacks that fit this height. Right-click with a mold to add it. Each mold keeps its own clay color, metal content, temperature, and normal casting rules. Pouring fills compatible molds from bottom to top, using 300 units per Paxel head or 100 units per flat vanilla mold.
 
-Placement follows the player’s viewing direction, with the upper handles on the left and right. The add-mold interaction hint disappears while all four slots are occupied.
+Supported vanilla molds are axe, pickaxe, shovel, falx blade, ordinary hammer, hoe, prospecting pick, and lamellae. Anvil, helve-hammer-head, and ingot molds are rejected with localized feedback. A separate message explains insufficient remaining height. Vanilla molds keep their normal reuse behavior; `MoldSingleUse` affects only Paxel molds.
 
-The native selection outline marks only the targeted mold. Its information display highlights that mold’s slot and clay-colored name and shows the normal fill, temperature, and casting-state information. Targeting the frame base shows the overview of all inserted molds. Selection is evaluated per player and follows the current slot positions after molds slide down. In-game testing has confirmed the individual outline and information display, the base overview with one through four molds, and correct information updates after compaction. Single-player testing has also confirmed the focused information for empty, partially filled, hot, and hardened molds.
+Placement follows the player’s viewing direction, with the upper handles on the left and right. The add-mold interaction hint lists only supported molds that fit the remaining height and disappears when no mold fits.
+
+The native selection outline marks only the targeted mold in orange. The frame base retains the normal selection color. Its information display highlights that mold’s slot and clay-colored name and shows the normal fill, temperature, and casting-state information. Targeting the frame base shows the overview of all inserted molds. Selection is evaluated per player and follows the current slot positions after molds slide down. In-game testing has confirmed the individual outline and information display, the base overview with one through four molds, and correct information updates after compaction. Single-player testing has also confirmed the focused information for empty, partially filled, hot, and hardened molds.
 
 Right-click a filled, hardened mold with an empty active hand to collect its head. Single-use molds are consumed; reusable molds remain. **Ctrl + right-click** an empty mold with an empty active hand to remove that specific mold. Molds above an emptied position slide down automatically. Filled molds cannot be removed.
 
@@ -27,6 +29,10 @@ Each plank can be any wood type. Tools can be made from any material and each lo
 Rain and watering cool only the topmost mold, using the normal thermal-shock rules. A shattered mold is removed and its recoverable metal bits drop beside the frame. Contact with an exposed mold hotter than 300 °C causes the same intermittent fire damage as a normal tool mold.
 
 Single-player testing has confirmed placement orientation, state-dependent interaction hints, the metal surface height, contact damage, and hot molds shattering in rain. Automated checks cover casting, individual colors and temperatures, removal and compaction, save/load, cooling, and thermal shock. Single-player save/load testing has confirmed that partially filled molds retain their contents and can subsequently be filled with the same metal. Interrupted pours, chunk reloads, multiplayer reconnects, and multiplayer interaction still require targeted in-game testing.
+
+The mixed-stack extension composes the empty frame from `shapes/block/metal/moldframe/moldframe.json` with the original mold models at runtime. The four prefilled frame shapes have been removed. The frame has only a metal variant and uses block code `paxelvanilla:moldframe-iron`; clay color and mold count are stored only in the inserted molds. Automated checks cover six native molds, mixed capacity, native casting outputs, dynamic selection and metal heights, individual colors, save/load, exclusion rules, and xSkills accounting in slots five and six. Single-player gameplay has confirmed insertion, removal, compaction, and molten-metal filling for Paxel-only, vanilla-only, and mixed stacks. The targeted mold outline is orange, other outlines keep the default color, and warning messages display correctly. Targeted checks of six-mold capacity, surface clipping, insertion hints, cast collection/reuse, mixed-stack save/load, weather, xSkills, and multiplayer remain pending.
+
+Supported fired molds also list the frame in the native display-container row in the handbook, alongside existing storage options. Raw molds, anvil molds, helve-hammer-head molds, and ingot molds do not list it. Automated checks exercise the actual native row and its exclusion rules. Single-player testing has confirmed that the frame appears as a container for every supported mold. Targeted checks of the icon link and excluded-form pages remain pending.
 
 ## Mining modes and preview
 
@@ -85,7 +91,7 @@ At startup, the log reports `Paxel xSkills compatibility enabled` and the number
 
 Single-player testing has confirmed the mining patterns, preview, icons, material restrictions, tree-felling fallback, neighbor updates and falling unstable blocks, material-specific XP assignment, and durability consumption.
 
-Single-player gameplay testing has confirmed xSkills mining-speed and durability bonuses. Momentum still requires a separate gameplay check, and multiplayer testing remains outstanding. Suppression of the native xSkills Tunneler and Veinminer abilities has an automated check, but a targeted in-game test with those abilities unlocked is still pending.
+Single-player gameplay testing has confirmed xSkills mining-speed and durability bonuses, momentum, and suppression of the native Tunneler and Veinminer abilities for Paxels. The corresponding abilities were also confirmed to remain available for vanilla pickaxes while staying suppressed for Paxels. Multiplayer testing remains outstanding.
 
 Casting integration also covers framed Paxel molds. On the server, the bridge records each mold's fill before a crucible pour and invokes xSkills' own casting hook for each mold that received metal. This preserves its Metalworking XP calculation, player modifiers, Smelter bonus, and restrictions on remeltable products. Bonus metal does not earn additional XP. Any overflow refund on the last pour returns to the original filled crucible instead of being attached to an empty crucible item. Standalone molds retain the native xSkills path, and client prediction does not award additional XP. The bridge only runs while xSkills' native crucible hook is active. Single-player gameplay testing has confirmed casting XP gains and the Smelter bonus for the mold frame.
 
@@ -95,7 +101,7 @@ Automated checks are available in `tests/CompatibilityChecks`. They use minimal 
 
 ## Translations
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 93 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 90 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
 
 Blocked mold-frame actions display localized feedback: molds containing metal cannot be removed, unfinished casts must be filled completely, finished casts must harden before collection, and a full frame cannot accept another mold. Feedback is limited to one message per frame every two seconds on the client. In-game testing has confirmed all blocked-action messages and the feedback limit while holding the right mouse button.
 

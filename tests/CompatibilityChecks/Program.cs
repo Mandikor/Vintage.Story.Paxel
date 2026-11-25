@@ -196,9 +196,11 @@ internal static class Program
         Console.WriteLine($"All {checks} checks passed.");
         MiningTargetChecks.Run();
         MoldFrameChecks.Run();
+        MixedMoldChecks.Run();
         CastingChecks.Run();
         ShapeAssetChecks.Run();
         HandbookChecks.Run();
+        FrameHandbookChecks.Run();
         TooltipChecks.Run();
         MoldSelectionChecks.Run();
         MoldConfigChecks.Run();

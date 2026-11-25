@@ -22,22 +22,18 @@
 	],
 
 	"variantgroups": [
-		{ "code": "metal", "states": ["iron"] },
-		{ "code": "color", "states": ["blue", "black", "brown", "cream", "earthyorange", "fire", "gray", "orange", "red", "tan"] },
-		{ "code": "type", "states": ["mold0", "mold1", "mold2", "mold3", "mold4"] }
+		{ "code": "metal", "states": ["iron"] }
 	],
 
-	"shape": { "base": "paxelvanilla:block/metal/moldframe/{type}" },
+	"shape": { "base": "paxelvanilla:block/metal/moldframe/moldframe" },
 
 	"textures": {
-		"other": { "base": "game:block/clay/hardened/{color}" },
-		"floor": { "base": "game:block/clay/hardened/{color}" },
 		"copper4": {"base": "game:block/metal/sheet-plain/{metal}4" },
 		"copper1": {"base": "game:block/metal/sheet/{metal}1" },
 		"plain1": {"base": "game:block/wood/carved/acacia/normal/plain1" }
 	},
 
-	"creativeinventory": { "paxelvanilla": ["*-blue-mold0"] },
+	"creativeinventory": { "paxelvanilla": ["*"] },
 
 	"drawtype": "json",
 

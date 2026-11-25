@@ -17,17 +17,38 @@ public sealed class FrameMold : BlockEntityToolMold
         Api = api;
         Pos = pos;
         Block = Mold.Block;
-        requiredUnits = Block.Attributes["requiredUnits"].AsInt(300);
-        fillHeight = Block.Attributes["fillHeight"].AsFloat(2);
+        requiredUnits = Block.Attributes["requiredUnits"].AsInt(Block.Code.Domain == "paxelvanilla" ? 300 : 100);
+        fillHeight = Block.Attributes["fillHeight"].AsFloat(Block.Code.Domain == "paxelvanilla" ? 2 : 1);
         breaksWhenFilled = Block.Attributes["breaksWhenFilled"].AsBool();
     }
     public int Capacity => requiredUnits;
     public float Height => fillHeight;
+    public int StackHeight => BlockEntityMoldFrame.MoldHeight(Mold.Block);
+    public Cuboidf[] FillQuads => Block.Attributes["fillQuadsByLevel"].AsObject<Cuboidf[]>()
+        ?? new[] { new Cuboidf(2, 0, 2, 14, 0, 14) };
 }
 
 public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureSensitive
 {
-    public const int MaxMolds = 4;
+    public const int MaxMolds = 6;
+    public const int MaxStackHeight = 12;
+    public const float StackBase = 1.3f;
+    public static int MoldHeight(Block? block)
+    {
+        if (block is not BlockToolMold || block.Code == null) return 0;
+        if (block.Code.Domain == "paxelvanilla" && block.Code.Path.StartsWith("toolmold-")
+            && block.Code.Path.EndsWith("-fired-paxel")) return 3;
+        if (block.Code.Domain != "game" || block.Variant["materialtype"] != "fired") return 0;
+        return block.Variant["tooltype"] is "axe" or "pickaxe" or "shovel" or "blade-falx"
+            or "hammer" or "hoe" or "prospectingpick" or "lamellae" ? 2 : 0;
+    }
+    public int UsedHeight => Molds.Sum(m => m.StackHeight);
+    public bool CanInsert(Block block)
+    {
+        int height = MoldHeight(block);
+        return height > 0 && UsedHeight + height <= MaxStackHeight;
+    }
+    public float MoldOffset(int index) => StackBase + Molds.Take(index).Sum(m => m.StackHeight);
     public readonly List<FrameMold> Molds = new();
     private readonly List<ToolMoldRenderer> renderers = new();
     private MeshData? mesh;
@@ -99,16 +120,6 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
         base.OnBlockPlaced(stack);
         if (stack?.Attributes["paxelMolds"] is ITreeAttribute contents)
             ReadContents(contents, Api.World);
-        // Legacy visual variants represented the number of empty molds.
-        else if (int.TryParse(Block.Variant["type"]?.Replace("mold", ""), out int count))
-        {
-            for (int i = 0; i < Math.Min(count, MaxMolds); i++)
-            {
-                var block = Api.World.GetBlock(new AssetLocation("paxelvanilla", "toolmold-" + Block.Variant["color"] + "-fired-paxel"));
-                if (block != null) Molds.Add(new FrameMold { Mold = new ItemStack(block) });
-            }
-            foreach (var mold in Molds) mold.Attach(Api, Pos);
-        }
         Rebuild();
         MarkDirty(true);
     }
@@ -128,17 +139,13 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
             }
             return true;
         }
-        if (slot.Itemstack?.Block is BlockToolMold block && block.Code.Domain == "paxelvanilla"
-            && block.Variant["materialtype"] == "fired" && block.Variant["tooltype"] == "paxel")
+        if (slot.Itemstack?.Block is Block block && block is BlockToolMold or BlockIngotMold)
         {
-            if (Count >= MaxMolds) return Blocked("full");
+            if (MoldHeight(block) == 0) return Blocked("unsupported");
+            if (!CanInsert(block)) return Blocked("full");
             if (Api.Side == EnumAppSide.Server)
             {
-                var mold = new FrameMold { Mold = slot.TakeOut(1) };
-                mold.Attach(Api, Pos);
-                Molds.Add(mold);
-                slot.MarkDirty();
-                Changed();
+                TryInsertMold(slot);
             }
             return true;
         }
@@ -154,6 +161,17 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
             else { target.MetalContent = null!; target.FillLevel = 0; }
             Changed();
         }
+        return true;
+    }
+
+    public bool TryInsertMold(ItemSlot slot)
+    {
+        if (Api.Side != EnumAppSide.Server || slot.Empty || !CanInsert(slot.Itemstack.Block)) return false;
+        var mold = new FrameMold { Mold = slot.TakeOut(1) };
+        mold.Attach(Api, Pos);
+        Molds.Add(mold);
+        slot.MarkDirty();
+        Changed();
         return true;
     }
 
@@ -209,7 +227,7 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
         {
             if (tree["mold" + i] is not ITreeAttribute entry) continue;
             var stack = entry.GetItemstack("mold");
-            if (stack == null || !stack.ResolveBlockOrItem(world) || stack.Block is not BlockToolMold) continue;
+            if (stack == null || !stack.ResolveBlockOrItem(world) || !CanInsert(stack.Block)) continue;
             var mold = new FrameMold { Mold = stack, Block = stack.Block };
             mold.FromTreeAttributes(entry, world);
             if (Api != null) mold.Attach(Api, Pos);
@@ -293,13 +311,21 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
         mesh = null;
         meshKey = key;
         DisposeRenderers();
-        var shape = Shape.TryGet(Api, new AssetLocation("paxelvanilla", $"shapes/block/metal/moldframe/mold{Count}.json")).Clone();
-        Remap(shape.Elements, -1);
-        client.Tesselator.TesselateShape("paxel-mold-frame", shape, out mesh, new FrameTextures(client, Block, Molds));
+        var shape = Shape.TryGet(Api, new AssetLocation("paxelvanilla", "shapes/block/metal/moldframe/moldframe.json")).Clone();
+        var textures = new FrameTextures(client, Block, Molds);
+        client.Tesselator.TesselateShape("paxel-mold-frame", shape, out mesh, textures);
         for (int i = 0; i < Count; i++)
         {
+            var block = Molds[i].Mold.Block;
+            var model = block.Shape;
+            var path = model.Base.Clone().WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json");
+            var moldShape = Shape.TryGet(Api, path).Clone();
+            Remap(moldShape.Elements, i);
+            client.Tesselator.TesselateShape("framed-mold", moldShape, out var moldMesh, textures, model.RotateXYZCopy);
+            moldMesh.Translate(model.offsetX, model.offsetY + MoldOffset(i) / 16, model.offsetZ);
+            mesh.AddMeshData(moldMesh);
             Molds[i].MeshAngle = MeshAngle;
-            var renderer = new ToolMoldRenderer(Molds[i], client, new[] { new Cuboidf(2, 0, 2, 14, 0, 14) });
+            var renderer = new ToolMoldRenderer(Molds[i], client, Molds[i].FillQuads);
             renderers.Add(renderer);
             client.Event.RegisterRenderer(renderer, EnumRenderStage.Opaque, "paxel-mold-frame");
         }
@@ -311,21 +337,19 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
         if (elements == null) return;
         foreach (var element in elements)
         {
-            int own = index;
-            if (element.Name?.StartsWith("Mold") == true && int.TryParse(element.Name.Substring(4), out int n)) own = n - 1;
-            if (own >= 0 && element.FacesResolved != null)
+            if (index >= 0 && element.FacesResolved != null)
                 for (int f = 0; f < element.FacesResolved.Length; f++)
                 {
                     var face = element.FacesResolved[f];
                     if (face == null || (face.Texture != "other" && face.Texture != "floor")) continue;
                     // Shape.Clone shares face objects; never modify the cached asset.
                     element.FacesResolved[f] = new ShapeElementFace {
-                        Texture = "slot" + own + face.Texture, Uv = face.Uv, Rotation = face.Rotation,
+                        Texture = "slot" + index + face.Texture, Uv = face.Uv, Rotation = face.Rotation,
                         Enabled = face.Enabled, Glow = face.Glow, ReflectiveMode = face.ReflectiveMode,
                         WindMode = face.WindMode, WindData = face.WindData
                     };
                 }
-            Remap(element.Children, own);
+            Remap(element.Children, index);
         }
     }
 
@@ -336,7 +360,7 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
             var mold = Molds[i];
             var renderer = renderers[i];
             // Keep the metal surface 0.1 model units below the mold rim to avoid overlapping faces.
-            renderer.Level = mold.FillLevel == 0 ? 0 : 1.5233333f + 3 * i + mold.Height * mold.FillLevel / mold.Capacity;
+            renderer.Level = mold.FillLevel == 0 ? 0 : MoldOffset(i) + 0.2233333f + mold.Height * mold.FillLevel / mold.Capacity;
             renderer.stack = mold.MetalContent;
             renderer.Temperature = Math.Min(1300, mold.Temperature);
             renderer.TextureName = mold.MetalContent == null ? null! : new AssetLocation("game", "block/metal/ingot/" + mold.MetalContent.Collectible.LastCodePart() + ".png");

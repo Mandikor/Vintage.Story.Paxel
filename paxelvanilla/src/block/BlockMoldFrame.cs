@@ -25,13 +25,11 @@ public class BlockMoldFrame : Block
 
     public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer player)
     {
-        var molds = world.Blocks.Where(b => b.Code?.Domain == "paxelvanilla" && b.Code.Path.StartsWith("toolmold-")
-            && b.Variant["materialtype"] == "fired").Select(b => new ItemStack(b)).ToArray();
+        var molds = world.Blocks.Where(b => BlockEntityMoldFrame.MoldHeight(b) > 0).Select(b => new ItemStack(b)).ToArray();
         var crucibles = world.Blocks.OfType<BlockSmeltedContainer>().Select(b => new ItemStack(b)).ToArray();
         return new[] {
             new WorldInteraction { ActionLangCode = "blockhelp-groundstorage-addone", MouseButton = EnumMouseButton.Right, Itemstacks = molds,
-                GetMatchingStacks = (interaction, target, _) => world.BlockAccessor.GetBlockEntity(target.Position) is BlockEntityMoldFrame frame
-                    && frame.Count < BlockEntityMoldFrame.MaxMolds ? interaction.Itemstacks : null },
+                GetMatchingStacks = (interaction, target, _) => MatchingMolds(world, target, interaction.Itemstacks) },
             new WorldInteraction { ActionLangCode = "blockhelp-toolmold-pour", MouseButton = EnumMouseButton.Right,
                 HotKeyCode = "shift", Itemstacks = crucibles,
                 GetMatchingStacks = (interaction, target, _) => world.BlockAccessor.GetBlockEntity(target.Position) is BlockEntityMoldFrame frame
@@ -50,8 +48,24 @@ public class BlockMoldFrame : Block
         return index >= 0 ? frame.Molds[index] : null;
     }
 
+    private static ItemStack[]? MatchingMolds(IWorldAccessor world, BlockSelection selection, ItemStack[] molds)
+    {
+        if (world.BlockAccessor.GetBlockEntity(selection.Position) is not BlockEntityMoldFrame frame) return null;
+        var fitting = molds.Where(s => frame.CanInsert(s.Block)).ToArray();
+        return fitting.Length > 0 ? fitting : null;
+    }
+
     // Let the native outline renderer highlight only the targeted selection box.
     public override bool DoPartialSelection(IWorldAccessor world, BlockPos pos) => true;
+
+    public override Vec4f GetSelectionColor(ICoreClientAPI capi, BlockPos pos)
+    {
+        var selection = capi.World.Player?.CurrentBlockSelection;
+        if (capi.World.BlockAccessor.GetBlockEntity(pos) is BlockEntityMoldFrame frame
+            && frame.SelectedMoldIndex(selection) >= 0)
+            return new Vec4f(1f, 0.5f, 0f, 0.9f);
+        return base.GetSelectionColor(capi, pos);
+    }
 
     public override bool DoPlaceBlock(IWorldAccessor world, IPlayer player, BlockSelection selection, ItemStack stack)
     {
@@ -70,12 +84,13 @@ public class BlockMoldFrame : Block
 
     public override Cuboidf[] GetSelectionBoxes(IBlockAccessor accessor, BlockPos pos)
     {
-        int count = (accessor.GetBlockEntity(pos) as BlockEntityMoldFrame)?.Count ?? 0;
+        var frame = accessor.GetBlockEntity(pos) as BlockEntityMoldFrame;
+        int count = frame?.Count ?? 0;
         var boxes = new Cuboidf[count + 1];
         boxes[0] = new Cuboidf(0.03125f, 0, 0.03125f, 0.96875f, 1.3f / 16, 0.96875f);
         for (int i = 0; i < count; i++)
-            boxes[i + 1] = new Cuboidf(1f / 16, (1.3f + 3 * i) / 16, 1f / 16,
-                15f / 16, (4.3f + 3 * i) / 16, 15f / 16);
+            boxes[i + 1] = new Cuboidf(1f / 16, frame!.MoldOffset(i) / 16, 1f / 16,
+                15f / 16, (frame.MoldOffset(i) + frame.Molds[i].StackHeight) / 16, 15f / 16);
         return boxes;
     }
 
@@ -87,8 +102,7 @@ public class BlockMoldFrame : Block
     private ItemStack Pack(IWorldAccessor world, BlockPos pos)
     {
         // Always drop an empty-frame variant; its contents travel in the item attributes.
-        Block empty = world.GetBlock(CodeWithVariant("type", "mold0")) ?? this;
-        var stack = new ItemStack(empty);
+        var stack = new ItemStack(this);
         if (world.BlockAccessor.GetBlockEntity(pos) is BlockEntityMoldFrame frame)
         {
             var contents = new TreeAttribute();

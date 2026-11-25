@@ -33,7 +33,7 @@ internal static class MoldSelectionChecks
         var api = Proxy<ICoreAPI>((method, _) => method.Name switch {
             "get_World" => world, "get_Side" => EnumAppSide.Server, _ => null
         });
-        var block = new BlockMoldFrame { Code = new AssetLocation("paxelvanilla:moldframe-iron-blue-mold0") };
+        var block = new BlockMoldFrame { Code = new AssetLocation("paxelvanilla:moldframe-iron") };
         frame = new BlockEntityMoldFrame { Api = api, Pos = new BlockPos(1, 2, 3), Block = block };
         var metal = new TestMetal { ItemId = 1, Code = new AssetLocation("game:ingot-copper"),
             Variant = new(new Dictionary<string, string> { ["metal"] = "copper" }) };
@@ -113,7 +113,7 @@ internal static class MoldSelectionChecks
             foreach (string file in Directory.GetFiles(Path.Combine(repo, "paxelvanilla/assets/paxelvanilla/lang"), "*.json"))
             {
                 entries = JObject.Parse(File.ReadAllText(file)).Properties().ToDictionary(p => p.Name, p => (string)p.Value!);
-                Check(new[] { "metal", "cool", "incomplete", "full" }.All(reason =>
+                Check(new[] { "metal", "cool", "incomplete", "full", "unsupported" }.All(reason =>
                     entries.TryGetValue("paxelvanilla:moldframe-error-" + reason, out string? value) && !string.IsNullOrWhiteSpace(value)),
                     Path.GetFileNameWithoutExtension(file) + ": all blocked frame actions have translated feedback");
                 entries["metalmold-blockinfo-unitsofmetal"] = "{0}/{4} units of {1} {2} ({3})";

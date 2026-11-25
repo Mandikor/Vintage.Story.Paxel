@@ -27,7 +27,7 @@ internal static class HandbookChecks
         foreach (var target in new[] {
             ("item", "paxel-copper"), ("item", "paxelhead-copper"),
             ("block", "toolmold-blue-raw-paxel"), ("block", "toolmold-blue-fired-paxel"),
-            ("block", "toolmold-fire-fired-paxel"), ("block", "moldframe-iron-blue-mold0") })
+            ("block", "toolmold-fire-fired-paxel"), ("block", "moldframe-iron") })
         {
             var location = new AssetLocation("paxelvanilla", target.Item2);
             var stack = target.Item1 == "item" ? new ItemStack(new Item { ItemId = 1, Code = location })

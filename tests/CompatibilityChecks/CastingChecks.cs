@@ -129,6 +129,20 @@ internal static class CastingChecks
             XSkills.BlockSmeltedContainerPatch.OnHeldInteractStepPostfix(slot, entity, selection, 299);
             Check(normalCalls == 2, "callback exceptions restore casting scope before subsequent native mold use");
             Check(syncs > 0, "successful native casting updates mark the frame dirty for clients and persistence");
+            selected = frame;
+            frame.Molds.Clear();
+            for (int i = 0; i < 6; i++)
+            {
+                var mold = new FrameMold { Mold = new ItemStack(new BlockToolMold { BlockId = i + 20,
+                    Code = new AssetLocation("game:toolmold-blue-fired-axe"),
+                    Variant = new(new Dictionary<string, string> { ["materialtype"] = "fired", ["tooltype"] = "axe" }),
+                    Attributes = new JsonObject(JObject.Parse("{requiredUnits:100,fillHeight:1}")) }) };
+                mold.Attach(api, frame.Pos); frame.Molds.Add(mold);
+            }
+            received = 0; calls = 0;
+            XSkills.BlockSmeltedContainerPatch.Apply = (_, _, filled) => { received += filled; calls++; };
+            state = Before(); frame.Molds[4].FillLevel = 100; frame.Molds[5].FillLevel = 50; After(state);
+            Check(received == 150 && calls == 2, "xSkills casting accounting includes the fifth and sixth native mold slots without assuming Paxel capacity");
         }
         finally
         {

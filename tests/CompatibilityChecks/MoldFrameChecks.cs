@@ -92,7 +92,7 @@ internal static class MoldFrameChecks
         var source = new ShapeElement { Name = "Mold2", FacesResolved = new[] { new ShapeElementFace { Texture = "floor" } } };
         var clone = source.Clone();
         typeof(BlockEntityMoldFrame).GetMethod("Remap", BindingFlags.NonPublic | BindingFlags.Static)!
-            .Invoke(null, new object[] { new[] { clone }, -1 });
+            .Invoke(null, new object[] { new[] { clone }, 1 });
         Check(clone.FacesResolved![0].Texture == "slot1floor" && source.FacesResolved[0].Texture == "floor",
             "slot colors remap independently without modifying shared shape assets");
         frame.CoolNow(1, null!);
@@ -101,7 +101,7 @@ internal static class MoldFrameChecks
         var entity = new TestEntity();
         typeof(Entity).GetProperty(nameof(Entity.Properties))!.SetValue(entity, new EntityProperties());
         var frameBlock = new BlockMoldFrame { BlockBehaviors = Array.Empty<BlockBehavior>(),
-            Code = new AssetLocation("paxelvanilla:moldframe-iron-blue-mold0") };
+            Code = new AssetLocation("paxelvanilla:moldframe-iron") };
         var selection = new BlockSelection { Position = frame.Pos };
         blocks[10] = new BlockSmeltedContainer { BlockId = 10, Code = new AssetLocation("game:crucible-smelted") };
         var help = frameBlock.GetPlacedBlockInteractionHelp(world, selection, null!);

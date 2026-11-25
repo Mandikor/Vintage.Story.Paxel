@@ -27,3 +27,5 @@ compatibility check, not a substitute for in-game XP and ability tests.
 The stand-ins intentionally do not implement the skill systems. Actual skill
 values, experience awards, networking, and gameplay must also be tested in Vintage
 Story with xSkills Fork and xLib Fork installed.
+
+Frame handbook checks exercise the actual native display-container row with supported and excluded mold types, preserve existing containers, verify deduplication and cleanup, and validate the simplified block definition. Slideshow rendering is intercepted. Gameplay testing has confirmed container visibility for every supported mold; icon-link and excluded-page checks remain pending.
