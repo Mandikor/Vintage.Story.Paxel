@@ -52,10 +52,11 @@ Complete these checks before implementing further gameplay features. Fix any fai
 - [x] Add xSkills casting compatibility for the mold frame by invoking the native casting hook for each mold's actual fill delta on the server. Preserve XP modifiers, Smelter rules, and last-pour overflow refunds without duplicating the standalone mold path.
 - [x] Verify casting XP gains and the Smelter bonus for framed Paxel molds in single-player gameplay. Both were confirmed.
 - [x] Verify xSkills casting XP and Smelter bonuses for partial pours, mixed stacks, and native mold slots five and six. Full or rejected pours grant no extra XP. Last-pour refunds preserve usable metal, exhausted crucibles become empty, and pouring animations stop correctly. Confirmed in single-player gameplay.
-- [ ] Verify the native xSkills casting path for standalone molds and casting behavior in multiplayer.
+- [x] Verify native xSkills casting for standalone molds: casting grants XP and the Smelter bonus reduces the metal required to fill the mold. Confirmed in single-player gameplay.
+- [ ] Verify xSkills casting behavior in multiplayer.
 - [x] Verify that native xSkills Tunneler and Veinminer abilities do not activate for Paxels. Confirmed in single-player gameplay.
 - [x] Verify that native xSkills Tunneler and Veinminer abilities remain available for vanilla pickaxes while staying suppressed for Paxels. Confirmed in single-player gameplay.
-- [x] Update the README with all reported single-player results; keep untested multiplayer and standalone casting checks explicit.
+- [x] Update the README with all reported single-player results; keep untested multiplayer checks explicit.
 
 ## 5. Optional: temporary single-block override
 
