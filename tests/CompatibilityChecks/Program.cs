@@ -202,6 +202,7 @@ internal static class Program
         HandbookChecks.Run();
         FrameHandbookChecks.Run();
         TooltipChecks.Run();
+        FrameTooltipChecks.Run();
         MoldSelectionChecks.Run();
         MoldConfigChecks.Run();
         foreach (string material in new[] { "andesite", "basalt", "chert", "flint", "granite", "obsidian", "peridotite",

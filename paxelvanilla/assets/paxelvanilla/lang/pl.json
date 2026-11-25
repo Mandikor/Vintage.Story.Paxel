@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Najpierw poczekaj, aż metal ostygnie.",
   "paxelvanilla:moldframe-error-incomplete": "Najpierw całkowicie wypełnij formę.",
   "paxelvanilla:moldframe-error-full": "W ramie nie ma dość miejsca na tę formę.",
-  "paxelvanilla:moldframe-error-unsupported": "Tej formy nie można użyć w ramie."
+  "paxelvanilla:moldframe-error-unsupported": "Tej formy nie można użyć w ramie.",
+  "paxelvanilla:moldframe-item-contents": "Włożone formy odlewnicze: {0}"
 }

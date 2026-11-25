@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Lasă mai întâi metalul să se răcească.",
   "paxelvanilla:moldframe-error-incomplete": "Umple mai întâi complet matrița.",
   "paxelvanilla:moldframe-error-full": "Nu este suficient spațiu în cadru pentru această matriță.",
-  "paxelvanilla:moldframe-error-unsupported": "Această matriță nu poate fi folosită în cadru."
+  "paxelvanilla:moldframe-error-unsupported": "Această matriță nu poate fi folosită în cadru.",
+  "paxelvanilla:moldframe-item-contents": "Matrițe introduse: {0}"
 }

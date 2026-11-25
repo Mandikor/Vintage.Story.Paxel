@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "دع المعدن يبرد أولاً.",
   "paxelvanilla:moldframe-error-incomplete": "املأ القالب بالكامل أولاً.",
   "paxelvanilla:moldframe-error-full": "لا توجد مساحة كافية في إطار القوالب.",
-  "paxelvanilla:moldframe-error-unsupported": "لا يمكن استخدام هذا القالب في إطار القوالب."
+  "paxelvanilla:moldframe-error-unsupported": "لا يمكن استخدام هذا القالب في إطار القوالب.",
+  "paxelvanilla:moldframe-item-contents": "قوالب الصب الموجودة: {0}"
 }

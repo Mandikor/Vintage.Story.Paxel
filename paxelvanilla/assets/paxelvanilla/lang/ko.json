@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "먼저 금속을 식히세요.",
   "paxelvanilla:moldframe-error-incomplete": "먼저 주형을 완전히 채우세요.",
   "paxelvanilla:moldframe-error-full": "틀에 이 주형을 넣을 공간이 부족합니다.",
-  "paxelvanilla:moldframe-error-unsupported": "이 주형은 주형 틀에서 사용할 수 없습니다."
+  "paxelvanilla:moldframe-error-unsupported": "이 주형은 주형 틀에서 사용할 수 없습니다.",
+  "paxelvanilla:moldframe-item-contents": "들어 있는 주형: {0}"
 }

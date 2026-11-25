@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Leyfðu málminum að kólna fyrst.",
   "paxelvanilla:moldframe-error-incomplete": "Fylltu mótið alveg fyrst.",
   "paxelvanilla:moldframe-error-full": "Ekki er nóg pláss í grindinni fyrir þetta mót.",
-  "paxelvanilla:moldframe-error-unsupported": "Ekki er hægt að nota þetta mót í mótagrindinni."
+  "paxelvanilla:moldframe-error-unsupported": "Ekki er hægt að nota þetta mót í mótagrindinni.",
+  "paxelvanilla:moldframe-item-contents": "Mót í grindinni: {0}"
 }

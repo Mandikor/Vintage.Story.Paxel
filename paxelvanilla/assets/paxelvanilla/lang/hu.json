@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Előbb hagyd kihűlni a fémet.",
   "paxelvanilla:moldframe-error-incomplete": "Előbb töltsd meg teljesen az öntőformát.",
   "paxelvanilla:moldframe-error-full": "Nincs elég hely a keretben ehhez az öntőformához.",
-  "paxelvanilla:moldframe-error-unsupported": "Ez az öntőforma nem használható a keretben."
+  "paxelvanilla:moldframe-error-unsupported": "Ez az öntőforma nem használható a keretben.",
+  "paxelvanilla:moldframe-item-contents": "Behelyezett öntőformák: {0}"
 }

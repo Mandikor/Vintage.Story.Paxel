@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Nejprve nechte kov vychladnout.",
   "paxelvanilla:moldframe-error-incomplete": "Nejprve formu zcela naplňte.",
   "paxelvanilla:moldframe-error-full": "V rámu není dost místa pro tuto formu.",
-  "paxelvanilla:moldframe-error-unsupported": "Tuto formu nelze použít v rámu na formy."
+  "paxelvanilla:moldframe-error-unsupported": "Tuto formu nelze použít v rámu na formy.",
+  "paxelvanilla:moldframe-item-contents": "Vložené licí formy: {0}"
 }

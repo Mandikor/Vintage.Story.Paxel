@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Lad først metallet køle af.",
   "paxelvanilla:moldframe-error-incomplete": "Fyld først støbeformen helt.",
   "paxelvanilla:moldframe-error-full": "Der er ikke plads nok i rammen til denne støbeform.",
-  "paxelvanilla:moldframe-error-unsupported": "Denne støbeform kan ikke bruges i rammen."
+  "paxelvanilla:moldframe-error-unsupported": "Denne støbeform kan ikke bruges i rammen.",
+  "paxelvanilla:moldframe-item-contents": "Indsatte støbeforme: {0}"
 }

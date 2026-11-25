@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Спочатку дайте металу охолонути.",
   "paxelvanilla:moldframe-error-incomplete": "Спочатку повністю заповніть форму.",
   "paxelvanilla:moldframe-error-full": "У рамі недостатньо місця для цієї форми.",
-  "paxelvanilla:moldframe-error-unsupported": "Цю форму не можна використовувати в рамі."
+  "paxelvanilla:moldframe-error-unsupported": "Цю форму не можна використовувати в рамі.",
+  "paxelvanilla:moldframe-item-contents": "Ливарних форм усередині: {0}"
 }

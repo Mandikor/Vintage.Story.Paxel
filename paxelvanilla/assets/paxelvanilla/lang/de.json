@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Lass das Metall zuerst abkühlen.",
   "paxelvanilla:moldframe-error-incomplete": "Fülle die Gussform zuerst vollständig.",
   "paxelvanilla:moldframe-error-full": "Im Gussrahmen ist nicht genügend Platz für diese Form.",
-  "paxelvanilla:moldframe-error-unsupported": "Diese Gussform kann nicht im Gussrahmen verwendet werden."
+  "paxelvanilla:moldframe-error-unsupported": "Diese Gussform kann nicht im Gussrahmen verwendet werden.",
+  "paxelvanilla:moldframe-item-contents": "Enthaltene Gussformen: {0}"
 }

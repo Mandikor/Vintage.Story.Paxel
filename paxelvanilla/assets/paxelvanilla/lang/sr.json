@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Прво пустите метал да се охлади.",
   "paxelvanilla:moldframe-error-incomplete": "Прво потпуно напуните калуп.",
   "paxelvanilla:moldframe-error-full": "У оквиру нема довољно места за овај калуп.",
-  "paxelvanilla:moldframe-error-unsupported": "Овај калуп не може да се користи у оквиру."
+  "paxelvanilla:moldframe-error-unsupported": "Овај калуп не може да се користи у оквиру.",
+  "paxelvanilla:moldframe-item-contents": "Уметнути ливарски калупи: {0}"
 }

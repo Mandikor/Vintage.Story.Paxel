@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Deixa o metal arrefecer primeiro.",
   "paxelvanilla:moldframe-error-incomplete": "Enche primeiro o molde por completo.",
   "paxelvanilla:moldframe-error-full": "Não há espaço suficiente na estrutura para este molde.",
-  "paxelvanilla:moldframe-error-unsupported": "Este molde não pode ser usado na estrutura."
+  "paxelvanilla:moldframe-error-unsupported": "Este molde não pode ser usado na estrutura.",
+  "paxelvanilla:moldframe-item-contents": "Moldes inseridos: {0}"
 }

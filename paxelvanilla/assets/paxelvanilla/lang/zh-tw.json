@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "請先讓金屬冷卻。",
   "paxelvanilla:moldframe-error-incomplete": "請先將鑄模填滿。",
   "paxelvanilla:moldframe-error-full": "框架中沒有足夠空間容納此鑄模。",
-  "paxelvanilla:moldframe-error-unsupported": "此鑄模不能放入鑄模框架。"
+  "paxelvanilla:moldframe-error-unsupported": "此鑄模不能放入鑄模框架。",
+  "paxelvanilla:moldframe-item-contents": "內含鑄模：{0}"
 }

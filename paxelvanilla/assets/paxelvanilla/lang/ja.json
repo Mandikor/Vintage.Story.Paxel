@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "先に金属を冷ましてください。",
   "paxelvanilla:moldframe-error-incomplete": "先に鋳型を完全に満たしてください。",
   "paxelvanilla:moldframe-error-full": "この鋳型を入れる空きがフレームにありません。",
-  "paxelvanilla:moldframe-error-unsupported": "この鋳型は鋳型フレームでは使用できません。"
+  "paxelvanilla:moldframe-error-unsupported": "この鋳型は鋳型フレームでは使用できません。",
+  "paxelvanilla:moldframe-item-contents": "収納中の鋳型: {0}"
 }

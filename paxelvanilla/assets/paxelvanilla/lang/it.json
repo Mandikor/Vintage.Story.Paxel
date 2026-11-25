@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Lascia prima raffreddare il metallo.",
   "paxelvanilla:moldframe-error-incomplete": "Riempi prima completamente lo stampo.",
   "paxelvanilla:moldframe-error-full": "Nel telaio non c’è abbastanza spazio per questo stampo.",
-  "paxelvanilla:moldframe-error-unsupported": "Questo stampo non può essere usato nel telaio."
+  "paxelvanilla:moldframe-error-unsupported": "Questo stampo non può essere usato nel telaio.",
+  "paxelvanilla:moldframe-item-contents": "Stampi contenuti: {0}"
 }

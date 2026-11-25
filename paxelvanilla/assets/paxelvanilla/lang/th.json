@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "รอให้โลหะเย็นลงก่อน",
   "paxelvanilla:moldframe-error-incomplete": "เติมแม่พิมพ์ให้เต็มก่อน",
   "paxelvanilla:moldframe-error-full": "กรอบมีพื้นที่ไม่พอสำหรับแม่พิมพ์นี้",
-  "paxelvanilla:moldframe-error-unsupported": "แม่พิมพ์นี้ใช้ในกรอบแม่พิมพ์ไม่ได้"
+  "paxelvanilla:moldframe-error-unsupported": "แม่พิมพ์นี้ใช้ในกรอบแม่พิมพ์ไม่ได้",
+  "paxelvanilla:moldframe-item-contents": "แม่พิมพ์ที่อยู่ภายใน: {0}"
 }

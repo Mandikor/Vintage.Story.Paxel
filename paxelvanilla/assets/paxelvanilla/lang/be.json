@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Спачатку дайце металу астыць.",
   "paxelvanilla:moldframe-error-incomplete": "Спачатку цалкам запоўніце форму.",
   "paxelvanilla:moldframe-error-full": "У раме недастаткова месца для гэтай формы.",
-  "paxelvanilla:moldframe-error-unsupported": "Гэтую форму нельга выкарыстоўваць у раме для формаў."
+  "paxelvanilla:moldframe-error-unsupported": "Гэтую форму нельга выкарыстоўваць у раме для формаў.",
+  "paxelvanilla:moldframe-item-contents": "Ліцейных формаў унутры: {0}"
 }

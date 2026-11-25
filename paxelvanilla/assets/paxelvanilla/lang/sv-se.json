@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Låt metallen svalna först.",
   "paxelvanilla:moldframe-error-incomplete": "Fyll gjutformen helt först.",
   "paxelvanilla:moldframe-error-full": "Det finns inte tillräckligt med plats i ramen för den här formen.",
-  "paxelvanilla:moldframe-error-unsupported": "Den här gjutformen kan inte användas i ramen."
+  "paxelvanilla:moldframe-error-unsupported": "Den här gjutformen kan inte användas i ramen.",
+  "paxelvanilla:moldframe-item-contents": "Insatta gjutformar: {0}"
 }

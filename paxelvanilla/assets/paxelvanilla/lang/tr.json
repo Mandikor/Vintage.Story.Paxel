@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Önce metalin soğumasını bekleyin.",
   "paxelvanilla:moldframe-error-incomplete": "Önce kalıbı tamamen doldurun.",
   "paxelvanilla:moldframe-error-full": "Çerçevede bu kalıp için yeterli yer yok.",
-  "paxelvanilla:moldframe-error-unsupported": "Bu kalıp, kalıp çerçevesinde kullanılamaz."
+  "paxelvanilla:moldframe-error-unsupported": "Bu kalıp, kalıp çerçevesinde kullanılamaz.",
+  "paxelvanilla:moldframe-item-contents": "İçindeki kalıplar: {0}"
 }

@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Let the metal cool first.",
   "paxelvanilla:moldframe-error-incomplete": "Fill the mold completely first.",
   "paxelvanilla:moldframe-error-full": "There is not enough space in the mold frame.",
-  "paxelvanilla:moldframe-error-unsupported": "This mold cannot be used in a mold frame."
+  "paxelvanilla:moldframe-error-unsupported": "This mold cannot be used in a mold frame.",
+  "paxelvanilla:moldframe-item-contents": "Contained molds: {0}"
 }

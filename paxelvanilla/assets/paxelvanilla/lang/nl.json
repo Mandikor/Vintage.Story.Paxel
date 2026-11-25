@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Laat het metaal eerst afkoelen.",
   "paxelvanilla:moldframe-error-incomplete": "Vul de gietvorm eerst helemaal.",
   "paxelvanilla:moldframe-error-full": "Er is niet genoeg ruimte in het frame voor deze gietvorm.",
-  "paxelvanilla:moldframe-error-unsupported": "Deze gietvorm kan niet in het frame worden gebruikt."
+  "paxelvanilla:moldframe-error-unsupported": "Deze gietvorm kan niet in het frame worden gebruikt.",
+  "paxelvanilla:moldframe-item-contents": "Ingezette gietvormen: {0}"
 }

@@ -1,4 +1,6 @@
 using System.Linq;
+using System.Text;
+using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.Common.Entities;
@@ -8,6 +10,33 @@ namespace paxelvanilla.src.block;
 
 public class BlockMoldFrame : Block
 {
+    public override void GetHeldItemInfo(ItemSlot slot, StringBuilder text, IWorldAccessor world, bool withDebugInfo)
+    {
+        base.GetHeldItemInfo(slot, text, world, withDebugInfo);
+        var contents = new BlockEntityMoldFrame { Api = world.Api, Block = this, Pos = new BlockPos(0, 0, 0) };
+        if (slot.Itemstack?.Attributes["paxelMolds"] is ITreeAttribute saved)
+            contents.ReadContents((ITreeAttribute)saved.Clone(), world);
+        if (text.Length > 0 && text[text.Length - 1] != '\n') text.AppendLine();
+        text.AppendLine(Lang.Get("paxelvanilla:moldframe-item-contents", contents.Count));
+        for (int i = 0; i < contents.Count; i++)
+        {
+            var mold = contents.Molds[i];
+            text.AppendLine(Lang.Get("paxelvanilla:moldframe-info-slot", i + 1, contents.Count, mold.Mold.GetName()));
+            if (mold.MetalContent == null)
+            {
+                text.AppendLine(Lang.GetWithFallback("metalmold-blockinfo-emptymold", "0/{0} units of metal", mold.Capacity));
+                continue;
+            }
+            string state = Lang.Get(mold.IsLiquid ? "liquid" : mold.IsHardened ? "hardened" : "soft");
+            string metalKey = "material-" + mold.MetalContent.Collectible.Variant["metal"];
+            string metal = Lang.HasTranslation(metalKey) ? Lang.Get(metalKey) : mold.MetalContent.GetName();
+            float temperature = mold.Temperature;
+            string heat = temperature < 21 ? Lang.Get("Cold") : Lang.Get("{0}°C", (int)temperature);
+            text.AppendLine(Lang.GetWithFallback("metalmold-blockinfo-unitsofmetal", "{0}/{4} units of {1} {2} ({3})",
+                mold.FillLevel, state, metal, heat, mold.Capacity));
+        }
+    }
+
     public override void OnEntityCollide(IWorldAccessor world, Entity entity, BlockPos pos,
         BlockFacing facing, Vec3d collideSpeed, bool isImpact)
     {

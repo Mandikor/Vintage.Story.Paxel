@@ -106,6 +106,13 @@ This is a proposal, not yet an agreed implementation.
 - [x] Verify that the frame appears as a handbook container for every supported mold. Confirmed in single-player gameplay.
 - [x] Verify the simplified frame recipe, correct English/German name, single creative entry, handbook icon link, and exclusion of unsupported molds. All were confirmed in single-player gameplay.
 
+## Packed frame item tooltip
+
+- [x] Show the contained mold count and ordered mold names/colors, fill quantities/capacities, metals, casting states, and temperatures in the frame item tooltip, including an empty-frame count.
+- [x] Localize the contents heading in all 34 languages and reuse native translations for casting details. Read a copy of saved contents without modifying stored mold or temperature data.
+- [x] Verify correct item-tooltip contents for empty and filled frames and updated contents after removal. Confirmed in single-player gameplay.
+- [ ] Complete targeted item-tooltip checks for all six native slots and after save/load.
+
 ## Working constraints
 
 - Preserve existing gameplay and item codes unless a change is explicitly agreed.

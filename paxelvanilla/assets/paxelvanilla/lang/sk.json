@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Najprv nechajte kov vychladnúť.",
   "paxelvanilla:moldframe-error-incomplete": "Najprv formu úplne naplňte.",
   "paxelvanilla:moldframe-error-full": "V ráme nie je dosť miesta pre túto formu.",
-  "paxelvanilla:moldframe-error-unsupported": "Túto formu nemožno použiť v ráme na formy."
+  "paxelvanilla:moldframe-error-unsupported": "Túto formu nemožno použiť v ráme na formy.",
+  "paxelvanilla:moldframe-item-contents": "Vložené odlievacie formy: {0}"
 }

@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Laissez d’abord refroidir le métal.",
   "paxelvanilla:moldframe-error-incomplete": "Remplissez d’abord complètement le moule.",
   "paxelvanilla:moldframe-error-full": "Il n’y a pas assez de place dans le cadre pour ce moule.",
-  "paxelvanilla:moldframe-error-unsupported": "Ce moule ne peut pas être utilisé dans le cadre."
+  "paxelvanilla:moldframe-error-unsupported": "Ce moule ne peut pas être utilisé dans le cadre.",
+  "paxelvanilla:moldframe-item-contents": "Moules contenus : {0}"
 }

@@ -14,6 +14,8 @@ The native selection outline marks only the targeted mold in orange. The frame b
 
 Right-click a filled, hardened mold with an empty active hand to collect its head. Single-use molds are consumed; reusable molds remain. **Ctrl + right-click** an empty mold with an empty active hand to remove that specific mold. Molds above an emptied position slide down automatically. Filled molds cannot be removed.
 
+The frame item tooltip lists the contained molds in stack order, including each mold name/color, fill quantity and capacity, metal, casting state, and temperature. Empty frames show a count of zero. These details are read from a copy of the saved contents; displaying the tooltip does not modify them. Single-player testing has confirmed correct contents for empty and filled frames and updated item-tooltip contents after removal. Targeted six-mold and save/load tooltip checks remain pending.
+
 Breaking the frame preserves its contents inside the dropped frame item, including unfinished casts. Place it again to restore them. Its metal variant remains `iron` so more metals can be added later.
 
 Craft an empty frame in a 3 × 3 grid:
@@ -101,7 +103,7 @@ Automated checks are available in `tests/CompatibilityChecks`. They use minimal 
 
 ## Translations
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 90 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 91 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
 
 Blocked mold-frame actions display localized feedback: molds containing metal cannot be removed, unfinished casts must be filled completely, finished casts must harden before collection, and a full frame cannot accept another mold. Feedback is limited to one message per frame every two seconds on the client. In-game testing has confirmed all blocked-action messages and the feedback limit while holding the right mouse button.
 

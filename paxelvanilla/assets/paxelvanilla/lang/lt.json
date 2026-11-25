@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Pirmiausia leiskite metalui atvėsti.",
   "paxelvanilla:moldframe-error-incomplete": "Pirmiausia visiškai užpildykite liejimo formą.",
   "paxelvanilla:moldframe-error-full": "Rėme nepakanka vietos šiai liejimo formai.",
-  "paxelvanilla:moldframe-error-unsupported": "Šios formos negalima naudoti liejimo formų rėme."
+  "paxelvanilla:moldframe-error-unsupported": "Šios formos negalima naudoti liejimo formų rėme.",
+  "paxelvanilla:moldframe-item-contents": "Įdėtos liejimo formos: {0}"
 }

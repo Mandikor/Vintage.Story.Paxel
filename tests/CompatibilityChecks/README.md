@@ -29,3 +29,5 @@ values, experience awards, networking, and gameplay must also be tested in Vinta
 Story with xSkills Fork and xLib Fork installed.
 
 Frame handbook checks exercise the actual native display-container row with supported and excluded mold types, preserve existing containers, verify deduplication and cleanup, and validate the simplified block definition. Slideshow rendering is intercepted. Gameplay testing has confirmed container visibility only for supported molds and the icon link to the frame handbook entry.
+
+Packed-frame tooltip checks cover all 34 locales, mixed mold names/colors, empty/partial/full states, capacities, metals, temperatures, six native slots, empty and independent frame items, debug tooltips, and incomplete saved entries. A temperature getter deliberately mutates its input to verify that rendering the tooltip never changes the saved contents.

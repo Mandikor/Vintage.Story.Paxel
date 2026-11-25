@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "请先让金属冷却。",
   "paxelvanilla:moldframe-error-incomplete": "请先将铸模填满。",
   "paxelvanilla:moldframe-error-full": "框架中没有足够空间容纳此铸模。",
-  "paxelvanilla:moldframe-error-unsupported": "此铸模不能放入铸模框架。"
+  "paxelvanilla:moldframe-error-unsupported": "此铸模不能放入铸模框架。",
+  "paxelvanilla:moldframe-item-contents": "内含铸模：{0}"
 }

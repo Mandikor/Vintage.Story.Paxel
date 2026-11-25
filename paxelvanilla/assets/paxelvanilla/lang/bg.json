@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Първо оставете метала да изстине.",
   "paxelvanilla:moldframe-error-incomplete": "Първо напълнете формата докрай.",
   "paxelvanilla:moldframe-error-full": "В рамката няма достатъчно място за тази форма.",
-  "paxelvanilla:moldframe-error-unsupported": "Тази форма не може да се използва в рамката."
+  "paxelvanilla:moldframe-error-unsupported": "Тази форма не може да се използва в рамката.",
+  "paxelvanilla:moldframe-item-contents": "Поставени леярски форми: {0}"
 }

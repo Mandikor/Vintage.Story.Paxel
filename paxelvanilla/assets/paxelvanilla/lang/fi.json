@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Anna metallin ensin jäähtyä.",
   "paxelvanilla:moldframe-error-incomplete": "Täytä muotti ensin kokonaan.",
   "paxelvanilla:moldframe-error-full": "Muottikehikossa ei ole riittävästi tilaa tälle muotille.",
-  "paxelvanilla:moldframe-error-unsupported": "Tätä muottia ei voi käyttää muottikehikossa."
+  "paxelvanilla:moldframe-error-unsupported": "Tätä muottia ei voi käyttää muottikehikossa.",
+  "paxelvanilla:moldframe-item-contents": "Sisällä olevat muotit: {0}"
 }

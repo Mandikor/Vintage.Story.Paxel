@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Hãy để kim loại nguội trước.",
   "paxelvanilla:moldframe-error-incomplete": "Hãy đổ đầy khuôn trước.",
   "paxelvanilla:moldframe-error-full": "Khung không còn đủ chỗ cho khuôn này.",
-  "paxelvanilla:moldframe-error-unsupported": "Không thể dùng khuôn này trong khung khuôn."
+  "paxelvanilla:moldframe-error-unsupported": "Không thể dùng khuôn này trong khung khuôn.",
+  "paxelvanilla:moldframe-item-contents": "Số khuôn bên trong: {0}"
 }

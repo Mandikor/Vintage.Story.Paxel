@@ -88,5 +88,6 @@
   "paxelvanilla:moldframe-error-cool": "Unue lasu la metalon malvarmiĝi.",
   "paxelvanilla:moldframe-error-incomplete": "Unue plenigu la muldilon tute.",
   "paxelvanilla:moldframe-error-full": "Ne estas sufiĉa spaco en la kadro por ĉi tiu muldilo.",
-  "paxelvanilla:moldframe-error-unsupported": "Ĉi tiu muldilo ne uzeblas en la muldilkadro."
+  "paxelvanilla:moldframe-error-unsupported": "Ĉi tiu muldilo ne uzeblas en la muldilkadro.",
+  "paxelvanilla:moldframe-item-contents": "Enhavitaj muldiloj: {0}"
 }
