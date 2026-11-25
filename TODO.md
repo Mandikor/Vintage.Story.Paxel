@@ -45,15 +45,17 @@ Complete these checks before implementing further gameplay features. Fix any fai
 - [ ] Verify server-controlled settings, previews, permissions, drops, XP, durability, and neighbor updates in multiplayer.
 - [ ] Test simultaneous pouring, insertion, cast collection, and mold removal at the same frame; check for duplicated or lost items and metal.
 - [x] Verify world save/load with partially filled molds. Contents were preserved and filling could continue with the same metal in single-player testing.
-- [ ] Test interrupted pours, multiplayer reconnects, and chunk reloads with mixed-color molds and unfinished casts.
+- [x] Verify interrupted and resumed pours, transitions between molds, and leaving/reloading the chunk with mixed-color molds and unfinished casts. No metal loss or duplication was observed in single-player gameplay.
+- [ ] Verify multiplayer reconnects with mixed-color molds and unfinished casts.
 - [x] Verify xSkills mining-speed and durability bonuses with the actual fork mods. Both were confirmed in single-player gameplay.
 - [x] Verify xSkills momentum in gameplay. Confirmed in single-player testing.
 - [x] Add xSkills casting compatibility for the mold frame by invoking the native casting hook for each mold's actual fill delta on the server. Preserve XP modifiers, Smelter rules, and last-pour overflow refunds without duplicating the standalone mold path.
 - [x] Verify casting XP gains and the Smelter bonus for framed Paxel molds in single-player gameplay. Both were confirmed.
-- [ ] Complete targeted casting checks for standalone molds, partial pours, multiple molds, last-pour refunds, and multiplayer.
+- [x] Verify xSkills casting XP and Smelter bonuses for partial pours, mixed stacks, and native mold slots five and six. Full or rejected pours grant no extra XP. Last-pour refunds preserve usable metal, exhausted crucibles become empty, and pouring animations stop correctly. Confirmed in single-player gameplay.
+- [ ] Verify the native xSkills casting path for standalone molds and casting behavior in multiplayer.
 - [x] Verify that native xSkills Tunneler and Veinminer abilities do not activate for Paxels. Confirmed in single-player gameplay.
 - [x] Verify that native xSkills Tunneler and Veinminer abilities remain available for vanilla pickaxes while staying suppressed for Paxels. Confirmed in single-player gameplay.
-- [ ] Update the README validation status with the actual results.
+- [x] Update the README with all reported single-player results; keep untested multiplayer and standalone casting checks explicit.
 
 ## 5. Optional: temporary single-block override
 
@@ -87,16 +89,21 @@ This is a proposal, not yet an agreed implementation.
 - [x] Verify insertion, removal, and compaction for Paxel-only, vanilla-only, and mixed stacks. Confirmed in single-player gameplay.
 - [x] Verify the orange outline on the targeted mold, default outlines elsewhere, and correct warning messages. Confirmed in single-player gameplay.
 - [x] Verify pouring molten metal into Paxel-only, vanilla-only, and mixed stacks. Confirmed in single-player gameplay.
-- [ ] Complete targeted checks of six-mold capacity, visual clipping, and insertion-hint filtering in game.
-- [ ] Verify native and Paxel outputs, partial-fill persistence, reuse, and save/load for mixed stacks in game.
-- [ ] Verify mixed-stack rain cooling, thermal shock, heat damage, xSkills XP/Smelter bonuses, and multiplayer.
+- [x] Verify six native molds, four Paxel molds, full and partially occupied mixed stacks, insufficient-height rejection without item consumption, and insertion-hint filtering. All capacity combinations were confirmed in single-player gameplay.
+- [x] Verify original mold shapes and colors, mixed-stack alignment without gaps or clipping, partial/full metal surfaces below the rim without flickering, and correctly fitting orange outlines including slots five and six. Confirmed in single-player gameplay.
+- [x] Verify correct native and Paxel casting outputs and metal quantities in a mixed stack without Smelter: 300 units per Paxel mold and 100 per flat vanilla mold. Confirmed in single-player gameplay.
+- [x] Verify collection and refilling with both MoldSingleUse settings: ordinary Paxel molds are consumed only when enabled; fire clay Paxel molds and supported vanilla molds remain reusable. Confirmed in single-player gameplay.
+- [x] Verify mixed-stack persistence after world save/load and after breaking, storing, and replacing the packed frame. Mold types, order, colors, fill quantities, and temperatures were retained correctly, with normal cooling; partial molds could be filled further with the same metal. Confirmed in single-player gameplay.
+- [x] Verify mixed-stack rain cooling, topmost-only thermal shock and compaction, and heat damage with either a native or Paxel mold on top. Confirmed in single-player gameplay.
+- [x] Verify mixed-stack xSkills XP and Smelter bonuses, including slots five and six and last-pour handling. Confirmed in single-player gameplay.
+- [ ] Verify mixed-stack behavior in multiplayer.
 
 ## Frame definition and handbook container discovery
 
 - [x] Remove frame color/count variants and unused clay textures, retain the metal variant, and update recipe output, names, guide links, and packed-frame drops.
 - [x] Include the frame exactly once in the native display-container row for supported fired molds, preserving existing containers and excluding unsupported/raw molds.
 - [x] Verify that the frame appears as a handbook container for every supported mold. Confirmed in single-player gameplay.
-- [ ] Verify the new frame recipe, name, creative listing, handbook icon link, and excluded-form pages in game.
+- [x] Verify the simplified frame recipe, correct English/German name, single creative entry, handbook icon link, and exclusion of unsupported molds. All were confirmed in single-player gameplay.
 
 ## Working constraints
 
