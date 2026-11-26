@@ -4,6 +4,10 @@ All notable changes to this mod.
 
 ## Unreleased
 
+- Reduced stone Paxel grid recipes from ten templates to seven by merging the separate peridotite recipes into the shared material variants. Stone Paxel assembly now requires two ropes instead of four. Updated material-disable patches while preserving handle ingredients, returned items, and crafting layouts.
+
+- Reduced metal Paxel grid recipes from ten templates to seven by using the bronze assembly recipes for copper as well. Iron, meteoric iron, and steel recipes remain unchanged. Updated material-disable patch indices and coverage for the consolidated templates.
+
 - Material switches now also exclude disabled metals from the Paxel head smithing recipe through `skipVariants`.
 - Restricted mining modes by Paxel material: stone, including bone handles, has three modes; copper, bronze alloys, gold, and silver have five; iron, meteoric iron, and steel have six. Invalid or unavailable saved modes fall back to single-block mining. Restrictions are also enforced on the server.
 - Neighbor updates are triggered for every block position actually changed by pattern mining, allowing unstable neighboring blocks to check their support again after the entire pattern has been mined.

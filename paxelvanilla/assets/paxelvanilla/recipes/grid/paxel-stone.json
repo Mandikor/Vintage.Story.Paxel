@@ -13,7 +13,8 @@
           "chert",
           "flint",
           "granite",
-          "obsidian"
+          "obsidian",
+          "peridotite"
         ],
         "skipVariants": []
       },
@@ -27,7 +28,8 @@
           "chert",
           "flint",
           "granite",
-          "obsidian"
+          "obsidian",
+          "peridotite"
         ],
         "skipVariants": []
       },
@@ -41,7 +43,8 @@
           "chert",
           "flint",
           "granite",
-          "obsidian"
+          "obsidian",
+          "peridotite"
         ],
         "skipVariants": []
       },
@@ -53,7 +56,7 @@
       "O": {
         "type": "item",
         "code": "game:rope",
-        "quantity": 4
+        "quantity": 2
       }
     },
     "width": 3,
@@ -80,7 +83,8 @@
           "chert",
           "flint",
           "granite",
-          "obsidian"
+          "obsidian",
+          "peridotite"
         ],
         "skipVariants": []
       },
@@ -94,7 +98,8 @@
           "chert",
           "flint",
           "granite",
-          "obsidian"
+          "obsidian",
+          "peridotite"
         ],
         "skipVariants": []
       },
@@ -108,7 +113,8 @@
           "chert",
           "flint",
           "granite",
-          "obsidian"
+          "obsidian",
+          "peridotite"
         ],
         "skipVariants": []
       },
@@ -125,7 +131,7 @@
       "O": {
         "type": "item",
         "code": "game:rope",
-        "quantity": 4
+        "quantity": 2
       }
     },
     "width": 3,
@@ -152,7 +158,8 @@
           "chert",
           "flint",
           "granite",
-          "obsidian"
+          "obsidian",
+          "peridotite"
         ],
         "skipVariants": []
       },
@@ -164,7 +171,7 @@
       "O": {
         "type": "item",
         "code": "game:rope",
-        "quantity": 4
+        "quantity": 2
       }
     },
     "width": 3,
@@ -244,7 +251,7 @@
       "O": {
         "type": "item",
         "code": "game:rope",
-        "quantity": 4
+        "quantity": 2
       }
     },
     "width": 3,
@@ -319,7 +326,7 @@
       "O": {
         "type": "item",
         "code": "game:rope",
-        "quantity": 4
+        "quantity": 2
       }
     },
     "width": 3,
@@ -359,7 +366,7 @@
       "O": {
         "type": "item",
         "code": "game:rope",
-        "quantity": 4
+        "quantity": 2
       }
     },
     "width": 3,
@@ -433,149 +440,6 @@
     "output": {
       "type": "item",
       "code": "paxelvanilla:paxelhead-{material}",
-      "quantity": 1
-    }
-  },
-  {
-    "enabled": true,
-    "ingredientPattern": "ASP,R_B",
-    "ingredients": {
-      "P": {
-        "type": "item",
-        "code": "game:hoe-*",
-        "name": "material",
-        "allowedVariants": [
-          "peridotite"
-        ],
-        "skipVariants": []
-      },
-      "A": {
-        "type": "item",
-        "code": "game:axe-*",
-        "name": "material",
-        "allowedVariants": [
-          "peridotite"
-        ],
-        "skipVariants": []
-      },
-      "S": {
-        "type": "item",
-        "code": "game:shovel-*",
-        "name": "material",
-        "allowedVariants": [
-          "peridotite"
-        ],
-        "skipVariants": []
-      },
-      "R": {
-        "type": "item",
-        "code": "game:resin",
-        "quantity": 2
-      },
-      "B": {
-        "type": "item",
-        "code": "game:rope",
-        "quantity": 4
-      }
-    },
-    "width": 3,
-    "height": 2,
-    "recipeGroup": 1,
-    "shapeless": false,
-    "output": {
-      "type": "item",
-      "code": "paxelvanilla:paxel-{material}",
-      "quantity": 1
-    }
-  },
-  {
-    "enabled": true,
-    "ingredientPattern": "ASP,RHB",
-    "ingredients": {
-      "P": {
-        "type": "item",
-        "code": "game:hoehead-*",
-        "name": "material",
-        "allowedVariants": [
-          "peridotite"
-        ],
-        "skipVariants": []
-      },
-      "A": {
-        "type": "item",
-        "code": "game:axehead-*",
-        "name": "material",
-        "allowedVariants": [
-          "peridotite"
-        ],
-        "skipVariants": []
-      },
-      "S": {
-        "type": "item",
-        "code": "game:shovelhead-*",
-        "name": "material",
-        "allowedVariants": [
-          "peridotite"
-        ],
-        "skipVariants": []
-      },
-      "R": {
-        "type": "item",
-        "code": "game:resin",
-        "quantity": 2
-      },
-      "H": {
-        "type": "item",
-        "code": "game:stick",
-        "quantity": 3
-      },
-      "B": {
-        "type": "item",
-        "code": "game:rope",
-        "quantity": 4
-      }
-    },
-    "width": 3,
-    "height": 2,
-    "recipeGroup": 2,
-    "shapeless": false,
-    "output": {
-      "type": "item",
-      "code": "paxelvanilla:paxel-{material}",
-      "quantity": 1
-    }
-  },
-  {
-    "enabled": true,
-    "ingredientPattern": "_P_,_HB",
-    "ingredients": {
-      "P": {
-        "type": "item",
-        "code": "paxelvanilla:paxelhead-*",
-        "name": "material",
-        "allowedVariants": [
-          "peridotite"
-        ],
-        "skipVariants": []
-      },
-      "H": {
-        "type": "item",
-        "code": "game:stick",
-        "quantity": 3
-      },
-      "B": {
-        "type": "item",
-        "code": "game:rope",
-        "quantity": 4
-      }
-    },
-    "width": 3,
-    "height": 2,
-    "recipeGroup": 3,
-    "shapeless": false,
-    "output": {
-      "type": "item",
-      "code": "paxelvanilla:paxel-{material}",
       "quantity": 1
     }
   }

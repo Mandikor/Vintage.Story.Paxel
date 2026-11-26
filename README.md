@@ -117,9 +117,11 @@ New or modified English entries must be reflected in every locale. Preserve keys
 
 ## Recipe files
 
-Paxel and Paxel-head grid recipes are grouped in `recipes/grid/paxel-stone.json` and `recipes/grid/paxel-metal.json`. Each file contains ten templates using named material wildcards and `allowedVariants`.
+Paxel and Paxel-head grid recipes are grouped in `recipes/grid/paxel-stone.json` and `recipes/grid/paxel-metal.json`. Each file contains seven templates, using named material wildcards and `allowedVariants`.
 
-Related tool ingredients share the name `material`, allowing the game to generate matching ingredients and outputs for each variant. Different quantities, returned items, and crafting layouts remain separate templates.
+Stone recipes share their material variants, including peridotite, across three wooden-handle and three bone-handle assembly templates plus one head template. All stone Paxel assembly recipes require two ropes. Wooden and bone handles retain their different ingredients and returned items.
+
+Related tool ingredients share the name `material`, allowing the game to generate matching ingredients and outputs for each variant. Copper uses the same three assembly templates as the bronze alloys, gold, and silver. Iron, meteoric iron, and steel retain their separate recipes unchanged. The shared Paxel-head recipe covers all nine metals. Different quantities, returned items, and crafting layouts remain separate templates.
 
 `patches/disabler/paxel-recipes.json` adds disabled materials to the `skipVariants` lists of all named material ingredients. When changing templates, update the patches' recipe indices, ingredient keys, and variant lists accordingly.
 

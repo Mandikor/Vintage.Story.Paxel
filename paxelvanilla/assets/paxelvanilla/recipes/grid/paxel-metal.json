@@ -1,149 +1,6 @@
 [
   {
     "enabled": true,
-    "ingredientPattern": "ASP,_HB",
-    "ingredients": {
-      "A": {
-        "type": "item",
-        "code": "game:axe-felling-*",
-        "name": "material",
-        "allowedVariants": [
-          "copper"
-        ],
-        "skipVariants": []
-      },
-      "S": {
-        "type": "item",
-        "code": "game:shovel-*",
-        "name": "material",
-        "allowedVariants": [
-          "copper"
-        ],
-        "skipVariants": []
-      },
-      "P": {
-        "type": "item",
-        "code": "game:pickaxe-*",
-        "name": "material",
-        "allowedVariants": [
-          "copper"
-        ],
-        "skipVariants": []
-      },
-      "H": {
-        "type": "item",
-        "code": "game:plank-*",
-        "quantity": 3,
-        "returnedStack": {
-          "type": "item",
-          "code": "game:stick",
-          "quantity": 3
-        }
-      },
-      "B": {
-        "type": "item",
-        "code": "game:flaxtwine",
-        "quantity": 4
-      }
-    },
-    "width": 3,
-    "height": 2,
-    "recipeGroup": 1,
-    "shapeless": false,
-    "output": {
-      "type": "item",
-      "code": "paxelvanilla:paxel-{material}",
-      "quantity": 1
-    }
-  },
-  {
-    "enabled": true,
-    "ingredientPattern": "ASP,_HB",
-    "ingredients": {
-      "P": {
-        "type": "item",
-        "code": "game:pickaxehead-*",
-        "name": "material",
-        "allowedVariants": [
-          "copper"
-        ],
-        "skipVariants": []
-      },
-      "A": {
-        "type": "item",
-        "code": "game:axehead-*",
-        "name": "material",
-        "allowedVariants": [
-          "copper"
-        ],
-        "skipVariants": []
-      },
-      "S": {
-        "type": "item",
-        "code": "game:shovelhead-*",
-        "name": "material",
-        "allowedVariants": [
-          "copper"
-        ],
-        "skipVariants": []
-      },
-      "H": {
-        "type": "item",
-        "code": "game:plank-*",
-        "quantity": 3
-      },
-      "B": {
-        "type": "item",
-        "code": "game:flaxtwine",
-        "quantity": 4
-      }
-    },
-    "width": 3,
-    "height": 2,
-    "recipeGroup": 2,
-    "shapeless": false,
-    "output": {
-      "type": "item",
-      "code": "paxelvanilla:paxel-{material}",
-      "quantity": 1
-    }
-  },
-  {
-    "enabled": true,
-    "ingredientPattern": "_P_,_HB",
-    "ingredients": {
-      "P": {
-        "type": "item",
-        "code": "paxelvanilla:paxelhead-*",
-        "name": "material",
-        "allowedVariants": [
-          "copper"
-        ],
-        "skipVariants": []
-      },
-      "H": {
-        "type": "item",
-        "code": "game:plank-*",
-        "quantity": 3
-      },
-      "B": {
-        "type": "item",
-        "code": "game:flaxtwine",
-        "quantity": 4
-      }
-    },
-    "width": 3,
-    "height": 2,
-    "recipeGroup": 3,
-    "shapeless": false,
-    "output": {
-      "type": "item",
-      "code": "paxelvanilla:paxel-{material}",
-      "quantity": 1
-    }
-  },
-  {
-    "enabled": true,
     "ingredientPattern": "AS,_P",
     "ingredients": {
       "P": {
@@ -216,6 +73,7 @@
         "code": "game:pickaxe-*",
         "name": "material",
         "allowedVariants": [
+          "copper",
           "tinbronze",
           "bismuthbronze",
           "blackbronze",
@@ -229,6 +87,7 @@
         "code": "game:axe-felling-*",
         "name": "material",
         "allowedVariants": [
+          "copper",
           "tinbronze",
           "bismuthbronze",
           "blackbronze",
@@ -242,6 +101,7 @@
         "code": "game:shovel-*",
         "name": "material",
         "allowedVariants": [
+          "copper",
           "tinbronze",
           "bismuthbronze",
           "blackbronze",
@@ -275,6 +135,7 @@
         "code": "game:pickaxehead-*",
         "name": "material",
         "allowedVariants": [
+          "copper",
           "tinbronze",
           "bismuthbronze",
           "blackbronze",
@@ -288,6 +149,7 @@
         "code": "game:axehead-*",
         "name": "material",
         "allowedVariants": [
+          "copper",
           "tinbronze",
           "bismuthbronze",
           "blackbronze",
@@ -301,6 +163,7 @@
         "code": "game:shovelhead-*",
         "name": "material",
         "allowedVariants": [
+          "copper",
           "tinbronze",
           "bismuthbronze",
           "blackbronze",
@@ -339,6 +202,7 @@
         "code": "paxelvanilla:paxelhead-*",
         "name": "material",
         "allowedVariants": [
+          "copper",
           "tinbronze",
           "bismuthbronze",
           "blackbronze",

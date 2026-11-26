@@ -113,6 +113,18 @@ This is a proposal, not yet an agreed implementation.
 - [x] Verify correct item-tooltip contents for empty and filled frames and updated contents after removal. Confirmed in single-player gameplay.
 - [ ] Complete targeted item-tooltip checks for all six native slots and after save/load.
 
+## Consolidated metal Paxel recipes
+
+- [x] Merge copper into the three existing bronze/gold/silver assembly templates, reducing metal recipes from ten templates to seven while preserving iron-family recipes and the shared head recipe.
+- [x] Update material-disable patches and verify native recipe generation and JSON patch application for all 512 combinations of the nine metal switches.
+- [x] Verify the changed metal recipes in game, including the consolidated copper recipes. All changed and adjusted recipes were confirmed working in single-player gameplay; material-disable coverage is verified by the automated checks above.
+
+## Consolidated stone Paxel recipes
+
+- [x] Merge separate peridotite recipes into the shared stone templates, reducing ten templates to seven and preserving the two-rope assembly cost.
+- [x] Update material-disable patches and verify native recipe generation for all 128 combinations of the seven stone switches.
+- [x] Verify the changed stone recipes in game, including shared peridotite recipes and the two-rope cost. All changed and adjusted recipes were confirmed working in single-player gameplay; material-disable coverage is verified by the automated checks above.
+
 ## Working constraints
 
 - Preserve existing gameplay and item codes unless a change is explicitly agreed.
