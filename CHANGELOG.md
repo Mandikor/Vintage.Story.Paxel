@@ -4,7 +4,7 @@ All notable changes to this mod.
 
 ## Unreleased
 
-- Packed mold frames now show their contained molds in GUI slots and when dropped in the world, preserving mold order, clay colors, and mixed stack heights. Reuse the placed-frame geometry without changing shape files; cache GUI meshes with bounded storage and release them on unload. Metal fill levels remain available in the tooltip.
+- Removed the mold frame block, recipe, shape, renderers, handbook container hook, frame translations, and frame-only xSkills casting bridge after extraction into the standalone Mold Frame mod. Paxel molds, casting recipes, reuse settings, and mining compatibility remain in Paxel Vanilla.
 
 - Added a configurable held-key override for temporary single-block mining (default V), with matching preview, per-player server synchronization, localized interaction hints, and guide instructions in all 34 languages. Releasing the key restores the selected pattern without changing saved item modes. Natural tree felling and existing xSkills integration are preserved.
 

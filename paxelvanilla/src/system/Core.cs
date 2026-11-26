@@ -105,9 +105,7 @@ namespace paxelvanilla.src.system
             base.Start(api);
 
             api.RegisterItemClass("ItemPaxelMT", typeof(ItemPaxelMT));
-            api.RegisterBlockClass("PaxelMoldFrame", typeof(BlockMoldFrame));
             api.RegisterBlockClass("PaxelToolMold", typeof(BlockPaxelToolMold));
-            api.RegisterBlockEntityClass("PaxelMoldFrame", typeof(BlockEntityMoldFrame));
             //api.RegisterItemClass("ItemSchematicPaxel", typeof(ItemSchematicPaxel));
 
             api.World.Logger.Event("started '{0}' mod", Mod.Info.Name);
