@@ -60,12 +60,15 @@ Complete these checks before implementing further gameplay features. Fix any fai
 
 ## 5. Optional: temporary single-block override
 
-This is a proposal, not yet an agreed implementation.
+Implemented after approval. Single-block mining while holding V and rebinding were confirmed in single-player gameplay; the remaining checks are listed below.
 
-- [ ] Decide whether the feature is still useful after the preceding improvements.
-- [ ] Choose a modifier or configurable key binding that avoids existing interaction conflicts.
-- [ ] While held, use single-block mining and a matching preview without changing the saved mode; releasing the key restores the selected pattern.
-- [ ] Verify client/server agreement and interactions with tree felling and xSkills.
+- [x] Approve a held-key single-block override while preserving the selected mining pattern.
+- [x] Register a configurable native Controls binding, default V; exact modifier matching preserves native Ctrl+V.
+- [x] While held, use single-block mining and a matching preview without changing the saved mode; releasing the key restores the selected pattern. Add localized hints and guide instructions in all 34 locales.
+- [x] Pass 602 automated checks, including exact key modifiers, rebinding, release, unassignment, isolated player states, stale-state expiry, and localized handbook hotkeys.
+- [x] Verify single-block mining while holding V and changing the binding in Controls. Both were confirmed in single-player gameplay.
+- [x] Integrate the temporary single-block instructions into the mining modes and preview section in all 34 guide translations. Guide placement and the prefixed Controls label were confirmed in game.
+- [ ] Complete targeted checks for release/restoration during mining, checkerboard targeting, tree felling, saved-mode retention, and xSkills. Verify client/server agreement in multiplayer.
 
 ## Mold reuse configuration
 

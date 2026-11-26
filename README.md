@@ -38,6 +38,8 @@ Supported fired molds also list the frame in the native display-container row in
 
 ## Mining modes and preview
 
+Hold **V** to temporarily mine a single block and hide extra pattern highlights; release it to resume the selected pattern. Change **paxelvanilla: Temporary single-block mining (hold)** in the game Controls settings to rebind or unassign the key. The saved mode, F-menu selection, and inventory tooltip remain unchanged. Natural trunks retain normal tree felling. The server tracks the override per player, and normal XP, durability, tool selection, and xSkills rules still apply. Ctrl+V retains the native coordinates action with the default binding. Single-player testing confirmed single-block mining while holding V, rebinding in Controls, the prefixed Controls label, and the guide instructions within the mining modes and preview section. Targeted release/restoration, tree-felling, and xSkills checks and multiplayer validation remain pending.
+
 Press **F** to select a mining pattern for each Paxel. Available modes depend on its material:
 
 | Material | Available modes |

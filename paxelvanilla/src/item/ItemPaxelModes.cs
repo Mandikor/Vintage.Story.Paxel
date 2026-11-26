@@ -36,6 +36,9 @@ public partial class ItemPaxelMT
     public int MiningMode(ItemSlot slot) => Settings(api).Enabled
         ? RestrictMode(PaxelMaterial, slot?.Itemstack?.Attributes.GetInt(ModeKey) ?? 0) : 0;
 
+    public int EffectiveMiningMode(ItemSlot slot, IPlayer? player) =>
+        api.ModLoader.GetModSystem<paxelvanilla.src.system.SingleBlockOverrideSystem>()?.Held(player) == true ? 0 : MiningMode(slot);
+
     public override int GetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSelection) => MiningMode(slot);
 
     public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
@@ -81,7 +84,8 @@ public partial class ItemPaxelMT
     {
         WorldInteraction[] help = base.GetHeldInteractionHelp(inSlot);
         return Settings(api).Enabled
-            ? help.Append(new WorldInteraction { ActionLangCode = "blockhelp-selecttoolmode", HotKeyCode = "toolmodeselect", MouseButton = EnumMouseButton.None }).ToArray()
+            ? help.Append(new WorldInteraction { ActionLangCode = "blockhelp-selecttoolmode", HotKeyCode = "toolmodeselect", MouseButton = EnumMouseButton.None })
+                .Append(new WorldInteraction { ActionLangCode = "paxelvanilla:singleblock-hotkey", HotKeyCode = paxelvanilla.src.system.SingleBlockOverrideSystem.Hotkey, MouseButton = EnumMouseButton.None }).ToArray()
             : help;
     }
 
@@ -91,7 +95,7 @@ public partial class ItemPaxelMT
         if (entity is not EntityPlayer player || player.Player == null) return false;
         ItemStack? originalStack = slot.Itemstack;
         if (originalStack == null) return false;
-        var targets = MiningPatterns.Targets(world, player.Player, slot, selection, MiningMode(slot), Settings(api));
+        var targets = MiningPatterns.Targets(world, player.Player, slot, selection, EffectiveMiningMode(slot, player.Player), Settings(api));
         var changed = new List<Vintagestory.API.MathTools.BlockPos>();
         try
         {

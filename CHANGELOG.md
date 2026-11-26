@@ -4,6 +4,8 @@ All notable changes to this mod.
 
 ## Unreleased
 
+- Added a configurable held-key override for temporary single-block mining (default V), with matching preview, per-player server synchronization, localized interaction hints, and guide instructions in all 34 languages. Releasing the key restores the selected pattern without changing saved item modes. Natural tree felling and existing xSkills integration are preserved.
+
 - Reduced stone Paxel grid recipes from ten templates to seven by merging the separate peridotite recipes into the shared material variants. Stone Paxel assembly now requires two ropes instead of four. Updated material-disable patches while preserving handle ingredients, returned items, and crafting layouts.
 
 - Reduced metal Paxel grid recipes from ten templates to seven by using the bronze assembly recipes for copper as well. Iron, meteoric iron, and steel recipes remain unchanged. Updated material-disable patch indices and coverage for the consolidated templates.

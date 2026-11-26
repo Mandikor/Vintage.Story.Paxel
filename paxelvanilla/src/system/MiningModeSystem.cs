@@ -58,7 +58,7 @@ public sealed class MiningModeSystem : ModSystem
         var settings = ItemPaxelMT.Settings(client);
         if (player == null || slot?.Itemstack?.Collectible is not ItemPaxelMT paxel || selection?.Position == null || !settings.Enabled || !settings.HighlightEnabled)
         { Clear(); return; }
-        int mode = paxel.MiningMode(slot);
+        int mode = paxel.EffectiveMiningMode(slot, player);
         if (mode == 0) { Clear(); return; }
         string target = $"{selection.Position}:{selection.Face?.Index}:{mode}:{Math.Round(player.Entity.Pos.Yaw / (Math.PI / 2))}";
         if (target == lastTarget && mode == 5 && client.World.ElapsedMilliseconds < nextVeinScan) return;
