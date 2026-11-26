@@ -99,7 +99,7 @@ Casting integration also covers framed Paxel molds. On the server, the bridge re
 
 Automated checks cover the casting adapter's fill accounting, refund handling, native standalone path, and cleanup. The scoped lookup patch was also verified against the installed xSkills Fork 1.1.16 binary; single-player testing has also confirmed partial/multi-mold pours, no extra XP on full or rejected pours, last-pour metal refunds into usable crucibles, correct empty-crucible replacement, and stopping the pouring animation. Standalone molds have also been confirmed to grant casting XP and require less metal with the Smelter bonus. Multiplayer verification remains pending.
 
-Automated checks are available in `tests/CompatibilityChecks`. They use minimal compiled stand-ins for the optional mods and do not replace testing with the actual fork DLLs. For further testing, compare stone/ore, soil, and whole-tree mining with vanilla tools, and test two players using the same Paxel material.
+Automated checks are maintained in the local development workspace and are not included in this repository. They use minimal compiled stand-ins for the optional mods and do not replace testing with the actual fork DLLs. For further testing, compare stone/ore, soil, and whole-tree mining with vanilla tools, and test two players using the same Paxel material.
 
 ## Translations
 
@@ -137,10 +137,8 @@ Loading preserves existing settings, fills missing entries and null sections wit
 
 When changing the configuration schema, increment `ConfigClient.CurrentConfigVersion` and add defaults in `Config.cs` or the relevant settings class. Files carrying a newer schema version than the mod supports are not overwritten; loading reports an error.
 
-## Automated checks
+## Repository contents
 
-With the .NET 10 SDK installed and `VINTAGE_STORY` pointing to the game installation:
+This repository contains the mod assets and source code under `paxelvanilla/`, its icon and metadata, and `LICENSE.txt`, `README.md`, `TODO.md`, and `CHANGELOG.md`.
 
-```powershell
-dotnet run --project tests/CompatibilityChecks/CompatibilityChecks.csproj
-```
+Build projects, scripts, editor settings, automated tests, and development tooling are maintained locally and are intentionally excluded from this repository.
