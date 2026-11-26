@@ -16,6 +16,8 @@ Right-click a filled, hardened mold with an empty active hand to collect its hea
 
 The frame item tooltip lists the contained molds in stack order, including each mold name/color, fill quantity and capacity, metal, casting state, and temperature. Empty frames show a count of zero. These details are read from a copy of the saved contents; displaying the tooltip does not modify them. Single-player testing has confirmed correct contents for empty and filled frames and updated item-tooltip contents after removal. Single-player testing also confirmed that the item tooltip retains the contents of all six native molds after saving and reloading the world.
 
+Packed frames also display their contained molds in inventory and other GUI slots and when dropped in the world, preserving mold order, clay colors, and the different heights of Paxel and native molds. Metal fill levels remain in the tooltip. Item meshes reuse the same geometry assembly as placed frames, are cached by mold sequence, and are released when unloaded. Single-player testing confirmed correct GUI appearance for all frame variants, including after saving and reloading the world. Single-player testing also confirmed correct contents rendering for dropped frames.
+
 Breaking the frame preserves its contents inside the dropped frame item, including unfinished casts. Place it again to restore them. Its metal variant remains `iron` so more metals can be added later.
 
 Craft an empty frame in a 3 × 3 grid:

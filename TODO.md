@@ -118,6 +118,14 @@ Implemented after approval. Single-player testing confirmed held-key mining, reb
 - [x] Verify correct item-tooltip contents for empty and filled frames and updated contents after removal. Confirmed in single-player gameplay.
 - [x] Verify the frame item tooltip with six native molds and after saving and reloading the world. Contents remained correctly displayed. Confirmed in single-player gameplay.
 
+## Packed frame item appearance
+
+- [x] Render contained Paxel/native molds in GUI slots and dropped items using the existing shapes, preserving order, colors, and stack heights. Keep metal fill levels in the tooltip.
+- [x] Share geometry generation with placed frames, bound the GUI mesh cache, and release uploaded meshes when unloaded.
+- [x] Pass 612 automated checks, including mixed geometry heights, unchanged saved contents, shared GUI/dropped-item meshes, replacement after removal, empty-frame fallback, bounded cache eviction, and unload disposal.
+- [x] Verify empty, four-Paxel, six-native, and mixed frame icons in game. All frame variants were displayed correctly, including after saving and reloading the world. Confirmed in single-player gameplay.
+- [x] Verify the contents display of dropped frames in single-player gameplay. The dropped-frame rendering test was confirmed successful.
+
 ## Consolidated metal Paxel recipes
 
 - [x] Merge copper into the three existing bronze/gold/silver assembly templates, reducing metal recipes from ten templates to seven while preserving iron-family recipes and the shared head recipe.

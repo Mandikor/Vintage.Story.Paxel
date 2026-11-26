@@ -8,7 +8,7 @@ using Vintagestory.GameContent;
 
 namespace paxelvanilla.src.block;
 
-public class BlockMoldFrame : Block
+public partial class BlockMoldFrame : Block
 {
     public override void GetHeldItemInfo(ItemSlot slot, StringBuilder text, IWorldAccessor world, bool withDebugInfo)
     {

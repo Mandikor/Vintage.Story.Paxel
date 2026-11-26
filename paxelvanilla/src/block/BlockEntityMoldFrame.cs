@@ -311,25 +311,37 @@ public class BlockEntityMoldFrame : BlockEntity, ILiquidMetalSink, ITemperatureS
         mesh = null;
         meshKey = key;
         DisposeRenderers();
-        var shape = Shape.TryGet(Api, new AssetLocation("paxelvanilla", "shapes/block/metal/moldframe/moldframe.json")).Clone();
-        var textures = new FrameTextures(client, Block, Molds);
-        client.Tesselator.TesselateShape("paxel-mold-frame", shape, out mesh, textures);
+        mesh = CreateContentsMesh(client, Block, Molds);
         for (int i = 0; i < Count; i++)
         {
-            var block = Molds[i].Mold.Block;
-            var model = block.Shape;
-            var path = model.Base.Clone().WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json");
-            var moldShape = Shape.TryGet(Api, path).Clone();
-            Remap(moldShape.Elements, i);
-            client.Tesselator.TesselateShape("framed-mold", moldShape, out var moldMesh, textures, model.RotateXYZCopy);
-            moldMesh.Translate(model.offsetX, model.offsetY + MoldOffset(i) / 16, model.offsetZ);
-            mesh.AddMeshData(moldMesh);
             Molds[i].MeshAngle = MeshAngle;
             var renderer = new ToolMoldRenderer(Molds[i], client, Molds[i].FillQuads);
             renderers.Add(renderer);
             client.Event.RegisterRenderer(renderer, EnumRenderStage.Opaque, "paxel-mold-frame");
         }
         UpdateRenderers();
+    }
+
+    // Geometry only: shared by the placed block and packed GUI item; no ticks or metal renderers.
+    public static MeshData CreateContentsMesh(ICoreClientAPI client, Block frameBlock, List<FrameMold> molds)
+    {
+        var shape = Shape.TryGet(client, new AssetLocation("paxelvanilla", "shapes/block/metal/moldframe/moldframe.json")).Clone();
+        var textures = new FrameTextures(client, frameBlock, molds);
+        client.Tesselator.TesselateShape("paxel-mold-frame", shape, out var result, textures);
+        float offset = StackBase;
+        for (int i = 0; i < molds.Count; i++)
+        {
+            var block = molds[i].Mold.Block;
+            var model = block.Shape;
+            var path = model.Base.Clone().WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json");
+            var moldShape = Shape.TryGet(client, path).Clone();
+            Remap(moldShape.Elements, i);
+            client.Tesselator.TesselateShape("framed-mold", moldShape, out var moldMesh, textures, model.RotateXYZCopy);
+            moldMesh.Translate(model.offsetX, model.offsetY + offset / 16, model.offsetZ);
+            result.AddMeshData(moldMesh);
+            offset += molds[i].StackHeight;
+        }
+        return result;
     }
 
     private static void Remap(ShapeElement[]? elements, int index)
