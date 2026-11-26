@@ -60,7 +60,7 @@ Complete these checks before implementing further gameplay features. Fix any fai
 
 ## 5. Optional: temporary single-block override
 
-Implemented after approval. Single-block mining while holding V and rebinding were confirmed in single-player gameplay; the remaining checks are listed below.
+Implemented after approval. Single-player testing confirmed held-key mining, rebinding, restoration of the previously selected mode on release, normal tree felling, and xSkills XP and bonuses. Remaining checks are listed below.
 
 - [x] Approve a held-key single-block override while preserving the selected mining pattern.
 - [x] Register a configurable native Controls binding, default V; exact modifier matching preserves native Ctrl+V.
@@ -68,7 +68,9 @@ Implemented after approval. Single-block mining while holding V and rebinding we
 - [x] Pass 602 automated checks, including exact key modifiers, rebinding, release, unassignment, isolated player states, stale-state expiry, and localized handbook hotkeys.
 - [x] Verify single-block mining while holding V and changing the binding in Controls. Both were confirmed in single-player gameplay.
 - [x] Integrate the temporary single-block instructions into the mining modes and preview section in all 34 guide translations. Guide placement and the prefixed Controls label were confirmed in game.
-- [ ] Complete targeted checks for release/restoration during mining, checkerboard targeting, tree felling, saved-mode retention, and xSkills. Verify client/server agreement in multiplayer.
+- [x] Verify that releasing the override restores the previously selected mining mode and that normal tree felling and xSkills XP and bonuses work correctly. Confirmed in single-player gameplay.
+- [x] Verify temporary single-block mining with the checkerboard pattern and restoration of the checkerboard on release. Confirmed in single-player gameplay.
+- [ ] Verify client/server agreement for the temporary single-block override in multiplayer.
 
 ## Mold reuse configuration
 
@@ -114,7 +116,7 @@ Implemented after approval. Single-block mining while holding V and rebinding we
 - [x] Show the contained mold count and ordered mold names/colors, fill quantities/capacities, metals, casting states, and temperatures in the frame item tooltip, including an empty-frame count.
 - [x] Localize the contents heading in all 34 languages and reuse native translations for casting details. Read a copy of saved contents without modifying stored mold or temperature data.
 - [x] Verify correct item-tooltip contents for empty and filled frames and updated contents after removal. Confirmed in single-player gameplay.
-- [ ] Complete targeted item-tooltip checks for all six native slots and after save/load.
+- [x] Verify the frame item tooltip with six native molds and after saving and reloading the world. Contents remained correctly displayed. Confirmed in single-player gameplay.
 
 ## Consolidated metal Paxel recipes
 
