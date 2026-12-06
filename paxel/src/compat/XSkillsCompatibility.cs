@@ -179,18 +179,18 @@ namespace paxel.src.compat
 
         private static bool AllowNativePattern(ItemSlot slot, ref SkillItem? __result)
         {
-            if (slot?.Itemstack?.Collectible is not ItemPaxelMT) return true;
+            if (slot?.Itemstack?.Collectible is not ItemPaxel) return true;
             __result = null;
             return false;
         }
 
         public static ToolContext? ForBlock(ItemSlot? slot, Block? block, IWorldAccessor? world, BlockPos? pos)
         {
-            if (!enabled || slot?.Itemstack?.Collectible is not ItemPaxelMT paxel || block == null) return null;
+            if (!enabled || slot?.Itemstack?.Collectible is not ItemPaxel paxel || block == null) return null;
             EnumBlockMaterial material = world != null && pos != null
                 ? block.GetBlockMaterial(world.BlockAccessor, pos)
                 : block.BlockMaterial;
-            return new ToolContext(paxel, ItemPaxelMT.ToolForMaterial(material));
+            return new ToolContext(paxel, ItemPaxel.ToolForMaterial(material));
         }
 
         private static void BeforeBlockBreaking(Block __instance, IPlayer player, BlockSelection blockSel, ItemSlot itemslot,

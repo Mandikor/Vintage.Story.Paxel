@@ -10,7 +10,7 @@ using paxel.src.compat;
 
 namespace paxel.src.item
 {
-    public partial class ItemPaxelMT : Item
+    public partial class ItemPaxel : Item
     {
         const int LeafGroups = 7;
 
@@ -40,7 +40,7 @@ namespace paxel.src.item
         ModelTransform axeTpHandTransform;
         ModelTransform shovelTpHandTransform;
 
-        static ItemPaxelMT()
+        static ItemPaxel()
         {
             dustParticles.ParticleModel = EnumParticleModel.Quad;
             dustParticles.AddPos.Set(1, 1, 1);

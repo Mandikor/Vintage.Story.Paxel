@@ -25,14 +25,14 @@ public sealed class MiningModeSystem : ModSystem
     {
         var network = api.Network.RegisterChannel(Channel)
             .RegisterMessageType<MiningSettingsRequest>().RegisterMessageType<MiningModeConfig>();
-        network.SetMessageHandler<MiningSettingsRequest>((player, _) => network.SendPacket(ItemPaxelMT.Settings(api), player));
+        network.SetMessageHandler<MiningSettingsRequest>((player, _) => network.SendPacket(ItemPaxel.Settings(api), player));
     }
 
     public override void StartClientSide(ICoreClientAPI api)
     {
         client = api;
         // Retain the local preview preference; gameplay limits always come from the server.
-        bool localPreview = ItemPaxelMT.Settings(api).HighlightEnabled;
+        bool localPreview = ItemPaxel.Settings(api).HighlightEnabled;
         channel = api.Network.RegisterChannel(Channel)
             .RegisterMessageType<MiningSettingsRequest>().RegisterMessageType<MiningModeConfig>()
             .SetMessageHandler<MiningModeConfig>(settings =>
@@ -55,8 +55,8 @@ public sealed class MiningModeSystem : ModSystem
         var player = client.World.Player;
         ItemSlot? slot = player?.InventoryManager.ActiveHotbarSlot;
         BlockSelection? selection = player?.CurrentBlockSelection;
-        var settings = ItemPaxelMT.Settings(client);
-        if (player == null || slot?.Itemstack?.Collectible is not ItemPaxelMT paxel || selection?.Position == null || !settings.Enabled || !settings.HighlightEnabled)
+        var settings = ItemPaxel.Settings(client);
+        if (player == null || slot?.Itemstack?.Collectible is not ItemPaxel paxel || selection?.Position == null || !settings.Enabled || !settings.HighlightEnabled)
         { Clear(); return; }
         int mode = paxel.EffectiveMiningMode(slot, player);
         if (mode == 0) { Clear(); return; }

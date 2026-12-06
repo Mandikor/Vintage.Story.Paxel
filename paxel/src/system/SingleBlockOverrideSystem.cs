@@ -42,8 +42,8 @@ public sealed class SingleBlockOverrideSystem : ModSystem
         api.Network.RegisterChannel(Channel).RegisterMessageType<SingleBlockOverridePacket>()
             .SetMessageHandler<SingleBlockOverridePacket>((player, packet) =>
             {
-                if (packet.Held && player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is ItemPaxelMT
-                    && ItemPaxelMT.Settings(api).Enabled)
+                if (packet.Held && player.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is ItemPaxel
+                    && ItemPaxel.Settings(api).Enabled)
                     heldUntil[player.PlayerUID] = api.World.ElapsedMilliseconds + 1500;
                 else heldUntil.Remove(player.PlayerUID);
             });
@@ -65,8 +65,8 @@ public sealed class SingleBlockOverrideSystem : ModSystem
     {
         if (client == null) return false;
         var player = client.World.Player;
-        bool held = player?.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is ItemPaxelMT
-            && ItemPaxelMT.Settings(client).Enabled && !client.IsGamePaused
+        bool held = player?.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is ItemPaxel
+            && ItemPaxel.Settings(client).Enabled && !client.IsGamePaused
             && !client.Gui.OpenedGuis.Any(dialog => dialog.CaptureAllInputs())
             && MappingHeld(client.Input);
         long now = client.World.ElapsedMilliseconds;

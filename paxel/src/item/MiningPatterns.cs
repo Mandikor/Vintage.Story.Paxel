@@ -74,7 +74,7 @@ public static class MiningPatterns
         if (budget == 0) return result;
         if (mode != 5)
         {
-            EnumTool tool = ItemPaxelMT.ToolForMaterial(root.GetBlockMaterial(world.BlockAccessor, start));
+            EnumTool tool = ItemPaxel.ToolForMaterial(root.GetBlockMaterial(world.BlockAccessor, start));
             foreach (Vec3i offset in Offsets(mode, selection.Face ?? BlockFacing.NORTH, player.Entity.Pos.Yaw))
             {
                 if (result.Count >= budget) break;
@@ -83,7 +83,7 @@ public static class MiningPatterns
                 Block block = world.BlockAccessor.GetBlock(pos);
                 if (offset.X != 0 || offset.Y != 0 || offset.Z != 0)
                 {
-                    if (IsNaturalTrunk(block) || block.EntityClass != null || ItemPaxelMT.ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, pos)) != tool) continue;
+                    if (IsNaturalTrunk(block) || block.EntityClass != null || ItemPaxel.ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, pos)) != tool) continue;
                 }
                 if (CanBreak(world, player, slot, pos, block)) result.Add(pos);
             }

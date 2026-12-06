@@ -11,7 +11,7 @@ using paxel.src.config;
 
 namespace paxel.src.item;
 
-public partial class ItemPaxelMT
+public partial class ItemPaxel
 {
     private SkillItem[]? miningModes;
     private const string ModeKey = "paxelMiningMode";

@@ -104,7 +104,7 @@ namespace paxel.src.system
         {
             base.Start(api);
 
-            api.RegisterItemClass("ItemPaxelMT", typeof(ItemPaxelMT));
+            api.RegisterItemClass("ItemPaxel", typeof(ItemPaxel));
             api.RegisterBlockClass("PaxelToolMold", typeof(BlockPaxelToolMold));
             //api.RegisterItemClass("ItemSchematicPaxel", typeof(ItemSchematicPaxel));
 

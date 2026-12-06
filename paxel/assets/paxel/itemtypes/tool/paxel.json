@@ -3,7 +3,7 @@
 
   "tags": ["tool", "tool-paxel"],
 
-  "class": "ItemPaxelMT",
+  "class": "ItemPaxel",
 
   "tool": "pickaxe",
 
