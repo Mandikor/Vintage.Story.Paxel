@@ -2,7 +2,9 @@
 
 All notable changes to this mod.
 
-## Unreleased
+## 2.0.0
+
+- Relaunched Paxel with support limited to vanilla Vintage Story tools and materials for now.
 
 - Removed the mold frame block, recipe, shape, renderers, handbook container hook, frame translations, and frame-only xSkills casting bridge after extraction into the standalone Mold Frame mod. Paxel molds, casting recipes, reuse settings, and mining compatibility remain in Paxel.
 
