@@ -1,0 +1,18 @@
+[
+  {
+    "op": "replace",
+    "file": "paxel:blocktypes/clay/fired/toolmold-fired.json",
+    "path": "/attributesByType/toolmold-*-fired-*/breaksWhenFilled",
+    "value": false,
+    "condition": { "when": "Paxel.Mold.SingleUse", "isValue": "false" },
+    "side": "server"
+  },
+  {
+    "op": "replace",
+    "file": "paxel:blocktypes/clay/fired/toolmold-fired.json",
+    "path": "/attributes/handbook/extraSections/0/textByType",
+    "value": { "*": "paxel:paxelmold-reusable-config-handbook-text" },
+    "condition": { "when": "Paxel.Mold.SingleUse", "isValue": "false" },
+    "side": "server"
+  }
+]

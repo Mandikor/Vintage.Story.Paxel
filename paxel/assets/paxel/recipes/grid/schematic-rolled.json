@@ -1,0 +1,24 @@
+[
+  {
+    "enabled": true,
+		"name": "schematicroll",
+		"ingredientPattern": "S",
+		"ingredients": {
+			"S": { "type": "item", "code": "paxel:schematic-paxel" }
+		},
+		"width": 1,
+		"height": 1,
+		"output": { "type": "item", "code": "paxel:rolled-schematic-paxel" }
+	},
+	{
+    "enabled": true,
+		"name": "schematicunroll-vanilla",
+		"ingredientPattern": "S",
+		"ingredients": {
+			"S": { "type": "item", "code": "paxel:rolled-schematic-paxel" }
+		},
+		"width": 1,
+		"height": 1,
+		"output": { "type": "item", "code": "paxel:schematic-paxel" }
+	}
+]

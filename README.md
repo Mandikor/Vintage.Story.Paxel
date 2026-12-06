@@ -1,14 +1,14 @@
-# Paxel Vanilla
+# Paxel
 
 A Vintage Story multitool combining a pickaxe, axe, and shovel. The tool type and mining animation change automatically to match the targeted block material.
 
 ## Paxel molds
 
-Paxel molds, their casting recipes, clay colors, and the `MoldSingleUse` setting remain part of this mod. The mold frame is now provided by the separate **Mold Frame** mod; Paxel Vanilla no longer registers a frame block, recipe, renderer, or frame-specific casting adapter. The standalone molds continue to use native game and xSkills casting behavior. The single-player smoke test after removing the frame implementation was confirmed successful.
+Paxel molds, their casting recipes, clay colors, and the `MoldSingleUse` setting remain part of this mod. The mold frame is now provided by the separate **Mold Frame** mod; Paxel no longer registers a frame block, recipe, renderer, or frame-specific casting adapter. The standalone molds continue to use native game and xSkills casting behavior. The single-player smoke test after removing the frame implementation was confirmed successful.
 
 ## Mining modes and preview
 
-Hold **V** to temporarily mine a single block and hide extra pattern highlights; release it to resume the selected pattern. Change **paxelvanilla: Temporary single-block mining (hold)** in the game Controls settings to rebind or unassign the key. The saved mode, F-menu selection, and inventory tooltip remain unchanged. Natural trunks retain normal tree felling. The server tracks the override per player, and normal XP, durability, tool selection, and xSkills rules still apply. Ctrl+V retains the native coordinates action with the default binding. Single-player testing confirmed single-block mining while holding V, rebinding in Controls, the prefixed Controls label, and the guide instructions within the mining modes and preview section. Single-player testing also confirmed restoration of the previously selected mining mode on release, normal tree felling, and correct xSkills XP and bonuses. Single-player testing also confirmed switching from checkerboard to single-block mining while held and restoring checkerboard on release. Multiplayer validation remains pending.
+Hold **V** to temporarily mine a single block and hide extra pattern highlights; release it to resume the selected pattern. Change **paxel: Temporary single-block mining (hold)** in the game Controls settings to rebind or unassign the key. The saved mode, F-menu selection, and inventory tooltip remain unchanged. Natural trunks retain normal tree felling. The server tracks the override per player, and normal XP, durability, tool selection, and xSkills rules still apply. Ctrl+V retains the native coordinates action with the default binding. Single-player testing confirmed single-block mining while holding V, rebinding in Controls, the prefixed Controls label, and the guide instructions within the mining modes and preview section. Single-player testing also confirmed restoration of the previously selected mining mode on release, normal tree felling, and correct xSkills XP and bonuses. Single-player testing also confirmed switching from checkerboard to single-block mining while held and restoring checkerboard on release. Multiplayer validation remains pending.
 
 Press **F** to select a mining pattern for each Paxel. Available modes depend on its material:
 
@@ -73,7 +73,7 @@ Automated checks are maintained in the local development workspace and are not i
 
 ## Translations
 
-`paxelvanilla/assets/paxelvanilla/lang/en.json` is the English reference. All 34 language files contain the same 82 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
+`paxel/assets/paxel/lang/en.json` is the English reference. All 34 language files contain the same 82 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
 
 The Paxel Guide is a standalone page in the handbook guide category. It explains tool selection, material restrictions, mining patterns, preview and durability limits, tree felling, ore veins, crafting, and casting. It links to concrete Paxel, head, raw mold, single-use mold, and reusable mold entries. Those entries provide short descriptions and a link back to the guide.
 
@@ -97,7 +97,7 @@ Related tool ingredients share the name `material`, allowing the game to generat
 
 ## Configuration
 
-`Paxel_Vanilla_Config.json` has its own `ConfigVersion`, independent of the mod version. Files without a version number are treated as version 0.
+`Paxel_Config.json` has its own `ConfigVersion`, independent of the mod version. Files without a version number are treated as version 0.
 
 Schema version 3 adds the top-level option `"MoldSingleUse": true`. With the default `true`, ordinary Paxel molds are consumed when releasing a completed cast. Set it to `false` to make all Paxel molds reusable. Fire clay molds are always retained when collecting a head, regardless of this setting. Rain cooling and possible thermal-shock breakage remain unchanged for every mold type.
 
@@ -109,6 +109,6 @@ When changing the configuration schema, increment `ConfigClient.CurrentConfigVer
 
 ## Repository contents
 
-This repository contains the mod assets and source code under `paxelvanilla/`, its icon and metadata, and `LICENSE.txt`, `README.md`, `TODO.md`, and `CHANGELOG.md`.
+This repository contains the mod assets and source code under `paxel/`, its icon and metadata, and `LICENSE.txt`, `README.md`, `TODO.md`, and `CHANGELOG.md`.
 
 Build projects, scripts, editor settings, automated tests, and development tooling are maintained locally and are intentionally excluded from this repository.

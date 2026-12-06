@@ -1,0 +1,29 @@
+{
+  "enabled": true,
+	"ingredient": { "type": "item", "code": "game:ingot-*", "name": "metal", "allowedVariants": ["copper", "tinbronze", "bismuthbronze", "blackbronze", "silver", "gold", "iron", "meteoriciron", "steel"], "skipVariants": [] },
+	"name": "Smithed Paxelhead",
+	"pattern": [
+		[
+			"____##__#",
+			"#########",
+			"__#######",
+			"__#######",
+			"__#######",
+			"__#######",
+			"___######",
+			"____###_#"
+		],
+		[
+			"____##__#",
+			"#########",
+			"__#######",
+			"__#######",
+			"__#######",
+			"__#######",
+			"___######",
+			"____###_#"
+		]
+	],
+	"code": "paxel:paxelhead-{metal}",
+	"output": { "type": "item", "code": "paxel:paxelhead-{metal}", "quantity": 1  }
+}

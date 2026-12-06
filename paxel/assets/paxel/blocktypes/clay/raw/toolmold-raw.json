@@ -1,0 +1,187 @@
+{
+  "code": "toolmold",
+
+  "class": "Block",
+
+  "behaviors": [
+      { "name": "GroundStorable", "properties": { "layout": "SingleCenter" } },
+      { "name": "Unplaceable" }, // The ground storable obsoletes this being a block. Should be an item, but is kept a block for backwards compatibility
+      { "name": "RightClickPickup" }
+  ],
+
+  "variantgroups": [
+      { "code": "color", "states": ["blue", "red", "fire"] },
+      { "code": "materialtype", "states": [ "raw" ] },
+		  { "code": "tooltype", "states": [ "paxel" ] }
+  ],
+
+  "shape": { "base": "paxel:block/clay/mold/{tooltype}head", "rotateY": 0 },
+
+  "textures": {
+    "all": { "base": "game:block/clay/{color}clay" }
+  },
+
+	"attributes": {
+
+    "reinforcable": true,
+
+		"forgable": true,
+
+		"inForgeTransform": {
+			"translation": { "x": 0, "y": 0.08, "z": 0 },
+			"rotation": { "x": 10, "y": 0, "z": 0 },
+			"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+			"scale": 0.6
+		},
+
+		"onTongTransformByType": {
+			"*": {
+				"translation": { "x": -1.72, "y": -0.45, "z": -1 },
+				"rotation": { "x": 2, "y": 2, "z": -19 },
+				"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+				"scale": 0.5
+			}
+		},
+
+		"onMetalTongTransformByType": {
+			"*": {
+				"translation": { "x": -2.29, "y": -0.31, "z": -1.15 },
+				"rotation": { "x": -4, "y": 2, "z": -2 },
+				"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+  			"scale": 0.5
+			}
+		},
+
+		"shelvable": "SingleCenter",
+
+		"onshelfTransform": {
+			"translation": { "x": 0, "y": 0, "z": 0.11 },
+			"rotation": { "x": 0, "y": 0, "z": 0 },
+			"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+			"scale": 1
+		},
+
+		"handbook": {
+			"groupBy": ["paxel:toolmold-*-{materialtype}-{tooltype}"],
+      "extraSections": [
+        { "title": "paxel:paxelmold-handbook-title", "text": "paxel:paxelmold-raw-handbook-text" }
+      ]
+		}
+	
+	},
+
+  "attributesByType": {
+		"toolmold-red-raw-*":{
+			"beehivekiln":{
+				"0": { "type": "block", "code": "paxel:toolmold-tan-fired-{tooltype}" },
+				"1": { "type": "block", "code": "paxel:toolmold-orange-fired-{tooltype}" },
+				"2": { "type": "block", "code": "paxel:toolmold-red-fired-{tooltype}" },
+				"3": { "type": "block", "code": "paxel:toolmold-brown-fired-{tooltype}" }
+			}
+		},
+		"toolmold-blue-raw-*":{
+			"beehivekiln":{
+				"0": { "type": "block", "code": "paxel:toolmold-cream-fired-{tooltype}"},
+				"1": { "type": "block", "code": "paxel:toolmold-gray-fired-{tooltype}"},
+				"2": { "type": "block", "code": "paxel:toolmold-black-fired-{tooltype}"},
+				"3": { "type": "block", "code": "paxel:toolmold-black-fired-{tooltype}"}
+			}
+		},
+		"toolmold-fire-raw-*":{
+			"beehivekiln":{
+				"0": { "type": "block", "code": "paxel:toolmold-fire-fired-{tooltype}"},
+				"1": { "type": "block", "code": "paxel:toolmold-fire-fired-{tooltype}"},
+				"2": { "type": "block", "code": "paxel:toolmold-fire-fired-{tooltype}"},
+				"3": { "type": "block", "code": "paxel:toolmold-fire-fired-{tooltype}"}
+			}
+		}
+  },
+
+  "combustiblePropsByType": {
+    "toolmold-fire-raw-*": {
+      "meltingPoint": 650,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "fire",
+      "smeltedStack": {
+        "type": "block",
+        "code": "paxel:toolmold-fire-fired-{tooltype}"
+      },
+      "requiresContainer": false
+    },
+    "toolmold-blue-raw-*": {
+      "meltingPoint": 650,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "fire",
+      "smeltedStack": {
+        "type": "block",
+        "code": "paxel:toolmold-blue-fired-{tooltype}"
+      },
+      "requiresContainer": false
+    },
+    "toolmold-red-raw-*": {
+      "meltingPoint": 650,
+      "meltingDuration": 45,
+      "smeltedRatio": 1,
+      "smeltingType": "fire",
+      "smeltedStack": {
+        "type": "block",
+        "code": "paxel:toolmold-earthyorange-fired-{tooltype}"
+      },
+      "requiresContainer": false
+    }
+  },
+
+  "blockmaterial": "Ceramic",
+
+  "creativeinventory": { "general": [ "*" ], "construction": [ "*" ], "paxel": [ "*" ] },
+
+  "replaceable": 700,
+
+  "resistance": 1.5,
+
+  "maxStackSize": 4,
+
+  "lightAbsorption": 0,
+
+  "sounds": {
+    "walk": "game:walk/stone1",
+    "break": "game:block/ceramicplace",
+    "hit": "game:block/ceramichit",
+    "place": "game:block/ceramicplace"
+  },
+
+  "collisionbox": { "x1": 0.0625, "y1": 0, "z1": 0.0625, "x2": 0.9375, "y2": 0.1875, "z2": 0.9375 },
+
+  "selectionbox": { "x1": 0.0625, "y1": 0, "z1": 0.0625, "x2": 0.9375, "y2": 0.1875, "z2": 0.9375 },
+
+  "sideopaque": { "all": false },
+
+  "sidesolid": { "all": false },
+
+	"heldTpIdleAnimation": "holdbothhandslarge",
+
+	"heldTpUseAnimation": "twohandplaceblock",
+
+	"guiTransform": {
+		"translation": { "x": 0, "y": 3, "z": 0 },
+		"rotation": { "x": -35, "y": 135, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.0625, "z": 0.5 },
+		"scale": 1.3
+	},
+
+  "tpHandTransform": {
+    "translation": { "x": -1, "y": 0.2, "z": -0.9 },
+    "rotation": { "x": -87, "y": 9, "z": 4 },
+    "origin": { "x": 0.5, "y": 0.125, "z": 0.5 },
+    "scale": 0.5
+  },
+
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 2.2
+  }
+}

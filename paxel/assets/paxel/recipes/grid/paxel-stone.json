@@ -1,0 +1,446 @@
+[
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,R_O",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:hoe-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "A": {
+        "type": "item",
+        "code": "game:axe-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "S": {
+        "type": "item",
+        "code": "game:shovel-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "R": {
+        "type": "item",
+        "code": "game:resin",
+        "quantity": 2
+      },
+      "O": {
+        "type": "item",
+        "code": "game:rope",
+        "quantity": 2
+      }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 1,
+    "shapeless": false,
+    "output": {
+      "type": "item",
+      "code": "paxel:paxel-{material}",
+      "quantity": 1
+    }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RTO",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:hoehead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "A": {
+        "type": "item",
+        "code": "game:axehead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "S": {
+        "type": "item",
+        "code": "game:shovelhead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "R": {
+        "type": "item",
+        "code": "game:resin",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "game:stick",
+        "quantity": 3
+      },
+      "O": {
+        "type": "item",
+        "code": "game:rope",
+        "quantity": 2
+      }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 2,
+    "shapeless": false,
+    "output": {
+      "type": "item",
+      "code": "paxel:paxel-{material}",
+      "quantity": 1
+    }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "_P_,_SO",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "paxel:paxelhead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "S": {
+        "type": "item",
+        "code": "game:stick",
+        "quantity": 3
+      },
+      "O": {
+        "type": "item",
+        "code": "game:rope",
+        "quantity": 2
+      }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 3,
+    "shapeless": false,
+    "output": {
+      "type": "item",
+      "code": "paxel:paxel-{material}",
+      "quantity": 1
+    }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RTO",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:hoe-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "A": {
+        "type": "item",
+        "code": "game:axe-bone-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "S": {
+        "type": "item",
+        "code": "game:shovel-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "R": {
+        "type": "item",
+        "code": "game:resin",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "game:bone",
+        "quantity": 2,
+        "returnedStack": {
+          "type": "item",
+          "code": "game:stick",
+          "quantity": 2
+        }
+      },
+      "O": {
+        "type": "item",
+        "code": "game:rope",
+        "quantity": 2
+      }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 1,
+    "shapeless": false,
+    "output": {
+      "type": "item",
+      "code": "paxel:paxel-bone-{material}",
+      "quantity": 1
+    }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "ASP,RTO",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:hoehead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "A": {
+        "type": "item",
+        "code": "game:axehead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "S": {
+        "type": "item",
+        "code": "game:shovelhead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "R": {
+        "type": "item",
+        "code": "game:resin",
+        "quantity": 2
+      },
+      "T": {
+        "type": "item",
+        "code": "game:bone",
+        "quantity": 3
+      },
+      "O": {
+        "type": "item",
+        "code": "game:rope",
+        "quantity": 2
+      }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 2,
+    "shapeless": false,
+    "output": {
+      "type": "item",
+      "code": "paxel:paxel-bone-{material}",
+      "quantity": 1
+    }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "_P_,_SO",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "paxel:paxelhead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "S": {
+        "type": "item",
+        "code": "game:bone",
+        "quantity": 3
+      },
+      "O": {
+        "type": "item",
+        "code": "game:rope",
+        "quantity": 2
+      }
+    },
+    "width": 3,
+    "height": 2,
+    "recipeGroup": 3,
+    "shapeless": false,
+    "output": {
+      "type": "item",
+      "code": "paxel:paxel-bone-{material}",
+      "quantity": 1
+    }
+  },
+  {
+    "enabled": true,
+    "ingredientPattern": "AS,RP",
+    "ingredients": {
+      "P": {
+        "type": "item",
+        "code": "game:hoehead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "A": {
+        "type": "item",
+        "code": "game:axehead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "S": {
+        "type": "item",
+        "code": "game:shovelhead-*",
+        "name": "material",
+        "allowedVariants": [
+          "andesite",
+          "basalt",
+          "chert",
+          "flint",
+          "granite",
+          "obsidian",
+          "peridotite"
+        ],
+        "skipVariants": []
+      },
+      "R": {
+        "type": "item",
+        "code": "game:resin",
+        "quantity": 2
+      }
+    },
+    "width": 2,
+    "height": 2,
+    "shapeless": false,
+    "output": {
+      "type": "item",
+      "code": "paxel:paxelhead-{material}",
+      "quantity": 1
+    }
+  }
+]

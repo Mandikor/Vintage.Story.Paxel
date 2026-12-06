@@ -4,7 +4,7 @@ All notable changes to this mod.
 
 ## Unreleased
 
-- Removed the mold frame block, recipe, shape, renderers, handbook container hook, frame translations, and frame-only xSkills casting bridge after extraction into the standalone Mold Frame mod. Paxel molds, casting recipes, reuse settings, and mining compatibility remain in Paxel Vanilla.
+- Removed the mold frame block, recipe, shape, renderers, handbook container hook, frame translations, and frame-only xSkills casting bridge after extraction into the standalone Mold Frame mod. Paxel molds, casting recipes, reuse settings, and mining compatibility remain in Paxel.
 
 - Added a configurable held-key override for temporary single-block mining (default V), with matching preview, per-player server synchronization, localized interaction hints, and guide instructions in all 34 languages. Releasing the key restores the selected pattern without changing saved item modes. Natural tree felling and existing xSkills integration are preserved.
 

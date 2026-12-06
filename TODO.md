@@ -1,6 +1,6 @@
-# Paxel Vanilla TODO
+# Paxel TODO
 
-The mold frame has been extracted into the standalone Mold Frame mod. Frame development and frame-specific validation are tracked in that project. Paxel Vanilla retains its tools, heads, molds, recipes, configuration, mining modes, and mining compatibility.
+The mold frame has been extracted into the standalone Mold Frame mod. Frame development and frame-specific validation are tracked in that project. Paxel retains its tools, heads, molds, recipes, configuration, mining modes, and mining compatibility.
 
 ## Completed Paxel features
 
