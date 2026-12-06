@@ -6,6 +6,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 
 - [x] Provide automatic pickaxe, axe, and shovel selection with first- and third-person mining animations.
 - [x] Provide material-restricted mining modes, matching previews, neighbor updates, natural tree felling, and server-controlled limits.
+- [x] Confirm in-game that all eligible targets display the block-breaking crack overlay during pattern mining.
 - [x] Show each Paxel's selected mining mode in its tooltip; disabled modes suppress the F-key dialog without losing the saved selection.
 - [x] Provide configurable temporary single-block mining, default V, with restoration of the saved pattern on release and localized controls/guide instructions.
 - [x] Confirm temporary single-block mining, rebinding, checkerboard restoration, normal tree felling, and xSkills XP and bonuses in single-player gameplay.
