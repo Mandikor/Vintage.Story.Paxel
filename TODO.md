@@ -29,7 +29,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Remove frame language keys, guide sections, and links in all 34 locales.
 - [x] Remove frame-only local tests and retain standalone Paxel mold/configuration checks. The reduced suite passes 399 automated checks after extraction.
 - [x] Complete a single-player smoke test after removing the frame implementation. The post-extraction gameplay test was confirmed successful.
-- [ ] Verify optional use of Paxel molds with the separate Mold Frame mod after removal.
+- [x] Verify in-game that Paxel molds can be inserted into and removed from the separate Mold Frame, filled, and used to cast Paxel heads. With the default settings, fire clay molds remain reusable and other molds break when the cast head is collected. Empty and filled molds above the consumed mold slide down.
 
 ## Multiplayer validation
 
