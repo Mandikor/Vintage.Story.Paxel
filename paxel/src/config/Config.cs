@@ -2,6 +2,7 @@
 
 namespace paxel.src.config
 {
+    /// <summary>Stores the versioned Paxel settings for crafting, loot, traders, and mining.</summary>
     public class ConfigClient
     {
         // Increment whenever the configuration schema changes. Unversioned files load as version 0.
@@ -46,8 +47,10 @@ namespace paxel.src.config
             { "treasurehunter", true }
         };
 
+        /// <summary>Creates a configuration with the default settings.</summary>
         public ConfigClient() { }
 
+        /// <summary>Copies existing settings into the current schema while filling missing values with defaults.</summary>
         public ConfigClient(ConfigClient previousConfig)
         {
             ConfigVersion = CurrentConfigVersion;
@@ -59,6 +62,7 @@ namespace paxel.src.config
         }
 
         // Takes over all values that exist in the previous config; missing keys keep their default value.
+        /// <summary>Copies saved toggle values into the default dictionary.</summary>
         private static void Merge(Dictionary<string, bool> target, Dictionary<string, bool> previous)
         {
             if (previous == null) return;

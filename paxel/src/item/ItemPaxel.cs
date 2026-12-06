@@ -10,6 +10,7 @@ using paxel.src.compat;
 
 namespace paxel.src.item
 {
+    /// <summary>Implements the Paxel multitool, including material-based tool selection and tree felling.</summary>
     public partial class ItemPaxel : Item
     {
         const int LeafGroups = 7;
@@ -40,6 +41,7 @@ namespace paxel.src.item
         ModelTransform axeTpHandTransform;
         ModelTransform shovelTpHandTransform;
 
+        /// <summary>Initializes the shared dust particle settings used during tree felling.</summary>
         static ItemPaxel()
         {
             dustParticles.ParticleModel = EnumParticleModel.Quad;
@@ -55,6 +57,7 @@ namespace paxel.src.item
             dustParticles.WindAffectednes = 0.5f;
         }
 
+        /// <summary>Loads the model transforms for the axe and shovel holding poses.</summary>
         public override void OnLoaded(ICoreAPI api)
         {
             base.OnLoaded(api);
@@ -63,6 +66,7 @@ namespace paxel.src.item
             shovelTpHandTransform = Attributes?["paxelShovelTpHandTransform"]?.AsObject<ModelTransform>()?.EnsureDefaultValues();
         }
 
+        /// <summary>Reads the material of the selected block, falling back to air for a missing selection.</summary>
         private static EnumBlockMaterial GetBlockMaterial(IWorldAccessor world, BlockSelection blockSel)
         {
             if (world?.BlockAccessor == null || blockSel?.Position == null) return EnumBlockMaterial.Air;
@@ -70,6 +74,7 @@ namespace paxel.src.item
             return block?.BlockMaterial ?? EnumBlockMaterial.Air;
         }
 
+        /// <summary>Gets the current block selection from the player who owns the inventory slot.</summary>
         private static BlockSelection GetBlockSelection(ItemSlot slot)
         {
             if (slot?.Inventory is InventoryBasePlayer playerInventory)
@@ -79,11 +84,13 @@ namespace paxel.src.item
             return null;
         }
 
+        /// <summary>Gets the current block selection from a player entity.</summary>
         private static BlockSelection GetBlockSelection(Entity entity)
         {
             return (entity as EntityPlayer)?.BlockSelection;
         }
 
+        /// <summary>Selects the axe, shovel, or pickaxe behavior for a block material.</summary>
         internal static EnumTool ToolForMaterial(EnumBlockMaterial material)
         {
             return material switch
@@ -94,13 +101,14 @@ namespace paxel.src.item
             };
         }
 
+        /// <summary>Checks whether a material belongs to the wood or leaves felling path.</summary>
         private static bool IsTreeMaterial(EnumBlockMaterial material)
         {
             return material == EnumBlockMaterial.Wood || material == EnumBlockMaterial.Leaves;
         }
 
         /// <summary>
-        /// True while the player is actually breaking a block or attacking.
+        /// Checks whether the entity is holding the attack button.
         /// Used so the paxel only changes its pose while it is being used, not merely while a block is looked at.
         /// </summary>
         private static bool IsMining(Entity entity)
@@ -116,6 +124,7 @@ namespace paxel.src.item
             return entity is EntityAgent agent && agent.Controls?.RightMouseDown == true;
         }
 
+        /// <summary>Resolves the tool behavior for a valid selected block.</summary>
         private EnumTool? GetToolForBlockSelection(BlockSelection blockSel)
         {
             if (blockSel?.Position == null || api?.World?.BlockAccessor == null) return null;
@@ -139,12 +148,14 @@ namespace paxel.src.item
             return GetToolForBlockSelection(player.BlockSelection);
         }
 
+        /// <summary>Reports the tool for the selected block or the item's default tool.</summary>
         public override EnumTool? GetTool(ItemSlot slot)
         {
             EnumTool? tool = GetToolForBlockSelection(GetBlockSelection(slot));
             return tool ?? base.GetTool(slot);
         }
 
+        /// <summary>Chooses the third-person hit animation for the selected block material.</summary>
         public override string GetHeldTpHitAnimation(ItemSlot slot, Entity byEntity)
         {
             // The engine queries this before starting the hand action as well as while
@@ -158,6 +169,7 @@ namespace paxel.src.item
             };
         }
 
+        /// <summary>Starts the matching mining animation and stops any incompatible mining animation.</summary>
         private static void EnsureMiningAnimation(EntityPlayer player, EnumTool tool)
         {
             if (player?.AnimManager is not PlayerAnimationManager animations) return;
@@ -186,6 +198,7 @@ namespace paxel.src.item
             animations.StartHeldHitAnim(animation);
         }
 
+        /// <summary>Keeps custom use animations and otherwise chooses an animation based on the selected block.</summary>
         public override string GetHeldTpUseAnimation(ItemSlot activeHotbarSlot, Entity forEntity)
         {
             // Behaviors such as Sharpenable provide their own use animation (e.g. bladegrinding), keep those.
@@ -200,6 +213,7 @@ namespace paxel.src.item
             return baseAnimation;
         }
 
+        /// <summary>Updates the third-person hand transform to match the tool currently in use.</summary>
         public override void OnBeforeRender(ICoreClientAPI capi, ItemStack itemstack, EnumItemRenderTarget target, ref ItemRenderInfo renderinfo)
         {
             base.OnBeforeRender(capi, itemstack, target, ref renderinfo);
@@ -216,6 +230,7 @@ namespace paxel.src.item
             if (transform != null) renderinfo.Transform = transform;
         }
 
+        /// <summary>Applies material-specific animation and accounts for tree resistance during breaking.</summary>
         public override float OnBlockBreaking(IPlayer player, BlockSelection blockSel, ItemSlot itemSlot, float remainingResistance, float dt, int counter)
         {
             using var toolContext = XSkillsCompatibility.ForBlock(itemSlot,
@@ -255,6 +270,7 @@ namespace paxel.src.item
             return base.OnBlockBreaking(player, blockSel, itemSlot, remainingResistance, dt / treeResistance, counter);
         }
 
+        /// <summary>Dispatches normal block breaking, pattern mining, or tree felling for the completed action.</summary>
         public override bool OnBlockBrokenWith(IWorldAccessor world, Entity byEntity, ItemSlot itemslot, BlockSelection blockSel, float dropQuantityMultiplier = 1)
         {
             if (EffectiveMiningMode(itemslot, (byEntity as EntityPlayer)?.Player) != 0 && !MiningPatterns.IsNaturalTrunk(world.BlockAccessor.GetBlock(blockSel.Position)))
@@ -348,14 +364,14 @@ namespace paxel.src.item
 
 
         /// <summary>
-        /// Resistance is based on 1 for leaves, 2 for branchy leaves, and 4-8 for logs depending on woodTier.
+        /// Collects connected tree blocks for felling and calculates their combined cutting resistance.
         /// WoodTier is 3 for softwoods (Janka hardness up to about 1000), 4 for temperate hardwoods (Janka hardness 1000-2000), 5 for tropical hardwoods (Janka hardness 2000-3000), and 6 for ebony (Janka hardness over 3000)
         /// </summary>
-        /// <param name="world"></param>
-        /// <param name="startPos"></param>
-        /// <param name="resistance"></param>
-        /// <param name="woodTier"></param>
-        /// <returns></returns>
+        /// <param name="world">The world containing the tree.</param>
+        /// <param name="startPos">The log where the felling search starts.</param>
+        /// <param name="resistance">The total resistance contributed by leaves, branches, and logs.</param>
+        /// <param name="woodTier">The cutting tier of the starting log.</param>
+        /// <returns>The tree blocks in felling order.</returns>
         public static Stack<BlockPos> FindTree(IWorldAccessor world, BlockPos startPos, out int resistance, out int woodTier)
         {
             Queue<Vec4i> queue = new();
@@ -438,6 +454,7 @@ namespace paxel.src.item
             return foundPositions;
         }
 
+        /// <summary>Examines adjacent tree blocks and queues eligible logs and leaves for the felling search.</summary>
         private static void OnTreeBlock(Vec4i pos, IBlockAccessor blockAccessor, HashSet<BlockPos> checkedPositions, BlockPos startPos, bool chopSpreadVertical, string treeFellingGroupCode, Queue<Vec4i> queue, Queue<Vec4i> leafqueue, int[] adjacentLeaves)
         {
             Queue<Vec4i> outqueue;

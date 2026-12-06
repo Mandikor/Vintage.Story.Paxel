@@ -11,16 +11,19 @@ using paxel.src.config;
 
 namespace paxel.src.item;
 
+/// <summary>Implements mining mode selection, inventory hints, and pattern breaking for the Paxel.</summary>
 public partial class ItemPaxel
 {
     private SkillItem[]? miningModes;
     private const string ModeKey = "paxelMiningMode";
     public static readonly string[] ModeNames = { "single", "column2", "column3", "area3", "checker", "vein" };
 
+    /// <summary>Returns the active mining settings or defaults when none are cached.</summary>
     public static MiningModeConfig Settings(ICoreAPI api) =>
         api.ObjectCache.TryGetValue("paxel:mining-settings", out object? value) && value is MiningModeConfig settings
             ? settings : new MiningModeConfig();
 
+    /// <summary>Returns the number of mining modes available for the given tool material.</summary>
     public static int AllowedModeCount(string? material) => material switch
     {
         "iron" or "meteoriciron" or "steel" => 6,
@@ -28,19 +31,24 @@ public partial class ItemPaxel
         _ => 3
     };
 
+    /// <summary>Falls back to single-block mining when a mode is unavailable for the material.</summary>
     public static int RestrictMode(string? material, int mode) =>
         mode >= 0 && mode < AllowedModeCount(material) ? mode : 0;
 
     private string? PaxelMaterial => Variant?["material"] ?? Code?.Path.Replace("paxel-", "");
 
+    /// <summary>Returns the saved mode after applying the feature toggle and material limits.</summary>
     public int MiningMode(ItemSlot slot) => Settings(api).Enabled
         ? RestrictMode(PaxelMaterial, slot?.Itemstack?.Attributes.GetInt(ModeKey) ?? 0) : 0;
 
+    /// <summary>Applies the temporary single-block override to the saved mode.</summary>
     public int EffectiveMiningMode(ItemSlot slot, IPlayer? player) =>
         api.ModLoader.GetModSystem<paxel.src.system.SingleBlockOverrideSystem>()?.Held(player) == true ? 0 : MiningMode(slot);
 
+    /// <summary>Returns the saved mode for the game's tool mode interface.</summary>
     public override int GetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSelection) => MiningMode(slot);
 
+    /// <summary>Appends the localized mining mode name to the item tooltip.</summary>
     public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
     {
         base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
@@ -49,6 +57,7 @@ public partial class ItemPaxel
         dsc.AppendLine(Lang.Get("paxel:tooltip-miningmode", modeName));
     }
 
+    /// <summary>Validates and saves the selected mode on the item stack, then marks the slot dirty.</summary>
     public override void SetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSelection, int toolMode)
     {
         if (slot?.Itemstack?.Collectible != this) return;
@@ -56,6 +65,7 @@ public partial class ItemPaxel
         slot.MarkDirty();
     }
 
+    /// <summary>Builds and caches the localized mode choices and their icons when modes are enabled.</summary>
     public override SkillItem[]? GetToolModes(ItemSlot slot, IClientPlayer forPlayer, BlockSelection blockSel)
     {
         // The native F-key dialog treats null as unavailable; an empty array still opens it.
@@ -73,6 +83,7 @@ public partial class ItemPaxel
         return miningModes;
     }
 
+    /// <summary>Disposes cached mode icons and delegates the remaining cleanup to the base item.</summary>
     public override void OnUnloaded(ICoreAPI api)
     {
         if (miningModes != null) foreach (SkillItem mode in miningModes) mode.Dispose();
@@ -80,6 +91,7 @@ public partial class ItemPaxel
         base.OnUnloaded(api);
     }
 
+    /// <summary>Adds hints for selecting a mode and holding the single-block override key.</summary>
     public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot)
     {
         WorldInteraction[] help = base.GetHeldInteractionHelp(inSlot);
@@ -89,6 +101,7 @@ public partial class ItemPaxel
             : help;
     }
 
+    /// <summary>Breaks eligible targets through the standard item hook on the server and updates their neighbors.</summary>
     private bool BreakPattern(IWorldAccessor world, Entity entity, ItemSlot slot, BlockSelection selection, float drops)
     {
         if (world.Side != EnumAppSide.Server) return true;

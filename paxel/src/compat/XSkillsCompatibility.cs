@@ -13,6 +13,7 @@ using Vintagestory.API.Server;
 namespace paxel.src.compat
 {
     // Optional bridge: no compile-time dependency on either xSkills or xLib.
+    /// <summary>Integrates Paxel mining with optional xSkills and xLib Fork tool effects.</summary>
     internal static class XSkillsCompatibility
     {
         private const string HarmonyId = "paxel.compat.xskills";
@@ -27,6 +28,7 @@ namespace paxel.src.compat
         [ThreadStatic]
         private static ToolContext? current;
 
+        /// <summary>Installs the compatibility patches for the first caller and shares them with subsequent callers.</summary>
         public static bool Acquire(ICoreAPI api)
         {
             if (!api.ModLoader.IsModEnabled("xlibfork") && !api.ModLoader.IsModEnabled("xskillsfork")) return false;
@@ -58,6 +60,7 @@ namespace paxel.src.compat
             }
         }
 
+        /// <summary>Releases a caller's patch reference and removes the patches when the last caller exits.</summary>
         public static void Release()
         {
             lock (Gate)
@@ -71,6 +74,7 @@ namespace paxel.src.compat
             }
         }
 
+        /// <summary>Resolves a compatibility type by name from the assemblies already loaded.</summary>
         private static Type? FindType(string name)
         {
             // GetType(name) avoids enumerating unrelated types with optional dependencies.
@@ -82,6 +86,7 @@ namespace paxel.src.compat
             return null;
         }
 
+        /// <summary>Patches tool lookups, block-breaking context, and native pattern selection where supported.</summary>
         private static void Install(Harmony patcher, ILogger logger)
         {
             int patched = 0;
@@ -129,6 +134,7 @@ namespace paxel.src.compat
                 patched, treeDurability != null ? "active" : "pending or unavailable");
         }
 
+        /// <summary>Finds the xSkills tree durability hook after its patch becomes active.</summary>
         private static void BindTreeDurability()
         {
             Type? collectiblePatch = FindType("XSkills.CollectibleObjectPatch");
@@ -142,6 +148,7 @@ namespace paxel.src.compat
             }
         }
 
+        /// <summary>Rewrites tool field reads to use the contextual tool resolver, including reads by address.</summary>
         private static IEnumerable<CodeInstruction> ReplaceToolReads(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
         {
             LocalBuilder? tool = null;
@@ -170,6 +177,7 @@ namespace paxel.src.compat
             if (replaced == 0) throw new InvalidOperationException("No supported Tool field reads found.");
         }
 
+        /// <summary>Returns the scoped tool type when it applies to the collectible being queried.</summary>
         private static EnumTool? ReadTool(CollectibleObject collectible)
         {
             return current != null && ReferenceEquals(current.Collectible, collectible)
@@ -177,6 +185,7 @@ namespace paxel.src.compat
                 : collectible.Tool;
         }
 
+        /// <summary>Suppresses xSkills pattern selection for Paxels to avoid duplicate area mining.</summary>
         private static bool AllowNativePattern(ItemSlot slot, ref SkillItem? __result)
         {
             if (slot?.Itemstack?.Collectible is not ItemPaxel) return true;
@@ -184,6 +193,7 @@ namespace paxel.src.compat
             return false;
         }
 
+        /// <summary>Creates a scoped tool context for an eligible Paxel and target block.</summary>
         public static ToolContext? ForBlock(ItemSlot? slot, Block? block, IWorldAccessor? world, BlockPos? pos)
         {
             if (!enabled || slot?.Itemstack?.Collectible is not ItemPaxel paxel || block == null) return null;
@@ -193,18 +203,21 @@ namespace paxel.src.compat
             return new ToolContext(paxel, ItemPaxel.ToolForMaterial(material));
         }
 
+        /// <summary>Sets up the contextual tool selection before the game's block-breaking hooks run.</summary>
         private static void BeforeBlockBreaking(Block __instance, IPlayer player, BlockSelection blockSel, ItemSlot itemslot,
             out ToolContext? __state)
         {
             __state = ForBlock(itemslot, __instance, player?.Entity?.World, blockSel?.Position);
         }
 
+        /// <summary>Restores the previous tool context and preserves any exception from the original call.</summary>
         private static Exception? AfterBlockBreaking(Exception? __exception, ToolContext? __state)
         {
             __state?.Dispose();
             return __exception;
         }
 
+        /// <summary>Applies the xSkills durability hook to the original Paxel stack after tree damage.</summary>
         public static void AfterTreeDamage(CollectibleObject collectible, Block block, IWorldAccessor world,
             Entity byEntity, ItemSlot slot, ItemStack damagedStack)
         {
@@ -216,6 +229,7 @@ namespace paxel.src.compat
             treeDurability?.Invoke(collectible, block, world, byEntity, slot);
         }
 
+        /// <summary>Tracks a temporary tool type for a collectible and supports nested scopes on the same thread.</summary>
         internal sealed class ToolContext : IDisposable
         {
             internal readonly CollectibleObject Collectible;
@@ -223,6 +237,7 @@ namespace paxel.src.compat
             private readonly ToolContext? previous;
             private bool disposed;
 
+            /// <summary>Pushes the requested tool type and remembers the previous thread-local context.</summary>
             internal ToolContext(CollectibleObject collectible, EnumTool tool)
             {
                 Collectible = collectible;
@@ -231,6 +246,7 @@ namespace paxel.src.compat
                 current = this;
             }
 
+            /// <summary>Restores the previous context when this scope is still active.</summary>
             public void Dispose()
             {
                 if (disposed) return;
@@ -240,17 +256,22 @@ namespace paxel.src.compat
         }
     }
 
+    /// <summary>Manages the lifetime of the compatibility bridge on the client and server.</summary>
     public sealed class XSkillsCompatibilitySystem : ModSystem
     {
         private bool acquired;
 
         // xSkills Fork initializes at 0.25; keep Core's early config startup unchanged.
+        /// <summary>Schedules this system after xSkills Fork initialization.</summary>
         public override double ExecuteOrder() => 0.3;
 
+        /// <summary>Acquires a client reference to the shared compatibility bridge.</summary>
         public override void StartClientSide(ICoreClientAPI api) => acquired = XSkillsCompatibility.Acquire(api);
 
+        /// <summary>Acquires a server reference to the shared compatibility bridge.</summary>
         public override void StartServerSide(ICoreServerAPI api) => acquired = XSkillsCompatibility.Acquire(api);
 
+        /// <summary>Releases the bridge reference acquired by this system.</summary>
         public override void Dispose()
         {
             if (acquired)

@@ -5,16 +5,19 @@ using paxel.src.config;
 
 namespace paxel.src.item;
 
+/// <summary>Computes mining targets and validates which blocks a Paxel can break.</summary>
 public static class MiningPatterns
 {
     // Run after the whole pattern so support checks see the final geometry.
     // Keep the item hook for drops/XP/durability; do not break blocks a second time.
+    /// <summary>Notifies neighbors of blocks changed after the complete pattern has been mined.</summary>
     public static void UpdateNeighbours(IBlockAccessor accessor, IEnumerable<BlockPos> changed)
     {
         foreach (BlockPos pos in new HashSet<BlockPos>(changed)) accessor.TriggerNeighbourBlockUpdate(pos);
     }
 
     // Offsets lie in the selected face, never behind it. Yaw selects the row on floors/ceilings.
+    /// <summary>Builds the pattern offsets in the selected face using player yaw where needed.</summary>
     public static List<Vec3i> Offsets(int mode, BlockFacing face, float yaw)
     {
         Vec3i up = new(0, 1, 0), right = new(face.Normali.Z, 0, -face.Normali.X);
@@ -39,16 +42,20 @@ public static class MiningPatterns
         return result;
     }
 
+    /// <summary>Checks whether an offset falls within the inclusive spherical radius.</summary>
     public static bool InsideSphere(int x, int y, int z, int radius) => (long)x * x + (long)y * y + (long)z * z <= (long)radius * radius;
 
+    /// <summary>Identifies natural trunks that should keep the normal tree-felling behavior.</summary>
     public static bool IsNaturalTrunk(Block block) => block.BlockMaterial == EnumBlockMaterial.Wood
         && (block.Variant?["type"] == "grown" || block.Code?.Path.StartsWith("log-grown-", StringComparison.Ordinal) == true
             || (block.Attributes?["treeFellingGroupCode"].AsString() != null
                 && block.Attributes?["treeFellingGroupSpreadIndex"].AsInt() >= 2
                 && block.Code?.Path.Contains("-placed-", StringComparison.Ordinal) != true));
 
+    /// <summary>Gets the ore identity used to group matching blocks in a vein.</summary>
     private static string OreType(Block block) => block is BlockOre ore ? ore.OreName : block.Variant?["ore"] ?? block.Code.ToString();
 
+    /// <summary>Checks the player's access, required tool and tier, and block restrictions.</summary>
     public static bool CanBreak(IWorldAccessor world, IPlayer player, ItemSlot slot, BlockPos pos, Block block)
     {
         if (block.Id == 0 || slot.Itemstack == null || world.BlockAccessor.GetChunkAtBlockPos(pos) == null) return false;
@@ -62,6 +69,7 @@ public static class MiningPatterns
         return tier <= 0 || speeds != null && speeds.ContainsKey(material);
     }
 
+    /// <summary>Collects the targets for the selected mode, including bounded searches for connected ore.</summary>
     public static List<BlockPos> Targets(IWorldAccessor world, IPlayer player, ItemSlot slot, BlockSelection selection, int mode, MiningModeConfig config)
     {
         var result = new List<BlockPos>();

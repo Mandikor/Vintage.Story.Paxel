@@ -9,10 +9,12 @@ using paxel.src.block;
 
 namespace paxel.src.system
 {
+    /// <summary>Loads Paxel settings before asset processing and registers the mod's item and block classes.</summary>
     public class Core : ModSystem
     {
         public static ConfigClient ConfigClient { get; set; }
 
+        /// <summary>Loads the configuration and publishes settings used by asset patches and mining code.</summary>
         public override void StartPre(ICoreAPI api)
         {
 
@@ -100,6 +102,7 @@ namespace paxel.src.system
 
         }
 
+        /// <summary>Registers the Paxel item and tool mold classes used by the assets.</summary>
         public override void Start(ICoreAPI api)
         {
             base.Start(api);

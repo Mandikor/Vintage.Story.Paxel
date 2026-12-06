@@ -8,8 +8,10 @@ using paxel.src.item;
 
 namespace paxel.src.system;
 
+/// <summary>Requests the server's mining settings without sending any client data.</summary>
 [ProtoContract] public class MiningSettingsRequest { }
 
+/// <summary>Synchronizes mining settings and previews the blocks affected by the selected mode.</summary>
 public sealed class MiningModeSystem : ModSystem
 {
     private const string Channel = "paxel:mining";
@@ -21,6 +23,7 @@ public sealed class MiningModeSystem : ModSystem
     private long nextVeinScan;
     private string? lastTarget;
 
+    /// <summary>Registers the channel and answers client requests with the server's mining settings.</summary>
     public override void StartServerSide(ICoreServerAPI api)
     {
         var network = api.Network.RegisterChannel(Channel)
@@ -28,6 +31,7 @@ public sealed class MiningModeSystem : ModSystem
         network.SetMessageHandler<MiningSettingsRequest>((player, _) => network.SendPacket(ItemPaxel.Settings(api), player));
     }
 
+    /// <summary>Sets up settings synchronization and starts updating the mining preview.</summary>
     public override void StartClientSide(ICoreClientAPI api)
     {
         client = api;
@@ -47,8 +51,10 @@ public sealed class MiningModeSystem : ModSystem
         listener = api.Event.RegisterGameTickListener(Preview, 150);
     }
 
+    /// <summary>Asks the server to send its current mining settings.</summary>
     private void RequestSettings() => channel?.SendPacket(new MiningSettingsRequest());
 
+    /// <summary>Refreshes the target highlight and limits how often an ore vein is rescanned.</summary>
     private void Preview(float dt)
     {
         if (client == null) return;
@@ -72,6 +78,7 @@ public sealed class MiningModeSystem : ModSystem
         nextVeinScan = client.World.ElapsedMilliseconds + 500;
     }
 
+    /// <summary>Removes the mining highlight and resets preview state.</summary>
     private void Clear()
     {
         if (highlighted && client?.World.Player != null)
@@ -81,6 +88,7 @@ public sealed class MiningModeSystem : ModSystem
         nextVeinScan = 0;
     }
 
+    /// <summary>Clears the preview and removes client event listeners.</summary>
     public override void Dispose()
     {
         Clear();
