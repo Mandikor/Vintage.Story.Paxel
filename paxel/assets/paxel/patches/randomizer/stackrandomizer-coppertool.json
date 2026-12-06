@@ -9,7 +9,7 @@
       {
         "type": "item",
         "code": "paxel:paxel-copper",
-        "chance": 0.4
+        "chance": 0.1
       }
     ]
   }
