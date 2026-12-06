@@ -230,7 +230,7 @@ namespace paxel.src.item
             if (transform != null) renderinfo.Transform = transform;
         }
 
-        /// <summary>Applies material-specific animation and accounts for tree resistance during breaking.</summary>
+        /// <summary>Applies material-specific animation and scales breaking time for patterns and trees.</summary>
         public override float OnBlockBreaking(IPlayer player, BlockSelection blockSel, ItemSlot itemSlot, float remainingResistance, float dt, int counter)
         {
             using var toolContext = XSkillsCompatibility.ForBlock(itemSlot,
@@ -240,7 +240,16 @@ namespace paxel.src.item
                 EnsureMiningAnimation(player.Entity, ToolForMaterial(GetBlockMaterial(player.Entity.World, blockSel)));
             }
 
-            if ((EffectiveMiningMode(itemSlot, player) != 0 && !MiningPatterns.IsNaturalTrunk(player.Entity.World.BlockAccessor.GetBlock(blockSel.Position))) || !IsTreeMaterial(GetBlockMaterial(player?.Entity?.World, blockSel)))
+            int mode = EffectiveMiningMode(itemSlot, player);
+            if (mode != 0 && player?.Entity?.World is { } world && itemSlot.Itemstack is { } stack &&
+                !MiningPatterns.IsNaturalTrunk(world.BlockAccessor.GetBlock(blockSel.Position)))
+            {
+                float timeMultiplier = PatternTimeMultiplier(world, player, itemSlot, stack, blockSel, mode);
+                return base.OnBlockBreaking(player, blockSel, itemSlot, remainingResistance, dt / timeMultiplier, counter);
+            }
+
+            veinTiming = null;
+            if (!IsTreeMaterial(GetBlockMaterial(player?.Entity?.World, blockSel)))
             {
                 return base.OnBlockBreaking(player, blockSel, itemSlot, remainingResistance, dt, counter);
             }

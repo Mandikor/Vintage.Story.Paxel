@@ -15,6 +15,8 @@ namespace paxel.src.item;
 public partial class ItemPaxel
 {
     private SkillItem[]? miningModes;
+    private (IPlayer Player, ItemStack Stack, BlockPos Position, int BlockId, int Durability,
+        int Radius, int Limit, long ValidUntil, int Count)? veinTiming;
     private const string ModeKey = "paxelMiningMode";
     public static readonly string[] ModeNames = { "single", "column2", "column3", "area3", "checker", "vein" };
 
@@ -44,6 +46,32 @@ public partial class ItemPaxel
     /// <summary>Applies the temporary single-block override to the saved mode.</summary>
     public int EffectiveMiningMode(ItemSlot slot, IPlayer? player) =>
         api.ModLoader.GetModSystem<paxel.src.system.SingleBlockOverrideSystem>()?.Held(player) == true ? 0 : MiningMode(slot);
+
+    /// <summary>Scales breaking time with the square root of the eligible target count.</summary>
+    private float PatternTimeMultiplier(IWorldAccessor world, IPlayer player, ItemSlot slot, ItemStack stack,
+        BlockSelection selection, int mode)
+    {
+        var settings = Settings(api);
+        if (mode != 5)
+        {
+            veinTiming = null;
+            return MathF.Sqrt(Math.Max(1, MiningPatterns.Targets(world, player, slot, selection, mode, settings).Count));
+        }
+
+        BlockPos pos = selection.Position;
+        int blockId = world.BlockAccessor.GetBlock(pos).Id;
+        int durability = GetRemainingDurability(stack);
+        long now = world.ElapsedMilliseconds;
+        if (veinTiming is not { } cached || cached.Player != player || !ReferenceEquals(cached.Stack, stack) ||
+            !cached.Position.Equals(pos) || cached.BlockId != blockId || cached.Durability != durability ||
+            cached.Radius != settings.VeinRadius || cached.Limit != settings.VeinMaxBlocks || now >= cached.ValidUntil)
+        {
+            int count = MiningPatterns.Targets(world, player, slot, selection, mode, settings).Count;
+            cached = (player, stack, pos.Copy(), blockId, durability, settings.VeinRadius, settings.VeinMaxBlocks, now + 500, count);
+            veinTiming = cached;
+        }
+        return MathF.Sqrt(Math.Max(1, cached.Count));
+    }
 
     /// <summary>Returns the saved mode for the game's tool mode interface.</summary>
     public override int GetToolMode(ItemSlot slot, IPlayer byPlayer, BlockSelection blockSelection) => MiningMode(slot);
