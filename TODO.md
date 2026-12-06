@@ -4,6 +4,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 
 ## Completed Paxel features
 
+- [x] Relaunch as Paxel 2.0.0 with the `paxel` mod ID and asset domain, and use **Paxel** for the creative inventory tab in all 34 locales.
 - [x] Provide automatic pickaxe, axe, and shovel selection with first- and third-person mining animations.
 - [x] Provide material-restricted mining modes, matching previews, neighbor updates, natural tree felling, and server-controlled limits.
 - [x] Confirm in-game that all eligible targets display the block-breaking crack overlay during pattern mining.
@@ -34,8 +35,13 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 
 - [ ] Test two players using Paxels of the same material with different mining modes and target materials.
 - [ ] Verify server-controlled settings, previews, permissions, drops, XP, durability, and neighbor updates.
+- [ ] Verify the crack overlay and target-count mining time with simultaneous mining on a server.
 - [ ] Verify client/server agreement for the configurable temporary single-block override.
 - [ ] Verify standalone Paxel mold reuse settings and casting XP/Smelter behavior with xSkills.
+
+## Upgrade validation
+
+- [ ] Check how existing worlds, inventories, and settings using the former `paxelvanilla` mod ID behave with Paxel 2.0.0.
 
 ## Working constraints
 

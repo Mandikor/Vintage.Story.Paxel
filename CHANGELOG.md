@@ -5,6 +5,11 @@ All notable changes to this mod.
 ## 2.0.0
 
 - Relaunched Paxel with support limited to vanilla Vintage Story tools and materials for now.
+- Changed the mod ID and asset domain to `paxel` and named the creative inventory tab **Paxel** in all 34 locales.
+- Added the native block-breaking crack overlay to eligible pattern targets during mining.
+- Scaled pattern mining time by the square root of the eligible target count. Four targets take twice as long as a single block.
+- Reduced the Paxel loot chances in cracked tool vessels and the copper tool randomizer.
+- Renamed the main item class to `ItemPaxel` and added English documentation comments to the mod source.
 
 - Removed the mold frame block, recipe, shape, renderers, handbook container hook, frame translations, and frame-only xSkills casting bridge after extraction into the standalone Mold Frame mod. Paxel molds, casting recipes, reuse settings, and mining compatibility remain in Paxel.
 

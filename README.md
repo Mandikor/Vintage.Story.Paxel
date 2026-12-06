@@ -2,6 +2,8 @@
 
 A Vintage Story multitool combining a pickaxe, axe, and shovel. The tool type and mining animation change automatically to match the targeted block material.
 
+Paxel 2.0.0 uses the mod ID `paxel` and declares Vintage Story 1.22.0 as its game dependency. It supports vanilla tool materials, with optional xSkills Fork and xLib Fork integration. Find its items and molds in the **Paxel** creative inventory tab.
+
 ## Paxel molds
 
 Paxel molds, their casting recipes, clay colors, and the `MoldSingleUse` setting remain part of this mod. The mold frame is now provided by the separate **Mold Frame** mod; Paxel no longer registers a frame block, recipe, renderer, or frame-specific casting adapter. The standalone molds continue to use native game and xSkills casting behavior. The single-player smoke test after removing the frame implementation was confirmed successful.
@@ -45,9 +47,11 @@ The vein limit includes the starting block. Vein mining follows connected blocks
 
 Additional targets are only searched in loaded chunks. Protected, reinforced, and insufficiently tiered blocks are skipped. Area patterns also skip block entities and blocks requiring a different tool type. Remaining durability conservatively limits the target count. Breaking or replacing the tool ends the operation. Actual mining and repeated access checks run on the server.
 
-Each block uses the normal item mining hook for drops, XP, and durability. Neighbor updates run after the complete pattern so unstable blocks can recheck their support. Paxel modes suppress the native xSkills area/vein selector to prevent duplicate mining.
+Each block uses the normal item mining hook for drops, XP, and durability. Without durability bonuses, breaking nine blocks costs nine durability points. Neighbor updates run after the complete pattern so unstable blocks can recheck their support. Paxel modes suppress the native xSkills area/vein selector to prevent duplicate mining.
 
 The preview uses the same target calculation and disappears when looking away, changing tools, or leaving the world. Vein previews are recalculated at most twice per second while targeting the same block. Changes to the world, durability, or unsynchronized claims can temporarily cause differences between the preview and actual mining.
+
+Pattern mining takes the normal break time multiplied by the square root of the eligible target count. Four eligible blocks take twice as long as one, and nine take three times as long. During mining, eligible targets show the game's crack overlay in sync with the aimed block's progress. The cracks also appear with the colored preview disabled. In-game testing confirmed the crack display and the longer breaking time.
 
 ## xSkills Fork / xLib Fork
 
