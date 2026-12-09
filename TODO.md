@@ -20,6 +20,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Confirm both reuse settings, descriptions, cast collection, and existing standalone molds in single-player gameplay.
 - [x] Confirm native xSkills casting XP and Smelter behavior for standalone Paxel molds in single-player gameplay.
 - [x] Confirm xSkills mining-speed, durability, and Momentum bonuses; suppress native Tunneler/Veinminer for Paxels while retaining them on vanilla pickaxes.
+- [x] Add optional Level UP 3.1.1 support and confirm XP for single-block mining, pattern mining, and tree felling in-game.
 
 ## Frame extraction
 

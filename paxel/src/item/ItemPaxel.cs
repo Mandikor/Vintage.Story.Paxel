@@ -309,6 +309,9 @@ namespace paxel.src.item
             float leavesMul = 1;
             float leavesBranchyMul = 0.8f;
             int blocksbroken = 0;
+            var levelUp = world.Side == EnumAppSide.Server && byPlayer != null
+                ? api.ModLoader.GetModSystem<LevelUpCompatibility>() : null;
+            bool felledLog = false;
 
             bool axeHasDurability = true;
             while (foundPositions.Count > 0)
@@ -326,6 +329,8 @@ namespace paxel.src.item
                 bool isLeaves = block.BlockMaterial == EnumBlockMaterial.Leaves;
 
                 world.BlockAccessor.BreakBlock(pos, byPlayer, isLeaves ? leavesMul : (isBranchy ? leavesBranchyMul : 1));
+                if (levelUp != null && isLog && !felledLog)
+                    felledLog = world.BlockAccessor.GetBlock(pos).Id != block.Id;
 
                 if (world.Side == EnumAppSide.Client)
                 {
@@ -362,6 +367,8 @@ namespace paxel.src.item
                 if (isLeaves && leavesMul > 0.03f) leavesMul *= 0.85f;
                 if (isBranchy && leavesBranchyMul > 0.015f) leavesBranchyMul *= 0.7f;
             }
+
+            if (felledLog) levelUp?.OnTreeFelled(byPlayer);
 
             if (blocksbroken > 35 && axeHasDurability)
             {

@@ -137,6 +137,7 @@ public partial class ItemPaxel
         ItemStack? originalStack = slot.Itemstack;
         if (originalStack == null) return false;
         var targets = MiningPatterns.Targets(world, player.Player, slot, selection, EffectiveMiningMode(slot, player.Player), Settings(api));
+        var levelUp = api.ModLoader.GetModSystem<LevelUpCompatibility>();
         var changed = new List<Vintagestory.API.MathTools.BlockPos>();
         try
         {
@@ -151,17 +152,20 @@ public partial class ItemPaxel
                 next.Block = block;
                 // Use the normal item hook once per block: drops, XP and durability stay native.
                 bool success;
+                bool removed;
                 try
                 {
                     success = base.OnBlockBrokenWith(world, entity, slot, next, drops);
                 }
                 finally
                 {
-                    if (world.BlockAccessor.GetBlock(pos).Id != block.Id) changed.Add(pos.Copy());
+                    removed = world.BlockAccessor.GetBlock(pos).Id != block.Id;
+                    if (removed) changed.Add(pos.Copy());
                 }
+                if (removed) levelUp?.OnPatternBlockBroken(player.Player, block);
                 if (!success) break;
             }
-            }
+        }
         finally
         {
             MiningPatterns.UpdateNeighbours(world.BlockAccessor, changed);
