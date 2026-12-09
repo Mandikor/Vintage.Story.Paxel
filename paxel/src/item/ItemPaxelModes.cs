@@ -4,6 +4,7 @@ using System.Text;
 using Vintagestory.API.Config;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
 using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 using paxel.src.compat;
@@ -138,6 +139,11 @@ public partial class ItemPaxel
         if (originalStack == null) return false;
         var targets = MiningPatterns.Targets(world, player.Player, slot, selection, EffectiveMiningMode(slot, player.Player), Settings(api));
         var levelUp = api.ModLoader.GetModSystem<LevelUpCompatibility>();
+        var seraph = api.ModLoader.GetModSystem<SeraphLevelingCompatibility>();
+        var serverPlayer = player.Player as IServerPlayer;
+        string toolCode = originalStack.Collectible.Code.ToString();
+        if (serverPlayer != null && seraph != null)
+            seraph.BeginPattern(serverPlayer, selection.Position, world.BlockAccessor.GetBlock(selection.Position).Id);
         var changed = new List<Vintagestory.API.MathTools.BlockPos>();
         try
         {
@@ -162,7 +168,11 @@ public partial class ItemPaxel
                     removed = world.BlockAccessor.GetBlock(pos).Id != block.Id;
                     if (removed) changed.Add(pos.Copy());
                 }
-                if (removed) levelUp?.OnPatternBlockBroken(player.Player, block);
+                if (removed)
+                {
+                    levelUp?.OnPatternBlockBroken(player.Player, block);
+                    if (serverPlayer != null) seraph?.OnPatternBlockBroken(serverPlayer, toolCode, block.Id, next);
+                }
                 if (!success) break;
             }
         }
