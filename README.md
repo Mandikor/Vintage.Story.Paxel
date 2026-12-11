@@ -89,6 +89,8 @@ These integrations activate when the corresponding mod is loaded.
 
 Level UP awards smithing XP when a finished Paxel head is taken from a reusable mold or obtained by breaking a single-use mold. Paxel uses Level UP's configured reward, with a default of 10 XP per head when no rule matches. Mold Frame handles framed casts and takes precedence when its standalone collection hook is active. In-game testing confirmed one XP award per cast in all three setups.
 
+In-game testing confirmed that Seraph Leveling counts each eligible removed block once in checkerboard and ore-vein mining. The block that breaks the Paxel still counts toward the original Paxel variant.
+
 Paxel controls which blocks its mining modes target. Ardyn uses its internal single-block mode for each Paxel target, even when the item stack carries a saved Ardyn mode. In-game testing confirmed that the saved mode does not trigger a second pattern.
 
 In-game testing with Ardyn Leveling 1.0.81 confirmed that casting talents work with both standalone Paxel molds and Paxel molds in **Mold Frame**. Ardyn awarded casting XP once per completed cast in both setups.

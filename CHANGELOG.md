@@ -9,6 +9,7 @@ All notable changes to this mod.
 - Verified Level UP mining-speed and ore-yield bonuses in single-block and pattern mining.
 - Added optional Seraph Leveling 1.24.1 support for pattern mining. In-game testing confirmed that mining progress was credited to the Paxel variant used.
 - Verified Seraph Leveling's mining-speed bonus in single-block and pattern mining.
+- Verified that Seraph Leveling counts each removed block once in checkerboard and ore-vein mining, including the block that breaks the Paxel.
 - Added optional Ardyn Leveling 1.0.81 support for digging and tree felling. In-game testing confirmed digging, tree-felling, and rock-mining XP.
 - Passed the effective Paxel tool type to Ardyn's mining-speed and tool-wear hooks and supplied its axe wear context during tree felling. In-game testing confirmed the speed and wear effects.
 - Forced Ardyn's internal mining mode to single-block for Paxel. In-game testing confirmed that a saved Ardyn mode no longer triggers a second mining pattern.

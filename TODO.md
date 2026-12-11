@@ -28,6 +28,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Level UP 3.1.1 — Confirm mining-speed and ore-yield bonuses in-game for both single-block and pattern mining.
 - [x] Seraph Leveling 1.24.1 — Report eligible pattern blocks to Seraph. Confirm in-game that progress is credited to the Paxel variant used.
 - [x] Seraph Leveling 1.24.1 — Confirm the mining-speed bonus in-game for both single-block and pattern mining.
+- [x] Seraph Leveling 1.24.1 — Confirm in-game that checkerboard and ore-vein mining count each eligible removed block once, including the block that breaks the Paxel.
 - [x] Ardyn Leveling 1.0.81 — Add digging and tree-felling XP. Confirm digging, tree-felling, and native rock-mining XP in-game.
 - [x] Ardyn Leveling 1.0.81 — Use the effective Paxel tool type for speed and wear and supply Ardyn's axe wear context during tree felling. Confirm mining speed and tool wear in-game.
 - [x] Ardyn Leveling 1.0.81 — Force Ardyn's internal single-block mode for Paxel and confirm in-game that a saved Ardyn mode does not trigger a second pattern.
