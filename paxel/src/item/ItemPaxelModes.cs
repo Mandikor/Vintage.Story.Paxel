@@ -139,6 +139,7 @@ public partial class ItemPaxel
         if (originalStack == null) return false;
         var targets = MiningPatterns.Targets(world, player.Player, slot, selection, EffectiveMiningMode(slot, player.Player), Settings(api));
         var levelUp = api.ModLoader.GetModSystem<LevelUpCompatibility>();
+        var ardyn = ArdynExperience.ForAction(world, player.Player);
         var seraph = api.ModLoader.GetModSystem<SeraphLevelingCompatibility>();
         var serverPlayer = player.Player as IServerPlayer;
         string toolCode = originalStack.Collectible.Code.ToString();
@@ -152,6 +153,7 @@ public partial class ItemPaxel
                 if (!ReferenceEquals(slot.Itemstack, originalStack)) break;
                 Block block = world.BlockAccessor.GetBlock(pos);
                 if (!MiningPatterns.CanBreak(world, player.Player, slot, pos, block)) continue;
+                bool digging = ardyn?.IsDiggingTarget(block, pos) == true;
                 using var context = XSkillsCompatibility.ForBlock(slot, block, world, pos);
                 BlockSelection next = selection.Clone();
                 next.Position = pos;
@@ -171,6 +173,7 @@ public partial class ItemPaxel
                 if (removed)
                 {
                     levelUp?.OnPatternBlockBroken(player.Player, block);
+                    if (digging) ardyn?.Award(player.Player, "diggerBlock", block, EnumTool.Shovel);
                     if (serverPlayer != null) seraph?.OnPatternBlockBroken(serverPlayer, toolCode, block.Id, next);
                 }
                 if (!success) break;

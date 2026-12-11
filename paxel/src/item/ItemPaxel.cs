@@ -288,7 +288,7 @@ namespace paxel.src.item
                 world.BlockAccessor.GetBlock(blockSel.Position), world, blockSel.Position);
             if (!IsTreeMaterial(GetBlockMaterial(world, blockSel)))
             {
-                return base.OnBlockBrokenWith(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
+                return BreakSingleBlock(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
             }
 
             IPlayer byPlayer = null;
@@ -300,7 +300,7 @@ namespace paxel.src.item
 
             if (foundPositions.Count == 0)
             {
-                return base.OnBlockBrokenWith(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
+                return BreakSingleBlock(world, byEntity, itemslot, blockSel, dropQuantityMultiplier);
             }
 
             EnumItemDamageSource[] damagedBy = GetDamagedBy(itemslot);
@@ -311,6 +311,7 @@ namespace paxel.src.item
             int blocksbroken = 0;
             var levelUp = world.Side == EnumAppSide.Server && byPlayer != null
                 ? api.ModLoader.GetModSystem<LevelUpCompatibility>() : null;
+            var ardyn = ArdynExperience.ForAction(world, byPlayer);
             bool felledLog = false;
 
             bool axeHasDurability = true;
@@ -328,9 +329,14 @@ namespace paxel.src.item
                 bool isBranchy = block.Code.Path.Contains("branchy");
                 bool isLeaves = block.BlockMaterial == EnumBlockMaterial.Leaves;
 
+                var activity = ardyn?.TreeActivity(block, pos);
                 world.BlockAccessor.BreakBlock(pos, byPlayer, isLeaves ? leavesMul : (isBranchy ? leavesBranchyMul : 1));
-                if (levelUp != null && isLog && !felledLog)
-                    felledLog = world.BlockAccessor.GetBlock(pos).Id != block.Id;
+                if ((activity != null || levelUp != null && isLog && !felledLog) &&
+                    world.BlockAccessor.GetBlock(pos).Id != block.Id)
+                {
+                    if (isLog) felledLog = true;
+                    if (activity != null) ardyn?.Award(byPlayer, activity, block, EnumTool.Axe);
+                }
 
                 if (world.Side == EnumAppSide.Client)
                 {
@@ -378,6 +384,20 @@ namespace paxel.src.item
             return true;
         }
 
+        /// <summary>Uses the normal single-block break and reports eligible digging to Ardyn.</summary>
+        private bool BreakSingleBlock(IWorldAccessor world, Entity entity, ItemSlot slot, BlockSelection selection, float drops)
+        {
+            var player = (entity as EntityPlayer)?.Player;
+            var ardyn = ArdynExperience.ForAction(world, player);
+            if (ardyn == null || player == null) return base.OnBlockBrokenWith(world, entity, slot, selection, drops);
+
+            var block = world.BlockAccessor.GetBlock(selection.Position);
+            bool digging = ardyn.IsDiggingTarget(block, selection.Position);
+            bool result = base.OnBlockBrokenWith(world, entity, slot, selection, drops);
+            if (digging && world.BlockAccessor.GetBlock(selection.Position).Id != block.Id)
+                ardyn.Award(player, "diggerBlock", block, EnumTool.Shovel);
+            return result;
+        }
 
         /// <summary>
         /// Collects connected tree blocks for felling and calculates their combined cutting resistance.
