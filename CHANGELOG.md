@@ -5,6 +5,7 @@ All notable changes to this mod.
 ## 2.0.0
 
 - Added optional Level UP 3.1.1 support for XP per block removed by pattern mining and for the tree-felling bonus. In-game testing confirmed XP for single-block mining, pattern mining, and tree felling.
+- Added Level UP smithing XP for casts taken from standalone Paxel molds by right-clicking or breaking the mold. In-game testing confirmed one award per cast with single-use molds, reusable molds, and molds in Mold Frame.
 - Added optional Seraph Leveling 1.24.1 support for pattern mining. In-game testing confirmed that mining progress was credited to the Paxel variant used.
 - Added optional Ardyn Leveling 1.0.81 support for digging and tree felling. In-game testing confirmed digging, tree-felling, and rock-mining XP.
 - Passed the effective Paxel tool type to Ardyn's mining-speed and tool-wear hooks and supplied its axe wear context during tree felling. In-game testing confirmed the speed and wear effects.

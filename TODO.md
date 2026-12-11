@@ -24,6 +24,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 ## Leveling integrations
 
 - [x] Level UP 3.1.1 — Add pattern XP and the tree-felling bonus. Confirm single-block, pattern, and tree-felling XP in-game.
+- [x] Level UP 3.1.1 — Confirm one smithing XP award per cast in-game with standalone single-use and reusable Paxel molds and with Paxel molds in Mold Frame.
 - [x] Seraph Leveling 1.24.1 — Report eligible pattern blocks to Seraph. Confirm in-game that progress is credited to the Paxel variant used.
 - [x] Ardyn Leveling 1.0.81 — Add digging and tree-felling XP. Confirm digging, tree-felling, and native rock-mining XP in-game.
 - [x] Ardyn Leveling 1.0.81 — Use the effective Paxel tool type for speed and wear and supply Ardyn's axe wear context during tree felling. Confirm mining speed and tool wear in-game.
