@@ -4,6 +4,8 @@ A Vintage Story multitool combining a pickaxe, axe, and shovel. The tool type an
 
 Paxel 2.0.0 uses the mod ID `paxel` and declares Vintage Story 1.22.0 as its game dependency. It supports vanilla tool materials, with optional xSkills Fork and xLib Fork integration. Find its items and molds in the **Paxel** creative inventory tab.
 
+**Starting a new world with Paxel 2.0.0 is strongly recommended.** Compatibility with worlds that used an earlier version of Paxel or Paxel Vanilla is unverified.
+
 ## Paxel molds
 
 Paxel molds, their casting recipes, clay colors, and the `MoldSingleUse` setting remain part of this mod. The mold frame is now provided by the separate **Mold Frame** mod; Paxel no longer registers a frame block, recipe, renderer, or frame-specific casting adapter. The standalone molds continue to use native game and xSkills casting behavior. The single-player smoke test after removing the frame implementation was confirmed successful.

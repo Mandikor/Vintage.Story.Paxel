@@ -53,10 +53,6 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [ ] Verify client/server agreement for the configurable temporary single-block override.
 - [ ] Verify standalone Paxel mold reuse settings and casting XP/Smelter behavior with xSkills.
 
-## Upgrade validation
-
-- [ ] Check how existing worlds, inventories, and settings using the former `paxelvanilla` mod ID behave with Paxel 2.0.0.
-
 ## Working constraints
 
 - Preserve existing Paxel gameplay and item codes unless a change is explicitly agreed.

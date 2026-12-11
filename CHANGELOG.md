@@ -4,6 +4,8 @@ All notable changes to this mod.
 
 ## 2.0.0
 
+**Starting a new world with Paxel 2.0.0 is strongly recommended.** Compatibility with worlds that used an earlier version of Paxel or Paxel Vanilla is unverified.
+
 - Added optional Level UP 3.1.1 support for XP per block removed by pattern mining and for the tree-felling bonus. In-game testing confirmed XP for single-block mining, pattern mining, and tree felling.
 - Added Level UP smithing XP for casts taken from standalone Paxel molds by right-clicking or breaking the mold. In-game testing confirmed one award per cast with single-use molds, reusable molds, and molds in Mold Frame.
 - Verified Level UP mining-speed and ore-yield bonuses in single-block and pattern mining.
