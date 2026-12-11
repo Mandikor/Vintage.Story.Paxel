@@ -85,7 +85,7 @@ These integrations activate when the corresponding mod is loaded.
 | --- | --- | --- |
 | Level UP 3.1.1 | Uses Level UP's configured XP for each block removed by pattern mining and awards its tree-felling bonus once per successful fell. | XP for single-block mining, pattern mining, and tree felling. |
 | Seraph Leveling 1.24.1 | Reports eligible stone and ore blocks removed by pattern mining through Seraph's progression rules. Progress is tracked per player and Paxel item code, so variants have separate counters. | Mining progress credited to the Paxel variant used. |
-| Ardyn Leveling 1.0.81 | Uses Ardyn's rules for naturally occurring diggable blocks removed by single-block or pattern mining and for natural logs and foliage removed during tree felling. Rock mining uses Ardyn's native hook. | Digging, tree-felling, and rock-mining XP. |
+| Ardyn Leveling 1.0.81 | Uses Ardyn's rules for naturally occurring diggable blocks and for natural logs and foliage removed during tree felling. Rock mining uses Ardyn's native hook. Speed and wear talents use the Paxel's effective tool type for the target block, including axe wear during tree felling. | Digging, tree-felling, and rock-mining XP, plus mining speed and tool wear. |
 
 ## Translations
 

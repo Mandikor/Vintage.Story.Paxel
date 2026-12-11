@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
@@ -14,6 +16,9 @@ internal sealed class ArdynExperience
     private readonly System.Func<Block, bool> isDiggable;
     private readonly System.Func<Block, bool> isLog;
     private readonly System.Func<Block, bool> isFoliage;
+    private readonly System.Func<Entity, string, int, int, (int Stacks, long Until)> workWindow;
+    private readonly Action<Entity, string, int, int> startWorkWindow;
+    internal FieldInfo? TreeWorkerField { get; }
 
     /// <summary>Binds to the active Ardyn script instead of retaining a script across reloads.</summary>
     private ArdynExperience(Type activities)
@@ -24,6 +29,11 @@ internal sealed class ArdynExperience
         isDiggable = Bind<System.Func<Block, bool>>(activities, "Diggable");
         isLog = Bind<System.Func<Block, bool>>(activities, "Log");
         isFoliage = Bind<System.Func<Block, bool>>(activities, "Foliage");
+        workWindow = Bind<System.Func<Entity, string, int, int, (int Stacks, long Until)>>(activities, "WorkWindow");
+        startWorkWindow = Bind<Action<Entity, string, int, int>>(activities, "StartWorkWindow");
+        var worker = AccessTools.DeclaredField(activities, "earthWorker");
+        if (worker?.IsStatic == true && worker.FieldType == typeof(Entity))
+            TreeWorkerField = worker;
     }
 
     /// <summary>Finds Ardyn's active server-side work hooks for a survival action.</summary>
@@ -76,6 +86,20 @@ internal sealed class ArdynExperience
     /// <summary>Reports one successfully removed block with its original code and effective tool.</summary>
     internal void Award(IPlayer player, string activity, Block block, EnumTool tool) =>
         award(player, activity, 1, block.Code.ToString(), tool.ToString());
+
+    /// <summary>Awards digging experience and advances Ardyn's digging rhythm for a removed block.</summary>
+    internal void OnDiggingBlockBroken(IPlayer player, Block block)
+    {
+        Award(player, "diggerBlock", block, EnumTool.Shovel);
+        AdvanceRhythm(player.Entity, "dig", 5, 10);
+    }
+
+    /// <summary>Advances Ardyn's native work window by one stack up to its configured limit.</summary>
+    internal void AdvanceRhythm(Entity entity, string activity, int limit, int seconds)
+    {
+        var (stacks, _) = workWindow(entity, activity, limit, seconds);
+        startWorkWindow(entity, activity, Math.Min(limit, stacks + 1), seconds);
+    }
 
     /// <summary>Binds an Ardyn script method to its expected signature.</summary>
     private static T Bind<T>(Type type, string name) where T : Delegate =>

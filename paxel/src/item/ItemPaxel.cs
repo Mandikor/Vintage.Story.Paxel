@@ -230,6 +230,13 @@ namespace paxel.src.item
             if (transform != null) renderinfo.Transform = transform;
         }
 
+        /// <summary>Runs normal mining-speed calculation with the appropriate tool type for Ardyn.</summary>
+        public override float GetMiningSpeed(IItemStack itemstack, BlockSelection blockSel, Block block, IPlayer forPlayer)
+        {
+            using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
+            return base.GetMiningSpeed(itemstack, blockSel, block, forPlayer);
+        }
+
         /// <summary>Applies material-specific animation and scales breaking time for patterns and trees.</summary>
         public override float OnBlockBreaking(IPlayer player, BlockSelection blockSel, ItemSlot itemSlot, float remainingResistance, float dt, int counter)
         {
@@ -313,6 +320,7 @@ namespace paxel.src.item
                 ? api.ModLoader.GetModSystem<LevelUpCompatibility>() : null;
             var ardyn = ArdynExperience.ForAction(world, byPlayer);
             bool felledLog = false;
+            bool felledNaturalLog = false;
 
             bool axeHasDurability = true;
             while (foundPositions.Count > 0)
@@ -335,6 +343,7 @@ namespace paxel.src.item
                     world.BlockAccessor.GetBlock(pos).Id != block.Id)
                 {
                     if (isLog) felledLog = true;
+                    if (activity == "treeLog") felledNaturalLog = true;
                     if (activity != null) ardyn?.Award(byPlayer, activity, block, EnumTool.Axe);
                 }
 
@@ -365,7 +374,8 @@ namespace paxel.src.item
                 if (damageable && isLog)
                 {
                     ItemStack damagedStack = itemslot.Itemstack;
-                    DamageItem(world, byEntity, itemslot);
+                    using (ArdynWorkCompatibility.ForBlock(api, this, block, byEntity, ardyn?.TreeWorkerField))
+                        DamageItem(world, byEntity, itemslot);
                     XSkillsCompatibility.AfterTreeDamage(this, block, world, byEntity, itemslot, damagedStack);
                     if (itemslot.Itemstack == null) axeHasDurability = false;
                 }
@@ -375,6 +385,7 @@ namespace paxel.src.item
             }
 
             if (felledLog) levelUp?.OnTreeFelled(byPlayer);
+            if (felledNaturalLog) ardyn?.AdvanceRhythm(byEntity, "wood", 10, 30);
 
             if (blocksbroken > 35 && axeHasDurability)
             {
@@ -389,13 +400,14 @@ namespace paxel.src.item
         {
             var player = (entity as EntityPlayer)?.Player;
             var ardyn = ArdynExperience.ForAction(world, player);
+            var block = world.BlockAccessor.GetBlock(selection.Position);
+            using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
             if (ardyn == null || player == null) return base.OnBlockBrokenWith(world, entity, slot, selection, drops);
 
-            var block = world.BlockAccessor.GetBlock(selection.Position);
             bool digging = ardyn.IsDiggingTarget(block, selection.Position);
             bool result = base.OnBlockBrokenWith(world, entity, slot, selection, drops);
             if (digging && world.BlockAccessor.GetBlock(selection.Position).Id != block.Id)
-                ardyn.Award(player, "diggerBlock", block, EnumTool.Shovel);
+                ardyn.OnDiggingBlockBroken(player, block);
             return result;
         }
 
