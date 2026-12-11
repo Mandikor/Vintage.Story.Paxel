@@ -77,6 +77,16 @@ Standalone Paxel molds use the native xSkills casting path. Casting XP and reduc
 
 Automated checks are maintained in the local development workspace and are not included in this repository. They use minimal compiled stand-ins for the optional mods and do not replace testing with the actual fork DLLs. For further testing, compare stone/ore, soil, and whole-tree mining with vanilla tools, and test two players using the same Paxel material.
 
+## Level UP, Seraph Leveling, and Ardyn Leveling
+
+These integrations activate when the corresponding mod is loaded.
+
+| Mod | Paxel support | Confirmed in-game |
+| --- | --- | --- |
+| Level UP 3.1.1 | Uses Level UP's configured XP for each block removed by pattern mining and awards its tree-felling bonus once per successful fell. | XP for single-block mining, pattern mining, and tree felling. |
+| Seraph Leveling 1.24.1 | Reports eligible stone and ore blocks removed by pattern mining through Seraph's progression rules. Progress is tracked per player and Paxel item code, so variants have separate counters. | Mining progress credited to the Paxel variant used. |
+| Ardyn Leveling 1.0.81 | Uses Ardyn's rules for naturally occurring diggable blocks removed by single-block or pattern mining and for natural logs and foliage removed during tree felling. Rock mining uses Ardyn's native hook. | Digging, tree-felling, and rock-mining XP. |
+
 ## Translations
 
 `paxel/assets/paxel/lang/en.json` is the English reference. All 34 language files contain the same 82 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.

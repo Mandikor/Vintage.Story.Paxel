@@ -4,6 +4,10 @@ All notable changes to this mod.
 
 ## 2.0.0
 
+- Added optional Level UP 3.1.1 support for XP per block removed by pattern mining and for the tree-felling bonus. In-game testing confirmed XP for single-block mining, pattern mining, and tree felling.
+- Added optional Seraph Leveling 1.24.1 support for pattern mining. In-game testing confirmed that mining progress was credited to the Paxel variant used.
+- Added optional Ardyn Leveling 1.0.81 support for digging and tree felling. In-game testing confirmed digging, tree-felling, and rock-mining XP.
+
 - Relaunched Paxel with support limited to vanilla Vintage Story tools and materials for now.
 - Changed the mod ID and asset domain to `paxel` and named the creative inventory tab **Paxel** in all 34 locales.
 - Added the native block-breaking crack overlay to eligible pattern targets during mining.
