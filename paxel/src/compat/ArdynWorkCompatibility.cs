@@ -9,7 +9,7 @@ using paxel.src.item;
 
 namespace paxel.src.compat;
 
-/// <summary>Provides the effective Paxel tool type to Ardyn's speed and wear hooks.</summary>
+/// <summary>Provides the effective tool type to Ardyn and keeps Paxel in charge of mining patterns.</summary>
 public sealed class ArdynWorkCompatibility : ModSystem
 {
     private static readonly Harmony Patcher = new("paxel.compat.ardyn-work");
@@ -21,6 +21,8 @@ public sealed class ArdynWorkCompatibility : ModSystem
     private static readonly MethodInfo PickResolver = AccessTools.Method(typeof(ArdynWorkCompatibility), nameof(IsPickaxe));
     private static readonly MethodInfo Speed = AccessTools.Method(typeof(CollectibleObject), nameof(CollectibleObject.GetMiningSpeed));
     private static readonly MethodInfo Wear = AccessTools.Method(typeof(CollectibleObject), nameof(CollectibleObject.DamageItem));
+    private static readonly MethodInfo Break = AccessTools.Method(typeof(CollectibleObject), nameof(CollectibleObject.OnBlockBrokenWith));
+    private static readonly MethodInfo ModeResolver = AccessTools.Method(typeof(ArdynWorkCompatibility), nameof(UsePaxelMode));
     private static long nextScan;
     private static int users;
     private bool acquired;
@@ -65,6 +67,9 @@ public sealed class ArdynWorkCompatibility : ModSystem
             var targets = new HashSet<MethodInfo>();
             CollectHooks(Harmony.GetPatchInfo(Speed)?.Postfixes, targets, "Speed", "EarthSpeed", "Work");
             CollectHooks(Harmony.GetPatchInfo(Wear)?.Prefixes, targets, "Wear", "EarthWear");
+            var breaking = Harmony.GetPatchInfo(Break);
+            CollectHooks(breaking?.Prefixes, targets, "BeforeBreak");
+            CollectHooks(breaking?.Postfixes, targets, "AfterBreak");
             foreach (var method in Patched.Where(method => !targets.Contains(method)).ToArray())
             {
                 Patcher.Unpatch(method, HarmonyPatchType.Transpiler, Patcher.Id);
@@ -76,7 +81,9 @@ public sealed class ArdynWorkCompatibility : ModSystem
                 if (Patched.Contains(method) || Failed.Contains(method)) continue;
                 try
                 {
-                    Patcher.Patch(method, transpiler: new HarmonyMethod(typeof(ArdynWorkCompatibility), nameof(UseEffectiveTool)));
+                    string transpiler = method.Name is "BeforeBreak" or "AfterBreak"
+                        ? nameof(UseSingleModeForPaxel) : nameof(UseEffectiveTool);
+                    Patcher.Patch(method, transpiler: new HarmonyMethod(typeof(ArdynWorkCompatibility), transpiler));
                     Patched.Add(method);
                 }
                 catch (Exception exception)
@@ -104,8 +111,10 @@ public sealed class ArdynWorkCompatibility : ModSystem
             switch (type?.FullName)
             {
                 case "ArdynContent.MiningAbilities.MiningAbilities":
-                case "ArdynContent.ReviewedActivities.ReviewedActivities":
                     targets.Add(callback);
+                    break;
+                case "ArdynContent.ReviewedActivities.ReviewedActivities":
+                    if (callback.Name is "EarthSpeed" or "EarthWear") targets.Add(callback);
                     break;
                 case "ArdynCatalog.Work.WorkEffects":
                 case "ArdynCatalog.Wear.WearEffects":
@@ -116,6 +125,34 @@ public sealed class ArdynWorkCompatibility : ModSystem
             }
         }
     }
+
+    /// <summary>Keeps Ardyn's XP and talent hooks active while blocking its secondary patterns for Paxel.</summary>
+    private static IEnumerable<CodeInstruction> UseSingleModeForPaxel(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
+    {
+        LocalBuilder? stack = null;
+        foreach (var instruction in instructions)
+        {
+            if (instruction.opcode != OpCodes.Call || instruction.operand is not MethodInfo method ||
+                method.Name != "Mode" || method.DeclaringType?.FullName != "ArdynContent.MiningAbilities.MiningAbilities" ||
+                method.ReturnType != typeof(string) || !method.GetParameters().Select(parameter => parameter.ParameterType)
+                    .SequenceEqual(new[] { typeof(Entity), typeof(ItemStack) }))
+            {
+                yield return instruction;
+                continue;
+            }
+
+            stack ??= generator.DeclareLocal(typeof(ItemStack));
+            yield return new CodeInstruction(OpCodes.Dup).MoveLabelsFrom(instruction).MoveBlocksFrom(instruction);
+            yield return new CodeInstruction(OpCodes.Stloc, stack);
+            yield return instruction;
+            yield return new CodeInstruction(OpCodes.Ldloc, stack);
+            yield return new CodeInstruction(OpCodes.Call, ModeResolver);
+        }
+        if (stack == null) throw new InvalidOperationException("No supported Ardyn mining mode checks found.");
+    }
+
+    /// <summary>Uses Ardyn's single-block mode whenever Paxel owns the target selection.</summary>
+    private static string UsePaxelMode(string mode, ItemStack stack) => stack.Collectible is ItemPaxel ? "single" : mode;
 
     /// <summary>Redirects only Ardyn's tool checks, leaving the shared collectible field intact.</summary>
     private static IEnumerable<CodeInstruction> UseEffectiveTool(IEnumerable<CodeInstruction> instructions, ILGenerator generator)

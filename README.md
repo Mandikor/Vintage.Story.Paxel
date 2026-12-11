@@ -87,6 +87,8 @@ These integrations activate when the corresponding mod is loaded.
 | Seraph Leveling 1.24.1 | Reports eligible stone and ore blocks removed by pattern mining through Seraph's progression rules. Progress is tracked per player and Paxel item code, so variants have separate counters. | Mining progress credited to the Paxel variant used. |
 | Ardyn Leveling 1.0.81 | Uses Ardyn's rules for naturally occurring diggable blocks and for natural logs and foliage removed during tree felling. Rock mining uses Ardyn's native hook. Speed and wear talents use the Paxel's effective tool type for the target block, including axe wear during tree felling. | Digging, tree-felling, and rock-mining XP, plus mining speed and tool wear. |
 
+Paxel controls which blocks its mining modes target. Ardyn uses its internal single-block mode for each Paxel target, even when the item stack carries a saved Ardyn mode. In-game testing confirmed that the saved mode does not trigger a second pattern.
+
 ## Translations
 
 `paxel/assets/paxel/lang/en.json` is the English reference. All 34 language files contain the same 82 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
