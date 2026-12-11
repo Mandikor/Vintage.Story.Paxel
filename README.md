@@ -95,6 +95,8 @@ Paxel controls which blocks its mining modes target. Ardyn uses its internal sin
 
 In-game testing with Ardyn Leveling 1.0.81 confirmed that casting talents work with both standalone Paxel molds and Paxel molds in **Mold Frame**. Ardyn awarded casting XP once per completed cast in both setups.
 
+The combined gameplay test used xSkills Fork 1.1.16, Level UP 3.1.1, Seraph Leveling 1.24.1, and Ardyn Leveling 1.0.81 together. Each mod awarded XP once for its eligible actions. Tool wear and casting metal consumption behaved as expected with all four mods active.
+
 ## Translations
 
 `paxel/assets/paxel/lang/en.json` is the English reference. All 34 language files contain the same 82 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
