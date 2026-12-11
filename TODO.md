@@ -28,6 +28,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Ardyn Leveling 1.0.81 — Add digging and tree-felling XP. Confirm digging, tree-felling, and native rock-mining XP in-game.
 - [x] Ardyn Leveling 1.0.81 — Use the effective Paxel tool type for speed and wear and supply Ardyn's axe wear context during tree felling. Confirm mining speed and tool wear in-game.
 - [x] Ardyn Leveling 1.0.81 — Force Ardyn's internal single-block mode for Paxel and confirm in-game that a saved Ardyn mode does not trigger a second pattern.
+- [x] Ardyn Leveling 1.0.81 — Confirm casting talents and one XP award per completed cast in-game with both standalone Paxel molds and molds in Mold Frame.
 
 ## Frame extraction
 

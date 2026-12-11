@@ -89,6 +89,8 @@ These integrations activate when the corresponding mod is loaded.
 
 Paxel controls which blocks its mining modes target. Ardyn uses its internal single-block mode for each Paxel target, even when the item stack carries a saved Ardyn mode. In-game testing confirmed that the saved mode does not trigger a second pattern.
 
+In-game testing with Ardyn Leveling 1.0.81 confirmed that casting talents work with both standalone Paxel molds and Paxel molds in **Mold Frame**. Ardyn awarded casting XP once per completed cast in both setups.
+
 ## Translations
 
 `paxel/assets/paxel/lang/en.json` is the English reference. All 34 language files contain the same 82 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.
