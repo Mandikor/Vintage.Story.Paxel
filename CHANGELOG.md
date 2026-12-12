@@ -22,6 +22,7 @@ All notable changes to this mod.
 - Forced Ardyn's internal mining mode to single-block for Paxel. In-game testing confirmed that a saved Ardyn mode no longer triggers a second mining pattern.
 - Verified Ardyn's casting talents and one XP award per cast with both standalone and framed Paxel molds.
 - Verified xSkills Fork, Level UP, Seraph Leveling, and Ardyn Leveling together in-game. Each mod awarded XP once for its eligible actions, and tool wear and metal consumption behaved as expected.
+- Verified the same setup with Journeyman Skills also active. Each of the five mods awarded XP once per eligible action, Paxel kept control of mining patterns, and tool wear behaved as expected.
 
 - Relaunched Paxel with support limited to vanilla Vintage Story tools and materials for now.
 - Changed the mod ID and asset domain to `paxel` and named the creative inventory tab **Paxel** in all 34 locales.

@@ -102,6 +102,8 @@ In-game testing with Ardyn Leveling 1.0.81 confirmed that casting talents work w
 
 The combined gameplay test used xSkills Fork 1.1.16, Level UP 3.1.1, Seraph Leveling 1.24.1, and Ardyn Leveling 1.0.81 together. Each mod awarded XP once for its eligible actions. Tool wear and casting metal consumption behaved as expected with all four mods active.
 
+A follow-up gameplay test added Journeyman Skills 1.9.1 to that setup. With all five mods active, each mod awarded XP once per eligible action, mining removed only the Paxel pattern's targets, and tool wear behaved as expected.
+
 ## Translations
 
 `paxel/assets/paxel/lang/en.json` is the English reference. All 34 language files contain the same 82 keys, covering the 33 languages listed in the inspected game version's language menu plus the bundled Romanian locale.

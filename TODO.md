@@ -39,6 +39,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Journeyman Skills 1.9.1 — Use the number of eligible logs removed for the tree-felling XP award and confirm woodcutting XP in-game.
 - [x] Journeyman Skills 1.9.1 — Apply speed and wear perks for the effective Paxel tool type and verify both effects in-game.
 - [x] Journeyman Skills 1.9.1 — Verify in-game that woodcutting and digging yield bonuses are applied per eligible block during tree felling and mixed-material digging.
+- [x] Test Journeyman Skills together with xSkills Fork, Level UP, Seraph Leveling, and Ardyn Leveling. Confirm one XP award per mod for eligible actions, no secondary mining patterns, and expected tool wear.
 
 ## Frame extraction
 
