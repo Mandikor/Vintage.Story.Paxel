@@ -231,11 +231,13 @@ namespace paxel.src.item
             if (transform != null) renderinfo.Transform = transform;
         }
 
-        /// <summary>Runs normal mining-speed calculation with the appropriate tool type for Ardyn.</summary>
+        /// <summary>Runs normal mining-speed calculation with optional Ardyn and Journeyman perks.</summary>
         public override float GetMiningSpeed(IItemStack itemstack, BlockSelection blockSel, Block block, IPlayer forPlayer)
         {
             using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
-            return base.GetMiningSpeed(itemstack, blockSel, block, forPlayer);
+            float speed = base.GetMiningSpeed(itemstack, blockSel, block, forPlayer);
+            return speed * JourneymanWorkCompatibility.SpeedMultiplier(api, forPlayer,
+                block.GetBlockMaterial(api.World.BlockAccessor, blockSel.Position));
         }
 
         /// <summary>Applies material-specific animation and scales breaking time for patterns and trees.</summary>
@@ -384,6 +386,7 @@ namespace paxel.src.item
                 if (damageable && isLog)
                 {
                     ItemStack damagedStack = itemslot.Itemstack;
+                    using (JourneymanWorkCompatibility.ForBlock(api, this, EnumTool.Axe))
                     using (ArdynWorkCompatibility.ForBlock(api, this, block, byEntity, ardyn?.TreeWorkerField))
                         DamageItem(world, byEntity, itemslot);
                     XSkillsCompatibility.AfterTreeDamage(this, block, world, byEntity, itemslot, damagedStack);
@@ -413,6 +416,8 @@ namespace paxel.src.item
             var ardyn = ArdynExperience.ForAction(world, player);
             var block = world.BlockAccessor.GetBlock(selection.Position);
             using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
+            using var journeymanTool = JourneymanWorkCompatibility.ForBlock(api, this,
+                ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, selection.Position)));
             if (ardyn == null || player == null) return base.OnBlockBrokenWith(world, entity, slot, selection, drops);
 
             bool digging = ardyn.IsDiggingTarget(block, selection.Position);

@@ -162,6 +162,7 @@ public partial class ItemPaxel
                 var tool = ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, pos));
                 using var context = XSkillsCompatibility.ForBlock(slot, block, world, pos);
                 using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
+                using var journeymanTool = JourneymanWorkCompatibility.ForBlock(api, this, tool);
                 BlockSelection next = selection.Clone();
                 next.Position = pos;
                 next.Block = block;
