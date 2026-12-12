@@ -327,6 +327,8 @@ namespace paxel.src.item
                 ? api.ModLoader.GetModSystem<JourneymanSkillsCompatibility>() : null;
             var journeymanWork = world.Side == EnumAppSide.Server && serverPlayer != null
                 ? api.ModLoader.GetModSystem<JourneymanWorkCompatibility>() : null;
+            var prosequor = world.Side == EnumAppSide.Server && serverPlayer != null
+                ? api.ModLoader.GetModSystem<ProsequorCompatibility>() : null;
             var journeymanTree = journeyman?.BeginTree(serverPlayer, blockSel,
                 blockSel.Block?.Id ?? world.BlockAccessor.GetBlock(blockSel.Position).Id);
             bool felledLog = false;
@@ -350,7 +352,12 @@ namespace paxel.src.item
                 var activity = ardyn?.TreeActivity(block, pos);
                 float targetDrops = isLeaves ? leavesMul : isBranchy ? leavesBranchyMul : 1f;
                 targetDrops = journeymanWork?.ApplyYield(byPlayer, block, pos, EnumTool.Axe, targetDrops) ?? targetDrops;
-                world.BlockAccessor.BreakBlock(pos, byPlayer, targetDrops);
+                using (var prosequorBlock = isLog
+                    ? prosequor?.BeginBlock(world, byPlayer, block, pos, EnumTool.Axe) : null)
+                {
+                    world.BlockAccessor.BreakBlock(pos, byPlayer, targetDrops);
+                    prosequorBlock?.Complete();
+                }
                 if ((activity != null || isLog && (journeymanTree != null || levelUp != null && !felledLog)) &&
                     world.BlockAccessor.GetBlock(pos).Id != block.Id)
                 {
@@ -425,12 +432,16 @@ namespace paxel.src.item
             if (world.Side == EnumAppSide.Server)
                 drops = api.ModLoader.GetModSystem<JourneymanWorkCompatibility>()
                     ?.ApplyYield(player, block, selection.Position, tool, drops) ?? drops;
-            if (ardyn == null || player == null) return base.OnBlockBrokenWith(world, entity, slot, selection, drops);
-
-            bool digging = ardyn.IsDiggingTarget(block, selection.Position);
-            bool result = base.OnBlockBrokenWith(world, entity, slot, selection, drops);
-            if (digging && world.BlockAccessor.GetBlock(selection.Position).Id != block.Id)
-                ardyn.OnDiggingBlockBroken(player, block);
+            bool digging = player != null && ardyn?.IsDiggingTarget(block, selection.Position) == true;
+            bool result;
+            using (var prosequorBlock = api.ModLoader.GetModSystem<ProsequorCompatibility>()
+                ?.BeginBlock(world, player, block, selection.Position, tool))
+            {
+                result = base.OnBlockBrokenWith(world, entity, slot, selection, drops);
+                prosequorBlock?.Complete();
+            }
+            if (digging && player != null && world.BlockAccessor.GetBlock(selection.Position).Id != block.Id)
+                ardyn?.OnDiggingBlockBroken(player, block);
             return result;
         }
 

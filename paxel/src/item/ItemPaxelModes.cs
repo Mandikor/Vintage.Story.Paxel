@@ -143,6 +143,7 @@ public partial class ItemPaxel
         var seraph = api.ModLoader.GetModSystem<SeraphLevelingCompatibility>();
         var journeyman = api.ModLoader.GetModSystem<JourneymanSkillsCompatibility>();
         var journeymanWork = api.ModLoader.GetModSystem<JourneymanWorkCompatibility>();
+        var prosequor = api.ModLoader.GetModSystem<ProsequorCompatibility>();
         var serverPlayer = player.Player as IServerPlayer;
         string toolCode = originalStack.Collectible.Code.ToString();
         if (serverPlayer != null)
@@ -173,7 +174,9 @@ public partial class ItemPaxel
                 try
                 {
                     float targetDrops = journeymanWork?.ApplyYield(player.Player, block, pos, tool, drops) ?? drops;
+                    using var prosequorBlock = prosequor?.BeginBlock(world, player.Player, block, pos, tool);
                     success = base.OnBlockBrokenWith(world, entity, slot, next, targetDrops);
+                    prosequorBlock?.Complete();
                 }
                 finally
                 {
