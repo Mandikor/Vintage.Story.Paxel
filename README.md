@@ -79,7 +79,7 @@ Standalone Paxel molds use the native xSkills casting path. Casting XP and reduc
 
 Automated checks are maintained in the local development workspace and are not included in this repository. They use minimal compiled stand-ins for the optional mods and do not replace testing with the actual fork DLLs. For further testing, compare stone/ore, soil, and whole-tree mining with vanilla tools, and test two players using the same Paxel material.
 
-## Level UP, Seraph Leveling, and Ardyn Leveling
+## Level UP, Seraph Leveling, Ardyn Leveling, and Journeyman Skills
 
 These integrations activate when the corresponding mod is loaded.
 
@@ -87,6 +87,7 @@ These integrations activate when the corresponding mod is loaded.
 | --- | --- | --- |
 | Level UP 3.1.1 | Uses Level UP's configured XP for each block removed by pattern mining and awards its tree-felling bonus once per successful fell. Level UP's native hooks apply mining-speed and ore-yield bonuses. | XP for single-block mining, pattern mining, and tree felling. Mining-speed and ore-yield bonuses in both single-block and pattern mining. |
 | Seraph Leveling 1.24.1 | Reports eligible stone and ore blocks removed by pattern mining through Seraph's progression rules. Progress is tracked per player and Paxel item code. Vintage Story applies Seraph's mining-speed bonus when the targeted block is stone or ore. | Mining progress credited to the Paxel variant used. Mining-speed bonus in both single-block and pattern mining. |
+| Journeyman Skills 1.9.1 | Reports removed pattern blocks to Journeyman's progression rules. Paxel controls target selection while mining. | One XP award per eligible removed block, including the block that breaks the Paxel. No secondary mining pattern triggered. |
 | Ardyn Leveling 1.0.81 | Uses Ardyn's rules for naturally occurring diggable blocks and for natural logs and foliage removed during tree felling. Rock mining uses Ardyn's native hook. Speed and wear talents use the Paxel's effective tool type for the target block, including axe wear during tree felling. | Digging, tree-felling, and rock-mining XP, plus mining speed and tool wear. |
 
 Level UP awards smithing XP when a finished Paxel head is taken from a reusable mold or obtained by breaking a single-use mold. Paxel uses Level UP's configured reward, with a default of 10 XP per head when no rule matches. Mold Frame handles framed casts and takes precedence when its standalone collection hook is active. In-game testing confirmed one XP award per cast in all three setups.

@@ -6,6 +6,8 @@ All notable changes to this mod.
 
 **Starting a new world with Paxel 2.0.0 is strongly recommended.** Compatibility with worlds that used an earlier version of Paxel or Paxel Vanilla is unverified.
 
+- Added optional Journeyman Skills 1.9.1 support for pattern mining. In-game testing confirmed one XP award per eligible removed block, including the block that breaks the Paxel. Journeyman's secondary mining patterns stay inactive during Paxel mining.
+
 - Added optional Level UP 3.1.1 support for XP per block removed by pattern mining and for the tree-felling bonus. In-game testing confirmed XP for single-block mining, pattern mining, and tree felling.
 - Added Level UP smithing XP for casts taken from standalone Paxel molds by right-clicking or breaking the mold. In-game testing confirmed one award per cast with single-use molds, reusable molds, and molds in Mold Frame.
 - Verified Level UP mining-speed and ore-yield bonuses in single-block and pattern mining.

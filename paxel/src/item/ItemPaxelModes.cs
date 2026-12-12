@@ -141,10 +141,15 @@ public partial class ItemPaxel
         var levelUp = api.ModLoader.GetModSystem<LevelUpCompatibility>();
         var ardyn = ArdynExperience.ForAction(world, player.Player);
         var seraph = api.ModLoader.GetModSystem<SeraphLevelingCompatibility>();
+        var journeyman = api.ModLoader.GetModSystem<JourneymanSkillsCompatibility>();
         var serverPlayer = player.Player as IServerPlayer;
         string toolCode = originalStack.Collectible.Code.ToString();
-        if (serverPlayer != null && seraph != null)
-            seraph.BeginPattern(serverPlayer, selection.Position, world.BlockAccessor.GetBlock(selection.Position).Id);
+        if (serverPlayer != null)
+        {
+            int rootBlockId = selection.Block?.Id ?? world.BlockAccessor.GetBlock(selection.Position).Id;
+            seraph?.BeginPattern(serverPlayer, selection.Position, rootBlockId);
+            journeyman?.BeginPattern(serverPlayer, selection.Position, rootBlockId);
+        }
         var changed = new List<Vintagestory.API.MathTools.BlockPos>();
         try
         {
@@ -154,6 +159,7 @@ public partial class ItemPaxel
                 Block block = world.BlockAccessor.GetBlock(pos);
                 if (!MiningPatterns.CanBreak(world, player.Player, slot, pos, block)) continue;
                 bool digging = ardyn?.IsDiggingTarget(block, pos) == true;
+                var tool = ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, pos));
                 using var context = XSkillsCompatibility.ForBlock(slot, block, world, pos);
                 using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
                 BlockSelection next = selection.Clone();
@@ -175,7 +181,11 @@ public partial class ItemPaxel
                 {
                     levelUp?.OnPatternBlockBroken(player.Player, block);
                     if (digging) ardyn?.OnDiggingBlockBroken(player.Player, block);
-                    if (serverPlayer != null) seraph?.OnPatternBlockBroken(serverPlayer, toolCode, block.Id, next);
+                    if (serverPlayer != null)
+                    {
+                        seraph?.OnPatternBlockBroken(serverPlayer, toolCode, block.Id, next);
+                        journeyman?.OnPatternBlockBroken(serverPlayer, block, next, tool);
+                    }
                 }
                 if (!success) break;
             }

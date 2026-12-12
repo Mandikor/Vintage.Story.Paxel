@@ -35,6 +35,8 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Ardyn Leveling 1.0.81 — Confirm casting talents and one XP award per completed cast in-game with both standalone Paxel molds and molds in Mold Frame.
 - [x] Test xSkills Fork, Level UP, Seraph Leveling, and Ardyn Leveling together with Paxel. Confirm one XP award per mod for eligible actions and verify tool wear and casting metal consumption.
 
+- [x] Journeyman Skills 1.9.1 — Confirm one XP award per eligible removed pattern block, including the block that breaks the Paxel, and verify that Journeyman's secondary patterns stay inactive.
+
 ## Frame extraction
 
 - [x] Back up the original Paxel implementation on the GitHub branch dev-backup.
