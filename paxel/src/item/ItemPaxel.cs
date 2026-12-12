@@ -2,6 +2,7 @@
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
 using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 using paxel.src.compat;
@@ -319,6 +320,11 @@ namespace paxel.src.item
             var levelUp = world.Side == EnumAppSide.Server && byPlayer != null
                 ? api.ModLoader.GetModSystem<LevelUpCompatibility>() : null;
             var ardyn = ArdynExperience.ForAction(world, byPlayer);
+            var serverPlayer = byPlayer as IServerPlayer;
+            var journeyman = world.Side == EnumAppSide.Server && serverPlayer != null
+                ? api.ModLoader.GetModSystem<JourneymanSkillsCompatibility>() : null;
+            var journeymanTree = journeyman?.BeginTree(serverPlayer, blockSel,
+                blockSel.Block?.Id ?? world.BlockAccessor.GetBlock(blockSel.Position).Id);
             bool felledLog = false;
             bool felledNaturalLog = false;
 
@@ -339,10 +345,14 @@ namespace paxel.src.item
 
                 var activity = ardyn?.TreeActivity(block, pos);
                 world.BlockAccessor.BreakBlock(pos, byPlayer, isLeaves ? leavesMul : (isBranchy ? leavesBranchyMul : 1));
-                if ((activity != null || levelUp != null && isLog && !felledLog) &&
+                if ((activity != null || isLog && (journeymanTree != null || levelUp != null && !felledLog)) &&
                     world.BlockAccessor.GetBlock(pos).Id != block.Id)
                 {
-                    if (isLog) felledLog = true;
+                    if (isLog)
+                    {
+                        felledLog = true;
+                        journeymanTree?.RecordRemovedLog(pos, block);
+                    }
                     if (activity == "treeLog") felledNaturalLog = true;
                     if (activity != null) ardyn?.Award(byPlayer, activity, block, EnumTool.Axe);
                 }
@@ -385,6 +395,7 @@ namespace paxel.src.item
             }
 
             if (felledLog) levelUp?.OnTreeFelled(byPlayer);
+            if (journeymanTree != null) journeyman?.OnTreeFelled(serverPlayer, blockSel, journeymanTree);
             if (felledNaturalLog) ardyn?.AdvanceRhythm(byEntity, "wood", 10, 30);
 
             if (blocksbroken > 35 && axeHasDurability)

@@ -148,7 +148,7 @@ public partial class ItemPaxel
         {
             int rootBlockId = selection.Block?.Id ?? world.BlockAccessor.GetBlock(selection.Position).Id;
             seraph?.BeginPattern(serverPlayer, selection.Position, rootBlockId);
-            journeyman?.BeginPattern(serverPlayer, selection.Position, rootBlockId);
+            journeyman?.SuppressAimedReport(serverPlayer, selection.Position, rootBlockId);
         }
         var changed = new List<Vintagestory.API.MathTools.BlockPos>();
         try

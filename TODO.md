@@ -36,6 +36,7 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Test xSkills Fork, Level UP, Seraph Leveling, and Ardyn Leveling together with Paxel. Confirm one XP award per mod for eligible actions and verify tool wear and casting metal consumption.
 
 - [x] Journeyman Skills 1.9.1 — Confirm one XP award per eligible removed pattern block, including the block that breaks the Paxel, and verify that Journeyman's secondary patterns stay inactive.
+- [x] Journeyman Skills 1.9.1 — Use the number of eligible logs removed for the tree-felling XP award and confirm woodcutting XP in-game.
 
 ## Frame extraction
 

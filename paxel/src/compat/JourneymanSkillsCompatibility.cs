@@ -17,6 +17,10 @@ public sealed class JourneymanSkillsCompatibility : ModSystem
     private FieldInfo? sourcesField;
     private MethodInfo? reportMethod;
     private Action<IServerPlayer, int, BlockSelection>? report;
+    private MethodInfo? getRuntime;
+    private FieldInfo? pendingTreeLogs;
+    private MethodInfo? wasPlacedMethod;
+    private System.Func<BlockPos, bool>? wasPlaced;
 
     [ThreadStatic] private static (bool Active, IServerPlayer? Player, PatternRoot? Root) packet;
     [ThreadStatic] private static (IServerPlayer Player, EnumTool Tool)? replay;
@@ -36,6 +40,9 @@ public sealed class JourneymanSkillsCompatibility : ModSystem
             sourcesField = AccessTools.DeclaredField(serverField.FieldType, "Sources")
                 ?? throw new MissingFieldException("SkillServer", "Sources");
             Type sources = sourcesField.FieldType;
+            getRuntime = AccessTools.DeclaredMethod(serverField.FieldType, "Runtime", new[] { typeof(IPlayer) });
+            pendingTreeLogs = getRuntime == null ? null : AccessTools.DeclaredField(getRuntime.ReturnType, "PendingTreeLogs");
+            wasPlacedMethod = AccessTools.DeclaredMethod(sources, "WasPlaced", new[] { typeof(BlockPos) });
             reportMethod = RequiredMethod(sources, "OnDidBreakBlock",
                 typeof(IServerPlayer), typeof(int), typeof(BlockSelection));
             var before = RequiredMethod(sources, "OnBreakBlockEvent", typeof(IServerPlayer),
@@ -64,10 +71,40 @@ public sealed class JourneymanSkillsCompatibility : ModSystem
     }
 
     /// <summary>Marks the aimed block so the regular event cannot count it a second time.</summary>
-    internal void BeginPattern(IServerPlayer player, BlockPos position, int blockId)
+    internal void SuppressAimedReport(IServerPlayer player, BlockPos position, int blockId)
     {
         if (packet.Active && GetReporter() != null)
             packet = (true, player, new PatternRoot(position.Copy(), blockId));
+    }
+
+    /// <summary>Starts tracking a felled tree when Journeyman's tree progression is available.</summary>
+    internal TreeProgress? BeginTree(IServerPlayer player, BlockSelection selection, int rootId)
+    {
+        if (GetReporter() == null || wasPlaced == null || getRuntime == null ||
+            pendingTreeLogs?.FieldType != typeof(int) || serverField?.GetValue(journeyman) is not { } server ||
+            getRuntime.Invoke(server, new object[] { player }) is not { } runtime) return null;
+
+        SuppressAimedReport(player, selection.Position, rootId);
+        pendingTreeLogs.SetValue(runtime, 0);
+        return new TreeProgress(wasPlaced, runtime);
+    }
+
+    /// <summary>Reports the actual number of removed logs through Journeyman's once-per-tree handler.</summary>
+    internal void OnTreeFelled(IServerPlayer player, BlockSelection original, TreeProgress tree)
+    {
+        if (tree.FirstLog is not { } first || pendingTreeLogs == null) return;
+        var selection = original.Clone();
+        selection.Position = first.Position;
+        selection.Block = first.Block;
+        pendingTreeLogs.SetValue(tree.Runtime, tree.Count);
+        try
+        {
+            OnPatternBlockBroken(player, first.Block, selection, EnumTool.Axe);
+        }
+        finally
+        {
+            pendingTreeLogs.SetValue(tree.Runtime, 0);
+        }
     }
 
     /// <summary>Runs Journeyman's native progression rules for one actual removal.</summary>
@@ -93,6 +130,7 @@ public sealed class JourneymanSkillsCompatibility : ModSystem
         if (report != null) return report;
         if (journeyman == null || serverField?.GetValue(journeyman) is not { } server ||
             sourcesField?.GetValue(server) is not { } sources || reportMethod == null) return null;
+        wasPlaced = wasPlacedMethod?.CreateDelegate<System.Func<BlockPos, bool>>(sources);
         return report = reportMethod.CreateDelegate<Action<IServerPlayer, int, BlockSelection>>(sources);
     }
 
@@ -146,7 +184,26 @@ public sealed class JourneymanSkillsCompatibility : ModSystem
         patcher?.UnpatchAll(PatchId);
         patcher = null;
         report = null;
+        wasPlaced = null;
         journeyman = null;
         base.Dispose();
+    }
+
+    /// <summary>Tracks removed logs that are eligible under Journeyman's placement rules.</summary>
+    internal sealed class TreeProgress(System.Func<BlockPos, bool> wasPlaced, object runtime)
+    {
+        internal object Runtime { get; } = runtime;
+        internal (BlockPos Position, Block Block)? FirstLog { get; private set; }
+        internal int Count { get; private set; }
+
+        /// <summary>Records a removed natural trunk or trunk section.</summary>
+        internal void RecordRemovedLog(BlockPos position, Block block)
+        {
+            if (block.Code is not { Domain: "game" } code ||
+                !(code.Path.StartsWith("log-grown-", StringComparison.Ordinal) ||
+                  code.Path.StartsWith("logsection-grown-", StringComparison.Ordinal)) || wasPlaced(position)) return;
+            FirstLog ??= (position.Copy(), block);
+            Count++;
+        }
     }
 }
