@@ -9,7 +9,7 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"schematic": "item/paxel/schematic-paxel"
+		"schematic": "paxel:item/paxel/schematic-paxel"
 	},
 	"elements": [
 		{

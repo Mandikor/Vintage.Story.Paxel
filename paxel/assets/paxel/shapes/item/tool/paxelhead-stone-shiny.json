@@ -10,8 +10,8 @@
 		"resin": [16,16]
 	},
 	"textures": {
-		"resin": "block/resin",
-		"material": "block/stone/flint"
+		"resin": "game:block/resin",
+		"material": "game:block/stone/flint"
 	},
 	"elements": [
 		{

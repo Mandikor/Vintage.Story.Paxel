@@ -8,9 +8,9 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"material": "block/metal/ingot/copper",
-		"string": "item/resource/string",
-		"handle": "item/tool/handle"
+		"material": "game:block/metal/ingot/copper",
+		"string": "game:item/resource/string",
+		"handle": "game:item/tool/handle"
 	},
 	"elements": [
 		{

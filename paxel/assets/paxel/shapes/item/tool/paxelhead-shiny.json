@@ -8,7 +8,7 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"material": "block/metal/ingot/copper"
+		"material": "game:block/metal/ingot/copper"
 	},
 	"elements": [
 		{

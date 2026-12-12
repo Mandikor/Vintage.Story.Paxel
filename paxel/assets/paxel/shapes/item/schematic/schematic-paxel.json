@@ -8,8 +8,8 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"map-blank": "item/paxel/map-blank",
-		"schematic-paxel": "item/paxel/schematic-paxel"
+		"map-blank": "paxel:item/paxel/map-blank",
+		"schematic-paxel": "paxel:item/paxel/schematic-paxel"
 	},
 	"elements": [
 		{

@@ -9,10 +9,10 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"resin": "block/resin",
-		"material": "block/stone/flint",
-		"string": "item/resource/rope",
-		"handle": "item/tool/handle"
+		"resin": "game:block/resin",
+		"material": "game:block/stone/flint",
+		"string": "game:item/resource/rope",
+		"handle": "game:item/tool/handle"
 	},
 	"elements": [
 		{
