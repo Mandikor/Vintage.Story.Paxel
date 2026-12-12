@@ -142,6 +142,7 @@ public partial class ItemPaxel
         var ardyn = ArdynExperience.ForAction(world, player.Player);
         var seraph = api.ModLoader.GetModSystem<SeraphLevelingCompatibility>();
         var journeyman = api.ModLoader.GetModSystem<JourneymanSkillsCompatibility>();
+        var journeymanWork = api.ModLoader.GetModSystem<JourneymanWorkCompatibility>();
         var serverPlayer = player.Player as IServerPlayer;
         string toolCode = originalStack.Collectible.Code.ToString();
         if (serverPlayer != null)
@@ -171,7 +172,8 @@ public partial class ItemPaxel
                 bool removed;
                 try
                 {
-                    success = base.OnBlockBrokenWith(world, entity, slot, next, drops);
+                    float targetDrops = journeymanWork?.ApplyYield(player.Player, block, pos, tool, drops) ?? drops;
+                    success = base.OnBlockBrokenWith(world, entity, slot, next, targetDrops);
                 }
                 finally
                 {

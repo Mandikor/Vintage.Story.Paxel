@@ -325,6 +325,8 @@ namespace paxel.src.item
             var serverPlayer = byPlayer as IServerPlayer;
             var journeyman = world.Side == EnumAppSide.Server && serverPlayer != null
                 ? api.ModLoader.GetModSystem<JourneymanSkillsCompatibility>() : null;
+            var journeymanWork = world.Side == EnumAppSide.Server && serverPlayer != null
+                ? api.ModLoader.GetModSystem<JourneymanWorkCompatibility>() : null;
             var journeymanTree = journeyman?.BeginTree(serverPlayer, blockSel,
                 blockSel.Block?.Id ?? world.BlockAccessor.GetBlock(blockSel.Position).Id);
             bool felledLog = false;
@@ -346,7 +348,9 @@ namespace paxel.src.item
                 bool isLeaves = block.BlockMaterial == EnumBlockMaterial.Leaves;
 
                 var activity = ardyn?.TreeActivity(block, pos);
-                world.BlockAccessor.BreakBlock(pos, byPlayer, isLeaves ? leavesMul : (isBranchy ? leavesBranchyMul : 1));
+                float targetDrops = isLeaves ? leavesMul : isBranchy ? leavesBranchyMul : 1f;
+                targetDrops = journeymanWork?.ApplyYield(byPlayer, block, pos, EnumTool.Axe, targetDrops) ?? targetDrops;
+                world.BlockAccessor.BreakBlock(pos, byPlayer, targetDrops);
                 if ((activity != null || isLog && (journeymanTree != null || levelUp != null && !felledLog)) &&
                     world.BlockAccessor.GetBlock(pos).Id != block.Id)
                 {
@@ -416,8 +420,11 @@ namespace paxel.src.item
             var ardyn = ArdynExperience.ForAction(world, player);
             var block = world.BlockAccessor.GetBlock(selection.Position);
             using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
-            using var journeymanTool = JourneymanWorkCompatibility.ForBlock(api, this,
-                ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, selection.Position)));
+            var tool = ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, selection.Position));
+            using var journeymanTool = JourneymanWorkCompatibility.ForBlock(api, this, tool);
+            if (world.Side == EnumAppSide.Server)
+                drops = api.ModLoader.GetModSystem<JourneymanWorkCompatibility>()
+                    ?.ApplyYield(player, block, selection.Position, tool, drops) ?? drops;
             if (ardyn == null || player == null) return base.OnBlockBrokenWith(world, entity, slot, selection, drops);
 
             bool digging = ardyn.IsDiggingTarget(block, selection.Position);

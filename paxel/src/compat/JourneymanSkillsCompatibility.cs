@@ -134,6 +134,9 @@ public sealed class JourneymanSkillsCompatibility : ModSystem
         return report = reportMethod.CreateDelegate<Action<IServerPlayer, int, BlockSelection>>(sources);
     }
 
+    /// <summary>Checks Journeyman's placement history before applying a natural-block yield bonus.</summary>
+    internal bool IsUnplaced(BlockPos position) => GetReporter() != null && wasPlaced?.Invoke(position) == false;
+
     /// <summary>Tracks the lifetime of the engine's break event, including any tool replacement.</summary>
     private static void BeginPacket(out (bool Active, IServerPlayer? Player, PatternRoot? Root) __state)
     {

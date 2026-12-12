@@ -9,6 +9,7 @@ All notable changes to this mod.
 - Added optional Journeyman Skills 1.9.1 support for pattern mining. In-game testing confirmed one XP award per eligible removed block, including the block that breaks the Paxel. Journeyman's secondary mining patterns stay inactive during Paxel mining.
 - Added Journeyman Skills woodcutting XP based on the number of eligible logs removed by Paxel tree felling. In-game testing confirmed the woodcutting XP award.
 - Applied Journeyman Skills speed and tool wear perks according to the Paxel's effective tool type. In-game testing confirmed both effects.
+- Applied Journeyman Skills woodcutting and digging yield bonuses per eligible block. In-game testing confirmed the expected yield when felling trees and digging mixed-material patterns.
 
 - Added optional Level UP 3.1.1 support for XP per block removed by pattern mining and for the tree-felling bonus. In-game testing confirmed XP for single-block mining, pattern mining, and tree felling.
 - Added Level UP smithing XP for casts taken from standalone Paxel molds by right-clicking or breaking the mold. In-game testing confirmed one award per cast with single-use molds, reusable molds, and molds in Mold Frame.

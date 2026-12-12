@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
+using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using paxel.src.item;
 
@@ -20,6 +21,8 @@ public sealed class JourneymanWorkCompatibility : ModSystem
     private FieldInfo? skillServer;
     private MethodInfo? getSkillData;
     private MethodInfo? getPerk;
+    private MethodInfo? hasCapstone;
+    private System.Func<Block, string, bool>? matchesBlock;
 
     [ThreadStatic] private static (ItemPaxel Paxel, EnumTool Tool)? work;
 
@@ -42,12 +45,86 @@ public sealed class JourneymanWorkCompatibility : ModSystem
             patcher.Patch(wear, transpiler: new HarmonyMethod(typeof(JourneymanWorkCompatibility), nameof(UseEffectiveTool)));
             server = api;
             listener = api.Event.RegisterGameTickListener(SyncSpeed, 200);
+            InstallYieldHooks(modType.Assembly, api.Logger);
         }
         catch (Exception exception)
         {
             Dispose();
             api.Logger.Warning("Paxel Journeyman work perks unavailable: {0}", exception.Message);
         }
+    }
+
+    /// <summary>Separates Journeyman's wood and digging bonus from the incoming aimed-block multiplier.</summary>
+    private void InstallYieldHooks(Assembly assembly, ILogger logger)
+    {
+        try
+        {
+            Type sources = assembly.GetType("JourneymanSkills.XpSources", throwOnError: true)!;
+            hasCapstone = RequiredMethod(getSkillData!.ReturnType, "Cap", typeof(string), typeof(string));
+            matchesBlock = RequiredMethod(sources, "Is", typeof(Block), typeof(string))
+                .CreateDelegate<System.Func<Block, string, bool>>();
+            var before = RequiredMethod(sources, "OnBreakBlock", typeof(IServerPlayer), typeof(BlockSelection),
+                typeof(float).MakeByRefType(), typeof(EnumHandling).MakeByRefType());
+            patcher!.Patch(before,
+                prefix: new HarmonyMethod(typeof(JourneymanWorkCompatibility), nameof(BeforeNativeYield)),
+                postfix: new HarmonyMethod(typeof(JourneymanWorkCompatibility), nameof(AfterNativeYield)));
+        }
+        catch (Exception exception)
+        {
+            matchesBlock = null;
+            logger.Warning("Paxel Journeyman yield perks unavailable: {0}", exception.Message);
+        }
+    }
+
+    private enum YieldKind { None, Logs, Foliage, Digging }
+
+    /// <summary>Classifies the block with Journeyman's own matching rules.</summary>
+    private YieldKind ClassifyYield(Block block)
+    {
+        var matches = matchesBlock;
+        if (matches == null) return YieldKind.None;
+        if (matches(block, "log-grown-*") || matches(block, "logsection-grown-*")) return YieldKind.Logs;
+        if (matches(block, "leaves-*") || matches(block, "leavesbranchy-*")) return YieldKind.Foliage;
+        return matches(block, "rawclay-*") || matches(block, "peat-*") || matches(block, "saltpeter-*")
+            ? YieldKind.Digging : YieldKind.None;
+    }
+
+    /// <summary>Saves the incoming multiplier before Journeyman evaluates the aimed Paxel block.</summary>
+    private static void BeforeNativeYield(IServerPlayer __0, BlockSelection __1, float __2, out float? __state)
+    {
+        __state = null;
+        if (__0?.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible is not ItemPaxel ||
+            __1?.Position == null || __0.Entity?.World is not { } world) return;
+        var work = world.Api.ModLoader.GetModSystem<JourneymanWorkCompatibility>();
+        if (work?.matchesBlock != null && work.ClassifyYield(world.BlockAccessor.GetBlock(__1.Position)) != YieldKind.None &&
+            world.Api.ModLoader.GetModSystem<JourneymanSkillsCompatibility>()?.IsUnplaced(__1.Position) == true)
+            __state = __2;
+    }
+
+    /// <summary>Removes the aimed-block bonus and preserves Journeyman's zero-drop result for free blocks.</summary>
+    private static void AfterNativeYield(ref float __2, float? __state)
+    {
+        if (__state.HasValue && __2 > 0f) __2 = __state.Value;
+    }
+
+    /// <summary>Applies the eligible wood or digging perk to this block's existing drop multiplier.</summary>
+    internal float ApplyYield(IPlayer? player, Block block, BlockPos position, EnumTool tool, float drops)
+    {
+        if (server == null || player?.WorldData.CurrentGameMode != EnumGameMode.Survival || drops <= 0f) return drops;
+        var kind = ClassifyYield(block);
+        if (kind == YieldKind.None || kind == YieldKind.Logs && tool != EnumTool.Axe ||
+            server.ModLoader.GetModSystem<JourneymanSkillsCompatibility>()?.IsUnplaced(position) != true ||
+            skillServer?.GetValue(journeyman) is not { } skills ||
+            getSkillData?.Invoke(skills, new object[] { player }) is not { } data) return drops;
+
+        float bonus = kind switch
+        {
+            YieldKind.Logs => ReadPerk(data, "woodcutting", "lumberjack") +
+                (hasCapstone?.Invoke(data, new object[] { "woodcutting", "lumberbaron" }) is true ? 0.2f : 0f),
+            YieldKind.Foliage => ReadPerk(data, "woodcutting", "canopygleaner"),
+            _ => ReadPerk(data, "digging", "claydigger")
+        };
+        return drops * (1f + Math.Max(0f, bonus));
     }
 
     /// <summary>Reads the learned perks from Journeyman's server data and syncs changed values.</summary>
