@@ -79,7 +79,7 @@ Standalone Paxel molds use the native xSkills casting path. Casting XP and reduc
 
 Automated checks are maintained in the local development workspace and are not included in this repository. They use minimal compiled stand-ins for the optional mods and do not replace testing with the actual fork DLLs. For further testing, compare stone/ore, soil, and whole-tree mining with vanilla tools, and test two players using the same Paxel material.
 
-## Level UP, Seraph Leveling, Ardyn Leveling, and Journeyman Skills
+## Leveling mod compatibility
 
 These integrations activate when the corresponding mod is loaded.
 
@@ -88,9 +88,10 @@ These integrations activate when the corresponding mod is loaded.
 | Level UP 3.1.1 | Uses Level UP's configured XP for each block removed by pattern mining and awards its tree-felling bonus once per successful fell. Level UP's native hooks apply mining-speed and ore-yield bonuses. | XP for single-block mining, pattern mining, and tree felling. Mining-speed and ore-yield bonuses in both single-block and pattern mining. |
 | Seraph Leveling 1.24.1 | Reports eligible stone and ore blocks removed by pattern mining through Seraph's progression rules. Progress is tracked per player and Paxel item code. Vintage Story applies Seraph's mining-speed bonus when the targeted block is stone or ore. | Mining progress credited to the Paxel variant used. Mining-speed bonus in both single-block and pattern mining. |
 | Journeyman Skills 1.9.1 | Reports removed pattern blocks to Journeyman's progression rules. Paxel controls target selection while mining. Tree felling reports the number of eligible logs actually removed. Speed and tool wear perks follow the effective tool type. | One XP award per eligible removed pattern block, including the block that breaks the Paxel. Secondary mining patterns stayed inactive. Woodcutting XP, mining speed, and tool wear. |
+| Ardyn Leveling 1.0.81 | Uses Ardyn's rules for naturally occurring diggable blocks and for natural logs and foliage removed during tree felling. Rock mining uses Ardyn's native hook. Speed and wear talents use the Paxel's effective tool type for the target block, including axe wear during tree felling. | Digging, tree-felling, and rock-mining XP, plus mining speed and tool wear. |
+| Prosequor 1.1.7 | Supplies Prosequor's XP rules with the tool type used for each removed block, including the axe context for felled trunks. | One XP award per eligible rock, ore, or digging block in single-block and pattern mining, including the block that breaks the Paxel. Forestry XP and speed, tool wear, and yield bonuses were also confirmed. |
 
 With Journeyman Skills, Paxel applies woodcutting and digging yield bonuses to each eligible block. Logs and foliage receive their respective bonuses during tree felling. In a mixed digging pattern, each block receives the bonus its own material qualifies for. In-game testing confirmed both cases.
-| Ardyn Leveling 1.0.81 | Uses Ardyn's rules for naturally occurring diggable blocks and for natural logs and foliage removed during tree felling. Rock mining uses Ardyn's native hook. Speed and wear talents use the Paxel's effective tool type for the target block, including axe wear during tree felling. | Digging, tree-felling, and rock-mining XP, plus mining speed and tool wear. |
 
 Level UP awards smithing XP when a finished Paxel head is taken from a reusable mold or obtained by breaking a single-use mold. Paxel uses Level UP's configured reward, with a default of 10 XP per head when no rule matches. Mold Frame handles framed casts and takes precedence when its standalone collection hook is active. In-game testing confirmed one XP award per cast in all three setups.
 
@@ -103,6 +104,10 @@ In-game testing with Ardyn Leveling 1.0.81 confirmed that casting talents work w
 The combined gameplay test used xSkills Fork 1.1.16, Level UP 3.1.1, Seraph Leveling 1.24.1, and Ardyn Leveling 1.0.81 together. Each mod awarded XP once for its eligible actions. Tool wear and casting metal consumption behaved as expected with all four mods active.
 
 A follow-up gameplay test added Journeyman Skills 1.9.1 to that setup. With all five mods active, each mod awarded XP once per eligible action, mining removed only the Paxel pattern's targets, and tool wear behaved as expected.
+
+Prosequor awards metalworking XP when the cast hardens. In-game testing confirmed this for standalone Paxel molds and Paxel molds in **Mold Frame**, where the separate mod handles the award. Tree-felling tests also confirmed that the number of trunks felled when the Paxel breaks is limited by its remaining durability.
+
+A further gameplay test confirmed that Paxel works with all six leveling mods active together: xSkills Fork, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor.
 
 ## Translations
 

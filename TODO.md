@@ -40,6 +40,11 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Journeyman Skills 1.9.1 — Apply speed and wear perks for the effective Paxel tool type and verify both effects in-game.
 - [x] Journeyman Skills 1.9.1 — Verify in-game that woodcutting and digging yield bonuses are applied per eligible block during tree felling and mixed-material digging.
 - [x] Test Journeyman Skills together with xSkills Fork, Level UP, Seraph Leveling, and Ardyn Leveling. Confirm one XP award per mod for eligible actions, no secondary mining patterns, and expected tool wear.
+- [x] Prosequor 1.1.7 — Confirm one XP award per eligible rock, ore, or digging block in single-block and pattern mining, including the block that breaks the Paxel.
+- [x] Prosequor 1.1.7 — Confirm forestry XP during tree felling and verify that remaining durability limits the number of trunks felled when the Paxel breaks.
+- [x] Prosequor 1.1.7 — Confirm speed, tool wear, and yield bonuses in-game.
+- [x] Prosequor 1.1.7 — Confirm metalworking XP when casts harden in standalone Paxel molds and in Paxel molds in Mold Frame.
+- [x] Test Paxel with all six leveling mods active together: xSkills Fork, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor.
 
 ## Frame extraction
 

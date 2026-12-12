@@ -23,6 +23,9 @@ All notable changes to this mod.
 - Verified Ardyn's casting talents and one XP award per cast with both standalone and framed Paxel molds.
 - Verified xSkills Fork, Level UP, Seraph Leveling, and Ardyn Leveling together in-game. Each mod awarded XP once for its eligible actions, and tool wear and metal consumption behaved as expected.
 - Verified the same setup with Journeyman Skills also active. Each of the five mods awarded XP once per eligible action, Paxel kept control of mining patterns, and tool wear behaved as expected.
+- Added optional Prosequor 1.1.7 support. In-game testing confirmed one XP award per eligible rock, ore, or digging block removed in single-block and pattern mining, including the block that breaks the Paxel. Tree felling awarded forestry XP, and the number of trunks felled on tool break matched the remaining durability.
+- Verified Prosequor's speed, tool wear, and yield bonuses in-game. Metalworking XP was awarded when casts hardened in standalone Paxel molds and in the separate Mold Frame mod.
+- Verified Paxel in-game with all six leveling mods active together: xSkills Fork, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor.
 
 - Relaunched Paxel with support limited to vanilla Vintage Story tools and materials for now.
 - Changed the mod ID and asset domain to `paxel` and named the creative inventory tab **Paxel** in all 34 locales.
