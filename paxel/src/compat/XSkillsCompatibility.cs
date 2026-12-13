@@ -31,7 +31,9 @@ namespace paxel.src.compat
         /// <summary>Installs the compatibility patches for the first caller and shares them with subsequent callers.</summary>
         public static bool Acquire(ICoreAPI api)
         {
-            if (!api.ModLoader.IsModEnabled("xlibfork") && !api.ModLoader.IsModEnabled("xskillsfork")) return false;
+            bool xSkills = api.ModLoader.IsModEnabled("xlibfork") || api.ModLoader.IsModEnabled("xskillsfork");
+            bool nullSkills = api.ModLoader.IsModEnabled("nullskills");
+            if (!xSkills && !nullSkills) return false;
 
             lock (Gate)
             {
@@ -44,8 +46,9 @@ namespace paxel.src.compat
                 harmony = new Harmony(HarmonyId);
                 try
                 {
-                    Install(harmony, api.Logger);
-                    enabled = true;
+                    if (xSkills) Install(harmony, api.Logger);
+                    if (nullSkills) InstallPatternGuard(harmony, api.Logger, "NullSkills.Skills.PickaxeBehavior", "Null Skills");
+                    enabled = xSkills;
                     users = 1;
                     return true;
                 }
@@ -54,7 +57,7 @@ namespace paxel.src.compat
                     harmony.UnpatchAll(HarmonyId);
                     harmony = null;
                     treeDurability = null;
-                    api.Logger.Warning("Paxel xSkills compatibility could not be enabled: {0}", exception.Message);
+                    api.Logger.Warning("Paxel skill fork compatibility could not be enabled: {0}", exception.Message);
                     return false;
                 }
             }
@@ -126,12 +129,32 @@ namespace paxel.src.compat
                 finalizer: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AfterBlockBreaking)));
 
             BindTreeDurability();
-            Type? pickaxeBehavior = FindType("XSkills.PickaxeBehavior");
-            MethodInfo? nativeMode = pickaxeBehavior == null ? null : AccessTools.DeclaredMethod(pickaxeBehavior, "GetToolModeItem");
-            if (nativeMode != null)
-                patcher.Patch(nativeMode, prefix: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AllowNativePattern)));
+            InstallPatternGuard(patcher, logger, "XSkills.PickaxeBehavior", "xSkills");
             logger.Notification("Paxel xSkills compatibility enabled: {0} tool readers patched; tree durability hook: {1}.",
                 patched, treeDurability != null ? "active" : "pending or unavailable");
+        }
+
+        /// <summary>Blocks a skill fork's optional extra mining modes while leaving its block XP hooks active.</summary>
+        private static void InstallPatternGuard(Harmony patcher, ILogger logger, string typeName, string modName)
+        {
+            Type? pickaxeBehavior = FindType(typeName);
+            MethodInfo? nativeMode = pickaxeBehavior == null ? null : AccessTools.DeclaredMethod(pickaxeBehavior, "GetToolModeItem");
+            if (nativeMode == null)
+            {
+                logger.Warning("Paxel {0} pattern guard unavailable: {1}.GetToolModeItem was not found.", modName, typeName);
+                return;
+            }
+
+            try
+            {
+                patcher.Patch(nativeMode, prefix: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AllowNativePattern)));
+                logger.Notification("Paxel {0} pattern guard enabled.", modName);
+            }
+            catch (Exception exception)
+            {
+                patcher.Unpatch(nativeMode, HarmonyPatchType.Prefix, HarmonyId);
+                logger.Warning("Paxel {0} pattern guard unavailable: {1}", modName, exception.Message);
+            }
         }
 
         /// <summary>Finds the xSkills tree durability hook after its patch becomes active.</summary>
@@ -185,7 +208,7 @@ namespace paxel.src.compat
                 : collectible.Tool;
         }
 
-        /// <summary>Suppresses xSkills pattern selection for Paxels to avoid duplicate area mining.</summary>
+        /// <summary>Suppresses skill fork pattern selection for Paxels to avoid duplicate area mining.</summary>
         private static bool AllowNativePattern(ItemSlot slot, ref SkillItem? __result)
         {
             if (slot?.Itemstack?.Collectible is not ItemPaxel) return true;
