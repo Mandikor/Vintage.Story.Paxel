@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using paxel.src.item;
 using Vintagestory.API.Common.Entities;
@@ -24,6 +25,8 @@ namespace paxel.src.compat
         private static int users;
         private static volatile bool enabled;
         private static Action<CollectibleObject, Block, IWorldAccessor, Entity, ItemSlot>? treeDurability;
+        private static ConstructorInfo? nullSkillsToolConstructor;
+        private static readonly ConditionalWeakTable<CollectibleObject, CollectibleBehavior> NullSkillsTools = new();
 
         [ThreadStatic]
         private static ToolContext? current;
@@ -47,8 +50,13 @@ namespace paxel.src.compat
                 try
                 {
                     if (xSkills) Install(harmony, api.Logger);
-                    if (nullSkills) InstallPatternGuard(harmony, api.Logger, "NullSkills.Skills.PickaxeBehavior", "Null Skills");
-                    enabled = xSkills;
+                    if (nullSkills) InstallNullSkills(harmony, api.Logger);
+                    // Enter before the forks' speed prefixes and restore even on exceptions.
+                    MethodInfo breaking = AccessTools.Method(typeof(Block), nameof(Block.OnGettingBroken));
+                    harmony.Patch(breaking,
+                        prefix: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(BeforeBlockBreaking)) { priority = Priority.First },
+                        finalizer: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AfterBlockBreaking)));
+                    enabled = true;
                     users = 1;
                     return true;
                 }
@@ -57,6 +65,8 @@ namespace paxel.src.compat
                     harmony.UnpatchAll(HarmonyId);
                     harmony = null;
                     treeDurability = null;
+                    nullSkillsToolConstructor = null;
+                    NullSkillsTools.Clear();
                     api.Logger.Warning("Paxel skill fork compatibility could not be enabled: {0}", exception.Message);
                     return false;
                 }
@@ -73,6 +83,8 @@ namespace paxel.src.compat
                 harmony?.UnpatchAll(HarmonyId);
                 harmony = null;
                 treeDurability = null;
+                nullSkillsToolConstructor = null;
+                NullSkillsTools.Clear();
                 current = null;
             }
         }
@@ -101,37 +113,52 @@ namespace paxel.src.compat
                 ("XSkills.XSkillsToolBehavior", "OnDamageItem")
             })
             {
-                Type? type = FindType(target.Item1);
-                if (type == null) continue;
-                MethodInfo? method = AccessTools.DeclaredMethod(type, target.Item2);
-                if (method == null)
-                {
-                    logger.Warning("Paxel xSkills compatibility: unsupported method {0}.{1}.", target.Item1, target.Item2);
-                    continue;
-                }
-
-                try
-                {
-                    patcher.Patch(method, transpiler: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(ReplaceToolReads)));
-                    patched++;
-                }
-                catch (Exception exception)
-                {
-                    patcher.Unpatch(method, HarmonyPatchType.Transpiler, HarmonyId);
-                    logger.Warning("Paxel xSkills compatibility skipped {0}.{1}: {2}", target.Item1, target.Item2, exception.Message);
-                }
+                if (PatchToolReader(patcher, logger, FindType(target.Item1), target.Item2)) patched++;
             }
-
-            // Enter before xLib's normal-priority speed prefix; restore even on exceptions.
-            MethodInfo breaking = AccessTools.Method(typeof(Block), nameof(Block.OnGettingBroken));
-            patcher.Patch(breaking,
-                prefix: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(BeforeBlockBreaking)) { priority = Priority.First },
-                finalizer: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AfterBlockBreaking)));
 
             BindTreeDurability();
             InstallPatternGuard(patcher, logger, "XSkills.PickaxeBehavior", "xSkills");
             logger.Notification("Paxel xSkills compatibility enabled: {0} tool readers patched; tree durability hook: {1}.",
                 patched, treeDurability != null ? "active" : "pending or unavailable");
+        }
+
+        /// <summary>Connects Null Skills' speed and wear logic to Paxel's current target tool.</summary>
+        private static void InstallNullSkills(Harmony patcher, ILogger logger)
+        {
+            InstallPatternGuard(patcher, logger, "NullSkills.Skills.PickaxeBehavior", "Null Skills");
+            PatchToolReader(patcher, logger, FindType("NullSkills.Lib.Effects.BlockOnGettingBrokenPatch"), "Prefix");
+            PatchToolReader(patcher, logger, FindType("NullSkills.Lib.Effects.LibToolBehavior"), "OnGetMiningSpeed");
+            PatchToolReader(patcher, logger, FindType("NullSkills.Skills.CollectingBehavior"), "OnBlockBroken");
+
+            var toolBehavior = FindType("NullSkills.Skills.SkillsToolBehavior");
+            if (PatchToolReader(patcher, logger, toolBehavior, "OnDamageItem"))
+                nullSkillsToolConstructor = toolBehavior?.GetConstructor(new[] { typeof(CollectibleObject) });
+            if (nullSkillsToolConstructor == null)
+                logger.Warning("Paxel Null Skills tree wear integration unavailable.");
+        }
+
+        /// <summary>Replaces direct tool field reads in one optional mod hook.</summary>
+        private static bool PatchToolReader(Harmony patcher, ILogger logger, Type? type, string name)
+        {
+            if (type == null) return false;
+            MethodInfo? method = AccessTools.DeclaredMethod(type, name);
+            if (method == null)
+            {
+                logger.Warning("Paxel skill fork compatibility: unsupported method {0}.{1}.", type.FullName, name);
+                return false;
+            }
+
+            try
+            {
+                patcher.Patch(method, transpiler: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(ReplaceToolReads)));
+                return true;
+            }
+            catch (Exception exception)
+            {
+                patcher.Unpatch(method, HarmonyPatchType.Transpiler, HarmonyId);
+                logger.Warning("Paxel skill fork compatibility skipped {0}.{1}: {2}", type.FullName, name, exception.Message);
+                return false;
+            }
         }
 
         /// <summary>Blocks a skill fork's optional extra mining modes while leaving its block XP hooks active.</summary>
@@ -218,12 +245,32 @@ namespace paxel.src.compat
 
         /// <summary>Creates a scoped tool context for an eligible Paxel and target block.</summary>
         public static ToolContext? ForBlock(ItemSlot? slot, Block? block, IWorldAccessor? world, BlockPos? pos)
+            => ForTarget(slot?.Itemstack?.Collectible, block, world, pos);
+
+        /// <summary>Supplies the effective tool type for a direct mining-speed query.</summary>
+        internal static ToolContext? ForTarget(CollectibleObject? collectible, Block? block, IWorldAccessor? world, BlockPos? pos)
         {
-            if (!enabled || slot?.Itemstack?.Collectible is not ItemPaxel paxel || block == null) return null;
+            if (!enabled || collectible is not ItemPaxel paxel || block == null) return null;
             EnumBlockMaterial material = world != null && pos != null
                 ? block.GetBlockMaterial(world.BlockAccessor, pos)
                 : block.BlockMaterial;
             return new ToolContext(paxel, ItemPaxel.ToolForMaterial(material));
+        }
+
+        /// <summary>Uses Null Skills' native wear calculation before a felled trunk can break the tool.</summary>
+        internal static int TreeDamageAmount(CollectibleObject collectible, IWorldAccessor world, Entity worker, ItemSlot slot)
+        {
+            var constructor = nullSkillsToolConstructor;
+            if (world.Side != EnumAppSide.Server || constructor == null ||
+                collectible.CollectibleBehaviors.Any(behavior => constructor.DeclaringType!.IsInstanceOfType(behavior)))
+                return 1;
+
+            var tool = NullSkillsTools.GetValue(collectible,
+                item => (CollectibleBehavior)constructor.Invoke(new object[] { item }));
+            int amount = 1;
+            var handling = EnumHandling.PassThrough;
+            tool.OnDamageItem(world, worker, slot, ref amount, ref handling);
+            return amount;
         }
 
         /// <summary>Sets up the contextual tool selection before the game's block-breaking hooks run.</summary>

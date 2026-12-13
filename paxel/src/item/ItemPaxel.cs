@@ -234,6 +234,7 @@ namespace paxel.src.item
         /// <summary>Runs normal mining-speed calculation with optional Ardyn and Journeyman perks.</summary>
         public override float GetMiningSpeed(IItemStack itemstack, BlockSelection blockSel, Block block, IPlayer forPlayer)
         {
+            using var toolContext = XSkillsCompatibility.ForTarget(this, block, forPlayer?.Entity?.World, blockSel?.Position);
             using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
             float speed = base.GetMiningSpeed(itemstack, blockSel, block, forPlayer);
             return speed * JourneymanWorkCompatibility.SpeedMultiplier(api, forPlayer,
@@ -397,10 +398,14 @@ namespace paxel.src.item
                 if (damageable && isLog)
                 {
                     ItemStack damagedStack = itemslot.Itemstack;
-                    using (JourneymanWorkCompatibility.ForBlock(api, this, EnumTool.Axe))
-                    using (ArdynWorkCompatibility.ForBlock(api, this, block, byEntity, ardyn?.TreeWorkerField))
-                        DamageItem(world, byEntity, itemslot);
-                    XSkillsCompatibility.AfterTreeDamage(this, block, world, byEntity, itemslot, damagedStack);
+                    int amount = XSkillsCompatibility.TreeDamageAmount(this, world, byEntity, itemslot);
+                    if (amount > 0)
+                    {
+                        using (JourneymanWorkCompatibility.ForBlock(api, this, EnumTool.Axe))
+                        using (ArdynWorkCompatibility.ForBlock(api, this, block, byEntity, ardyn?.TreeWorkerField))
+                            DamageItem(world, byEntity, itemslot, amount);
+                        XSkillsCompatibility.AfterTreeDamage(this, block, world, byEntity, itemslot, damagedStack);
+                    }
                     if (itemslot.Itemstack == null) axeHasDurability = false;
                 }
 
