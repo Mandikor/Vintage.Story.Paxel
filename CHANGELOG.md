@@ -6,6 +6,7 @@ All notable changes to this mod.
 
 **Starting a new world with Paxel 2.0.0 is strongly recommended.** Compatibility with worlds that used an earlier version of Paxel or Paxel Vanilla is unverified.
 
+- Verified that a new single-player world starts successfully with the `paxel_v2.0.0.zip` release package.
 - Added optional Journeyman Skills 1.9.1 support for pattern mining. In-game testing confirmed one XP award per eligible removed block, including the block that breaks the Paxel. Journeyman's secondary mining patterns stay inactive during Paxel mining.
 - Added Journeyman Skills woodcutting XP based on the number of eligible logs removed by Paxel tree felling. In-game testing confirmed the woodcutting XP award.
 - Applied Journeyman Skills speed and tool wear perks according to the Paxel's effective tool type. In-game testing confirmed both effects.

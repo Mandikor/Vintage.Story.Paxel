@@ -6,6 +6,8 @@ Paxel 2.0.0 uses the mod ID `paxel` and declares Vintage Story 1.22.0 as its gam
 
 **Starting a new world with Paxel 2.0.0 is strongly recommended.** Compatibility with worlds that used an earlier version of Paxel or Paxel Vanilla is unverified.
 
+The `paxel_v2.0.0.zip` release package was tested successfully by starting a new single-player world. Multiplayer validation remains pending.
+
 ## Paxel molds
 
 Paxel molds, their casting recipes, clay colors, and the `MoldSingleUse` setting remain part of this mod. The mold frame is now provided by the separate **Mold Frame** mod; Paxel no longer registers a frame block, recipe, renderer, or frame-specific casting adapter. The standalone molds continue to use native game and xSkills casting behavior. The single-player smoke test after removing the frame implementation was confirmed successful.

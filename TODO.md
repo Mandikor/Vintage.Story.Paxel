@@ -61,6 +61,10 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Complete a single-player smoke test after removing the frame implementation. The post-extraction gameplay test was confirmed successful.
 - [x] Verify in-game that Paxel molds can be inserted into and removed from the separate Mold Frame, filled, and used to cast Paxel heads. With the default settings, fire clay molds remain reusable and other molds break when the cast head is collected. Empty and filled molds above the consumed mold slide down.
 
+## Release package validation
+
+- [x] Verify that a new single-player world starts successfully with the `paxel_v2.0.0.zip` release package.
+
 ## Multiplayer validation
 
 - [ ] Test two players using Paxels of the same material with different mining modes and target materials.
