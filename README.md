@@ -90,6 +90,7 @@ These integrations activate when the corresponding mod is loaded.
 | Journeyman Skills 1.9.1 | Reports removed pattern blocks to Journeyman's progression rules. Paxel controls target selection while mining. Tree felling reports the number of eligible logs actually removed. Speed and tool wear perks follow the effective tool type. | One XP award per eligible removed pattern block, including the block that breaks the Paxel. Secondary mining patterns stayed inactive. Woodcutting XP, mining speed, and tool wear. |
 | Ardyn Leveling 1.0.81 | Uses Ardyn's rules for naturally occurring diggable blocks and for natural logs and foliage removed during tree felling. Rock mining uses Ardyn's native hook. Speed and wear talents use the Paxel's effective tool type for the target block, including axe wear during tree felling. | Digging, tree-felling, and rock-mining XP, plus mining speed and tool wear. |
 | Prosequor 1.1.7 | Supplies Prosequor's XP rules with the tool type used for each removed block, including the axe context for felled trunks. | One XP award per eligible rock, ore, or digging block in single-block and pattern mining, including the block that breaks the Paxel. Forestry XP and speed, tool wear, and yield bonuses were also confirmed. |
+| Null Skills 0.4.12 | Uses Null Skills' native block XP, blocks its extra vein and tunnel mining for Paxel, and supplies the effective tool type for speed bonuses. Applies the forestry wear bonus before deducting durability during tree felling. | XP once per eligible block in single-block mining, pattern mining, and tree felling, including the final block or trunk on tool break. Tool-specific speed, wear, and yield bonuses were also verified. |
 
 With Journeyman Skills, Paxel applies woodcutting and digging yield bonuses to each eligible block. Logs and foliage receive their respective bonuses during tree felling. In a mixed digging pattern, each block receives the bonus its own material qualifies for. In-game testing confirmed both cases.
 
@@ -107,7 +108,11 @@ A follow-up gameplay test added Journeyman Skills 1.9.1 to that setup. With all 
 
 Prosequor awards metalworking XP when the cast hardens. In-game testing confirmed this for standalone Paxel molds and Paxel molds in **Mold Frame**, where the separate mod handles the award. Tree-felling tests also confirmed that the number of trunks felled when the Paxel breaks is limited by its remaining durability.
 
-A further gameplay test confirmed that Paxel works with all six leveling mods active together: xSkills Fork, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor.
+Null Skills awards metalworking XP and applies its Smelter bonus during pouring. Both were verified once per amount of metal transferred into standalone Paxel molds and Paxel molds in **Mold Frame**. The separate Mold Frame mod handles its embedded molds.
+
+Two six-mod setups passed gameplay testing. One used **xSkills Fork** and the other used **Null Skills**. Both used Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor. In the Null Skills setup, each mod awarded XP once per eligible action.
+
+**Keep xSkills Fork and XLib Fork disabled when using Null Skills 0.4.12.** Loading it alongside xSkills Fork 1.1.16 and XLib Fork 1.0.44 caused duplicate entity behavior registrations (`Affected` and `disassemblable`) during startup.
 
 ## Translations
 

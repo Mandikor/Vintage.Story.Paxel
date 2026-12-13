@@ -45,6 +45,11 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Prosequor 1.1.7 — Confirm speed, tool wear, and yield bonuses in-game.
 - [x] Prosequor 1.1.7 — Confirm metalworking XP when casts harden in standalone Paxel molds and in Paxel molds in Mold Frame.
 - [x] Test Paxel with all six leveling mods active together: xSkills Fork, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor.
+- [x] Null Skills 0.4.12 — Confirm one XP award per eligible block or trunk in single-block mining, pattern mining, and tree felling, including the last target on tool break. Verify that vein and tunnel modes trigger no extra mining.
+- [x] Null Skills 0.4.12 — Confirm tool-specific speed, wear, and yield bonuses. Verify that the forestry wear bonus can save the last durability point.
+- [x] Null Skills 0.4.12 — Confirm metalworking XP and the Smelter bonus once per amount of metal poured into standalone Paxel molds or Paxel molds in Mold Frame.
+- [x] Test Null Skills with Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor. Confirm one XP award per mod per eligible action.
+- [x] Verify the startup conflict when Null Skills 0.4.12 loads alongside xSkills Fork 1.1.16 and XLib Fork 1.0.44. The two forks share entity behavior registrations. Keep xSkills Fork and XLib Fork disabled in the Null Skills setup.
 
 ## Frame extraction
 

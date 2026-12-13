@@ -26,6 +26,9 @@ All notable changes to this mod.
 - Added optional Prosequor 1.1.7 support. In-game testing confirmed one XP award per eligible rock, ore, or digging block removed in single-block and pattern mining, including the block that breaks the Paxel. Tree felling awarded forestry XP, and the number of trunks felled on tool break matched the remaining durability.
 - Verified Prosequor's speed, tool wear, and yield bonuses in-game. Metalworking XP was awarded when casts hardened in standalone Paxel molds and in the separate Mold Frame mod.
 - Verified Paxel in-game with all six leveling mods active together: xSkills Fork, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor.
+- Added optional Null Skills 0.4.12 support. Gameplay tests confirmed one XP award per eligible block or trunk, including the last one on tool break, and no extra mining from Null Skills' vein or tunnel modes.
+- Verified tool-specific mining speed, wear, and yield bonuses with Null Skills. Its forestry wear bonus can save the last durability point. Verified metalworking XP and the Smelter bonus once per amount of metal poured into standalone Paxel molds or Paxel molds in Mold Frame.
+- Verified a second six-mod setup with Null Skills, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor. Each mod awarded XP once per eligible action. Keep xSkills Fork 1.1.16 and XLib Fork 1.0.44 disabled in this setup because their shared entity behavior registrations conflict with Null Skills during startup.
 
 - Relaunched Paxel with support limited to vanilla Vintage Story tools and materials for now.
 - Changed the mod ID and asset domain to `paxel` and named the creative inventory tab **Paxel** in all 34 locales.
