@@ -40,6 +40,15 @@ public partial class ItemPaxel
 
     private string? PaxelMaterial => Variant?["material"] ?? Code?.Path.Replace("paxel-", "");
 
+    /// <summary>Resolves the matching Paxel head independently of the handle material.</summary>
+    internal Item? ResolveToolsmithHead()
+    {
+        string? material = PaxelMaterial;
+        if (string.IsNullOrEmpty(material)) return null;
+        if (material.StartsWith("bone-", StringComparison.Ordinal)) material = material[5..];
+        return api.World.GetItem(new AssetLocation("paxel", "paxelhead-" + material));
+    }
+
     /// <summary>Returns the saved mode after applying the feature toggle and material limits.</summary>
     public int MiningMode(ItemSlot slot) => Settings(api).Enabled
         ? RestrictMode(PaxelMaterial, slot?.Itemstack?.Attributes.GetInt(ModeKey) ?? 0) : 0;

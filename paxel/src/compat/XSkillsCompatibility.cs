@@ -24,6 +24,7 @@ namespace paxel.src.compat
         private static Harmony? harmony;
         private static int users;
         private static volatile bool enabled;
+        private static bool toolsmith;
         private static Action<CollectibleObject, Block, IWorldAccessor, Entity, ItemSlot>? treeDurability;
         private static ConstructorInfo? nullSkillsToolConstructor;
         private static readonly ConditionalWeakTable<CollectibleObject, CollectibleBehavior> NullSkillsTools = new();
@@ -51,6 +52,12 @@ namespace paxel.src.compat
                 {
                     if (xSkills) Install(harmony, api.Logger);
                     if (nullSkills) InstallNullSkills(harmony, api.Logger);
+                    toolsmith = api.ModLoader.IsModEnabled("toolsmith");
+                    if (toolsmith)
+                    {
+                        if (xSkills) GuardRefund(harmony, api.Logger, "XSkills.CollectibleObjectPatch");
+                        if (nullSkills) GuardRefund(harmony, api.Logger, "NullSkills.Skills.CollectibleObjectPatch");
+                    }
                     // Enter before the forks' speed prefixes and restore even on exceptions.
                     MethodInfo breaking = AccessTools.Method(typeof(Block), nameof(Block.OnGettingBroken));
                     harmony.Patch(breaking,
@@ -80,6 +87,7 @@ namespace paxel.src.compat
             {
                 if (users == 0 || --users > 0) return;
                 enabled = false;
+                toolsmith = false;
                 harmony?.UnpatchAll(HarmonyId);
                 harmony = null;
                 treeDurability = null;
@@ -184,12 +192,37 @@ namespace paxel.src.compat
             }
         }
 
+        /// <summary>Resolves the block wear refund overload shared by both skill forks.</summary>
+        private static MethodInfo? RefundMethod(string typeName) =>
+            FindType(typeName)?.GetMethod("Postfix", BindingFlags.Public | BindingFlags.Static,
+                null, new[] { typeof(CollectibleObject), typeof(Block), typeof(IWorldAccessor), typeof(Entity), typeof(ItemSlot) }, null);
+
+        /// <summary>Guards the fork's refund before it can write an unearned durability point.</summary>
+        private static void GuardRefund(Harmony patcher, ILogger logger, string typeName)
+        {
+            var refund = RefundMethod(typeName);
+            if (refund == null)
+            {
+                logger.Warning("Paxel Toolsmith refund hook unavailable for {0}.", typeName);
+                return;
+            }
+            patcher.Patch(refund, prefix: new HarmonyMethod(typeof(XSkillsCompatibility), nameof(AllowRefund)));
+        }
+
+        /// <summary>Only the original Paxel can recover a point lost on this target.</summary>
+        private static bool AllowRefund(CollectibleObject __0, ItemSlot __4)
+        {
+            var context = current;
+            if (context?.OriginalStack == null || !ReferenceEquals(context.Collectible, __0) ||
+                !ReferenceEquals(context.Slot, __4)) return true;
+            return ReferenceEquals(context.OriginalStack, __4.Itemstack) &&
+                __0.GetRemainingDurability(context.OriginalStack) < context.HeadBefore;
+        }
+
         /// <summary>Finds the xSkills tree durability hook after its patch becomes active.</summary>
         private static void BindTreeDurability()
         {
-            Type? collectiblePatch = FindType("XSkills.CollectibleObjectPatch");
-            MethodInfo? durability = collectiblePatch?.GetMethod("Postfix", BindingFlags.Public | BindingFlags.Static,
-                null, new[] { typeof(CollectibleObject), typeof(Block), typeof(IWorldAccessor), typeof(Entity), typeof(ItemSlot) }, null);
+            MethodInfo? durability = RefundMethod("XSkills.CollectibleObjectPatch");
             MethodInfo brokenWith = AccessTools.Method(typeof(CollectibleObject), nameof(CollectibleObject.OnBlockBrokenWith));
             if (durability != null && Harmony.GetPatchInfo(brokenWith)?.Postfixes.Any(p => p.PatchMethod == durability) == true)
             {
@@ -245,7 +278,16 @@ namespace paxel.src.compat
 
         /// <summary>Creates a scoped tool context for an eligible Paxel and target block.</summary>
         public static ToolContext? ForBlock(ItemSlot? slot, Block? block, IWorldAccessor? world, BlockPos? pos)
-            => ForTarget(slot?.Itemstack?.Collectible, block, world, pos);
+        {
+            var context = ForTarget(slot?.Itemstack?.Collectible, block, world, pos);
+            if (toolsmith && context != null && slot?.Itemstack is { } stack)
+            {
+                context.Slot = slot;
+                context.OriginalStack = stack;
+                context.HeadBefore = context.Collectible.GetRemainingDurability(stack);
+            }
+            return context;
+        }
 
         /// <summary>Supplies the effective tool type for a direct mining-speed query.</summary>
         internal static ToolContext? ForTarget(CollectibleObject? collectible, Block? block, IWorldAccessor? world, BlockPos? pos)
@@ -304,6 +346,9 @@ namespace paxel.src.compat
         {
             internal readonly CollectibleObject Collectible;
             internal readonly EnumTool Tool;
+            internal ItemSlot? Slot;
+            internal ItemStack? OriginalStack;
+            internal int HeadBefore;
             private readonly ToolContext? previous;
             private bool disposed;
 
