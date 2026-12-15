@@ -51,6 +51,12 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Test Null Skills with Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor. Confirm one XP award per mod per eligible action.
 - [x] Verify the startup conflict when Null Skills 0.4.12 loads alongside xSkills Fork 1.1.16 and XLib Fork 1.0.44. The two forks share entity behavior registrations. Keep xSkills Fork and XLib Fork disabled in the Null Skills setup.
 
+## Toolsmith 1.2.20 compatibility
+
+- [x] Assemble a copper Paxel at the Toolsmith workbench and confirm that its mining modes work.
+- [x] Confirm that sharpening affects mining speed and that the head, handle, and binding wear down during single-block and pattern mining.
+- [x] Verify that breaking a component stops both pattern mining and tree felling and returns the surviving parts.
+
 ## Frame extraction
 
 - [x] Back up the original Paxel implementation on the GitHub branch dev-backup.

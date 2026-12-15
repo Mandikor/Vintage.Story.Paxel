@@ -59,6 +59,12 @@ The preview uses the same target calculation and disappears when looking away, c
 
 Pattern mining takes the normal break time multiplied by the square root of the eligible target count. Four eligible blocks take twice as long as one, and nine take three times as long. During mining, eligible targets show the game's crack overlay in sync with the aimed block's progress. The cracks also appear with the colored preview disabled. In-game testing confirmed the crack display and the longer breaking time.
 
+## Toolsmith
+
+Toolsmith 1.2.20 includes support for Paxel. You can assemble a Paxel at the Toolsmith workbench and use its mining modes as usual.
+
+In-game tests with a copper Paxel confirmed that sharpening affects mining speed and that the head, handle, and binding wear down during single-block and pattern mining. When a component broke during pattern mining or tree felling, the action stopped and Toolsmith returned the surviving parts.
+
 ## xSkills Fork / xLib Fork
 
 Compatibility activates automatically when `xskillsfork` or `xlibfork` is loaded. Without these mods, no compatibility patches are installed. There is no additional hard mod dependency or compatibility configuration switch.
