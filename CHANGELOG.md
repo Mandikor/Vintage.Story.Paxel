@@ -2,7 +2,7 @@
 
 All notable changes to this mod.
 
-## Unreleased
+## 2.0.1
 
 - Fixed head recovery for existing Paxels crafted outside Toolsmith. In-game tests confirmed that Toolsmith 1.2.20 returns the matching Paxel head for both stone and metal tools.
 - Limited durability refunds to the wear Toolsmith applied to the Paxel head on each block or trunk. Separate gameplay tests with xSkills Fork 1.1.16 and Null Skills 0.4.12 confirmed correct durability calculations without self-repair.

@@ -2,7 +2,7 @@
 
 A Vintage Story multitool combining a pickaxe, axe, and shovel. The tool type and mining animation change automatically to match the targeted block material.
 
-Paxel 2.0.0 uses the mod ID `paxel` and declares Vintage Story 1.22.0 as its game dependency. It supports vanilla tool materials, with optional xSkills Fork and xLib Fork integration. Find its items and molds in the **Paxel** creative inventory tab.
+Paxel 2.0.1 uses the mod ID `paxel` and declares Vintage Story 1.22.0 as its game dependency. It supports vanilla tool materials, with optional xSkills Fork and xLib Fork integration. Find its items and molds in the **Paxel** creative inventory tab.
 
 **Starting a new world with Paxel 2.0.0 is strongly recommended.** Compatibility with worlds that used an earlier version of Paxel or Paxel Vanilla is unverified.
 
