@@ -124,6 +124,8 @@ Null Skills awards metalworking XP and applies its Smelter bonus during pouring.
 
 Two six-mod setups passed gameplay testing. One used **xSkills Fork** and the other used **Null Skills**. Both used Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor. In the Null Skills setup, each mod awarded XP once per eligible action.
 
+Single-player tests with **Toolsmith 1.2.20** added to each setup confirmed that Paxel mining speed and tool wear worked as expected in both combinations.
+
 **Keep xSkills Fork and XLib Fork disabled when using Null Skills 0.4.12.** Loading it alongside xSkills Fork 1.1.16 and XLib Fork 1.0.44 caused duplicate entity behavior registrations (`Affected` and `disassemblable`) during startup.
 
 ## Translations

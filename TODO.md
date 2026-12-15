@@ -59,7 +59,8 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Confirm in-game that existing stone and metal Paxels crafted outside Toolsmith return the correct surviving Paxel head.
 - [x] Test Toolsmith with xSkills Fork 1.1.16 in-game. Confirm correct head wear and no self-repair from durability refunds.
 - [x] Test Toolsmith with Null Skills 0.4.12 in-game. Confirm correct head wear and no self-repair from durability refunds.
-- [ ] Test Toolsmith with each of the two six-mod setups listed above, checking mining speed and component wear.
+- [x] Confirm mining speed and tool wear in single-player tests with Toolsmith and the six-mod setup using xSkills Fork.
+- [x] Confirm mining speed and tool wear in single-player tests with Toolsmith and the six-mod setup using Null Skills.
 
 ## Frame extraction
 

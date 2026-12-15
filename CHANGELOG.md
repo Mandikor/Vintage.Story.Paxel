@@ -6,6 +6,7 @@ All notable changes to this mod.
 
 - Fixed head recovery for existing Paxels crafted outside Toolsmith. In-game tests confirmed that Toolsmith 1.2.20 returns the matching Paxel head for both stone and metal tools.
 - Limited durability refunds to the wear Toolsmith applied to the Paxel head on each block or trunk. Separate gameplay tests with xSkills Fork 1.1.16 and Null Skills 0.4.12 confirmed correct durability calculations without self-repair.
+- Verified mining speed and tool wear in single-player tests with Toolsmith 1.2.20 and both six-mod leveling setups. Each setup combined Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor with either xSkills Fork or Null Skills.
 
 ## 2.0.0
 
