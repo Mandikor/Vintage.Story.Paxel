@@ -56,6 +56,10 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Assemble a copper Paxel at the Toolsmith workbench and confirm that its mining modes work.
 - [x] Confirm that sharpening affects mining speed and that the head, handle, and binding wear down during single-block and pattern mining.
 - [x] Verify that breaking a component stops both pattern mining and tree felling and returns the surviving parts.
+- [x] Confirm in-game that existing stone and metal Paxels crafted outside Toolsmith return the correct surviving Paxel head.
+- [x] Test Toolsmith with xSkills Fork 1.1.16 in-game. Confirm correct head wear and no self-repair from durability refunds.
+- [x] Test Toolsmith with Null Skills 0.4.12 in-game. Confirm correct head wear and no self-repair from durability refunds.
+- [ ] Test Toolsmith with each of the two six-mod setups listed above, checking mining speed and component wear.
 
 ## Frame extraction
 

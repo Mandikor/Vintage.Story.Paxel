@@ -65,6 +65,10 @@ Toolsmith 1.2.20 includes support for Paxel. You can assemble a Paxel at the Too
 
 In-game tests with a copper Paxel confirmed that sharpening affects mining speed and that the head, handle, and binding wear down during single-block and pattern mining. When a component broke during pattern mining or tree felling, the action stopped and Toolsmith returned the surviving parts.
 
+For existing Paxels crafted outside Toolsmith, Paxel corrects the stored head if Toolsmith identified it as a hoe head or pickaxe head. In-game tests confirmed that stone and metal Paxels return the matching Paxel head when it survives a component break.
+
+With Toolsmith active, xSkills Fork and Null Skills can refund only the durability the head lost on the current block or trunk. If the head took no damage, it gains no durability. Separate in-game tests with xSkills Fork 1.1.16 and Null Skills 0.4.12 confirmed that neither setup caused self-repair.
+
 ## xSkills Fork / xLib Fork
 
 Compatibility activates automatically when `xskillsfork` or `xlibfork` is loaded. Without these mods, no compatibility patches are installed. There is no additional hard mod dependency or compatibility configuration switch.
