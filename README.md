@@ -59,6 +59,12 @@ The preview uses the same target calculation and disappears when looking away, c
 
 Pattern mining takes the normal break time multiplied by the square root of the eligible target count. Four eligible blocks take twice as long as one, and nine take three times as long. During mining, eligible targets show the game's crack overlay in sync with the aimed block's progress. The cracks also appear with the colored preview disabled. In-game testing confirmed the crack display and the longer breaking time.
 
+## Primitive Survival
+
+With Primitive Survival installed, you can find flint, obsidian, and copper Paxels in tree hollows. This feature is enabled by default. To disable it, set `primitivesurvival` to `false` under `LootEnabled` in `Paxel_Config.json`.
+
+An in-game test with Primitive Survival 5.1.4 confirmed that all three variants appeared in tree hollows and displayed correctly.
+
 ## Toolsmith
 
 Toolsmith 1.2.20 includes support for Paxel. You can assemble a Paxel at the Toolsmith workbench and use its mining modes as usual.

@@ -38,6 +38,7 @@ namespace paxel.src.config
         {
             { "crackedvessel", true },
             { "ruins", true },
+            { "primitivesurvival", true },
         };
 
         public Dictionary<string, bool> TraderEnabled = new()

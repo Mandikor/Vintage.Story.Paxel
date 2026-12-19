@@ -2,6 +2,10 @@
 
 All notable changes to this mod.
 
+## Unreleased
+
+- Added flint, obsidian, and copper Paxels to Primitive Survival tree hollow loot. An in-game test with Primitive Survival 5.1.4 confirmed that all three variants appeared in tree hollows and displayed correctly after adjusting `inTreeHollowTransform`.
+
 ## 2.0.1
 
 - Fixed head recovery for existing Paxels crafted outside Toolsmith. In-game tests confirmed that Toolsmith 1.2.20 returns the matching Paxel head for both stone and metal tools.

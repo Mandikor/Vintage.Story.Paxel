@@ -51,6 +51,11 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Test Null Skills with Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor. Confirm one XP award per mod per eligible action.
 - [x] Verify the startup conflict when Null Skills 0.4.12 loads alongside xSkills Fork 1.1.16 and XLib Fork 1.0.44. The two forks share entity behavior registrations. Keep xSkills Fork and XLib Fork disabled in the Null Skills setup.
 
+## Primitive Survival 5.1.4 compatibility
+
+- [x] Add flint, obsidian, and copper Paxels to tree hollow loot and enable the integration by default.
+- [x] Confirm in-game that all three variants appear in tree hollows and display correctly after adjusting `inTreeHollowTransform`.
+
 ## Toolsmith 1.2.20 compatibility
 
 - [x] Assemble a copper Paxel at the Toolsmith workbench and confirm that its mining modes work.

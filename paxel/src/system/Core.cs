@@ -56,7 +56,7 @@ namespace paxel.src.system
             api.World.Config.SetBool("Paxel.Loot.Enabled.Ruins", ConfigClient.LootEnabled["ruins"]);
 
             // MOD Primitive Survival - paxel in tree hollows
-            //api.World.Config.SetBool("Paxel.Loot.Enabled.PrimitiveSurvival", ConfigClient.LootEnabled["primitivesurvival"]);
+            api.World.Config.SetBool("Paxel.Loot.Enabled.PrimitiveSurvival", ConfigClient.LootEnabled["primitivesurvival"]);
 
             // MOD Battle Towers - paxel for each loot tier
             //api.World.Config.SetBool("Paxel.Loot.Enabled.BattleTowers", ConfigClient.LootEnabled["battletowers"]);

@@ -1,0 +1,42 @@
+[
+  {
+    "condition": { "when": "Paxel.Loot.Enabled.PrimitiveSurvival", "isValue": "true" },
+    "side": "server",
+    "file": "primitivesurvival:blocktypes/wood/treehollowgrown.json",
+    "op": "addeach",
+    "path": "/attributes/primitivesurvival/treeHollowContentsByHollowType/all/-",
+    "value": [
+      { "code": "paxel:item-paxel-flint", "amount": 1 },
+      { "code": "paxel:item-paxel-obsidian", "amount": 1 },
+      { "code": "paxel:item-paxel-copper", "amount": 1 }
+    ]
+  },
+  {
+    "condition": { "when": "Paxel.Loot.Enabled.PrimitiveSurvival", "isValue": "true" },
+    "side": "server",
+    "file": "paxel:itemtypes/tool/paxel.json",
+    "op": "add",
+    "path": "/behaviorsByType/@*-(copper|tinbronze|bismuthbronze|blackbronze|gold|silver|iron|meteoriciron|steel)/-",
+    "value": {
+      "name": "inTreeHollowTransform",
+      "properties": {
+        "rotation": { "x": 0, "y": 0, "z": -50 },
+        "scale": 0.45
+      }
+    }
+  },
+  {
+    "condition": { "when": "Paxel.Loot.Enabled.PrimitiveSurvival", "isValue": "true" },
+    "side": "server",
+    "file": "paxel:itemtypes/tool/paxel.json",
+    "op": "add",
+    "path": "/behaviorsByType/*/-",
+    "value": {
+      "name": "inTreeHollowTransform",
+      "properties": {
+        "rotation": { "x": 0, "y": 0, "z": -50 },
+        "scale": 0.45
+      }
+    }
+  }
+]
