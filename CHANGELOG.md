@@ -2,7 +2,7 @@
 
 All notable changes to this mod.
 
-## Unreleased
+## 2.0.2
 
 - Verified compatibility with Ardyn Leveling 1.0.85 and Prosequor 1.2.0-rc.3 in a joint gameplay test. Saved Ardyn modes triggered no extra mining, either immediately or after a delay. No Paxel code changes were needed.
 
