@@ -4,6 +4,8 @@ All notable changes to this mod.
 
 ## Unreleased
 
+- Verified compatibility with Ardyn Leveling 1.0.85 and Prosequor 1.2.0-rc.3 in a joint gameplay test. Saved Ardyn modes triggered no extra mining, either immediately or after a delay. No Paxel code changes were needed.
+
 - Added flint, obsidian, and copper Paxels to Primitive Survival tree hollow loot. An in-game test with Primitive Survival 5.1.4 confirmed that all three variants appeared in tree hollows and displayed correctly after adjusting `inTreeHollowTransform`.
 
 ## 2.0.1

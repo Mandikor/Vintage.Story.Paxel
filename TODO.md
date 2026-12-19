@@ -23,6 +23,15 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 
 ## Leveling integrations
 
+### Joint gameplay test with Ardyn Leveling 1.0.85 and Prosequor 1.2.0-rc.3
+
+- [x] Verify one XP award per eligible block per mod in single-block and pattern mining, and test tree felling through tool breakage.
+- [x] Check mining speed, tool wear, yield bonuses, and casting XP with standalone Paxel molds and Mold Frame.
+- [x] Confirm Ardyn digging XP for natural forest floor, packed dirt, and dry packed dirt.
+- [x] Verify that saved Ardyn vein and area modes trigger no immediate or delayed second mining pattern.
+
+### Earlier integration tests
+
 - [x] Level UP 3.1.1 — Add pattern XP and the tree-felling bonus. Confirm single-block, pattern, and tree-felling XP in-game.
 - [x] Level UP 3.1.1 — Confirm one smithing XP award per cast in-game with standalone single-use and reusable Paxel molds and with Paxel molds in Mold Frame.
 - [x] Level UP 3.1.1 — Confirm mining-speed and ore-yield bonuses in-game for both single-block and pattern mining.
