@@ -76,6 +76,10 @@ With **CAN Jewelry 0.8.4** installed, you can fit sockets and gems at the jewelr
 | Iron and meteoric iron | 2 |
 | Steel | 3 |
 
+Socketed gems appear on both sides of the Paxel head. A single gem sits in the center. Two gems sit symmetrically on either side of the center. Steel Paxels combine all three positions.
+
+In-game tests confirmed that gems display correctly on both the standard metal model and the shiny gold and silver model in the inventory, in first- and third-person views, and during tool animations.
+
 Paxels accept gems from CAN Jewelry's `mining` group plus amethyst, topaz, and pearl. In-game tests confirmed socketing on all eligible materials. Mining speed and ore yield bonuses worked in both single-block and pattern mining. Ore yield remained correct on the last block when the Paxel broke.
 
 When Temporal Grasp (topaz) triggers, it returns the intact block in place of its usual drops. Tests with Ardyn Leveling and Prosequor confirmed that this worked in both mining modes without duplicate drops, even on tool breakage.

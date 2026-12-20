@@ -79,6 +79,8 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 ## CAN Jewelry 0.8.4 compatibility
 
 - [x] Verify socket counts and gem insertion on every supported metal Paxel from bronze through steel.
+- [x] Position gems on both sides of the Paxel head for one-, two-, and three-socket layouts.
+- [x] Verify gem placement in-game on both metal models (`paxel-metal` and `paxel-metal-shiny`) in the inventory, in first- and third-person views, and during tool animations.
 - [x] Confirm mining speed and ore yield bonuses in single-block and pattern mining, including correct ore drops on tool breakage.
 - [x] Verify that swapping amethysts repeatedly preserves the percentage of durability remaining without self-repair, both with and without Toolsmith.
 - [x] Confirm that each of three gems was recovered exactly once when the Toolsmith head broke.
