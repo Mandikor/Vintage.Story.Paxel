@@ -6,7 +6,7 @@ Paxel 2.0.3 uses the mod ID `paxel` and declares Vintage Story 1.22.0 as its gam
 
 **Starting a new world with Paxel 2.0.0 is strongly recommended.** Compatibility with worlds that used an earlier version of Paxel or Paxel Vanilla is unverified.
 
-The `paxel_v2.0.0.zip` release package was tested successfully by starting a new single-player world. Multiplayer validation remains pending.
+The game started successfully in single-player with the rebuilt `paxel_v2.0.3.zip`. CAN Jewelry loaded the gem placement rules from `assets/paxel/compatibility/canjewelry/config/gemvisuals/` and displayed gems correctly on both the standard and shiny metal Paxel models. Multiplayer validation remains pending.
 
 ## Paxel molds
 
