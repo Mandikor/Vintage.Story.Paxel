@@ -1,0 +1,21 @@
+{
+  "match": ["paxel:paxel-tinbronze", "paxel:paxel-bismuthbronze", "paxel:paxel-blackbronze", "paxel:paxel-gold", "paxel:paxel-silver"],
+  "priority": 100,
+  "flip": true,
+  "sockets": [
+    {
+      "translation": { "x": 0.43125, "y": 0.09375, "z": 0.025 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.490625 },
+      "scale": 0.43
+    }
+  ],
+  "socketsBack": [
+    {
+      "translation": { "x": 0.43125, "y": 0, "z": 0.025 },
+      "rotation": { "x": 0, "y": 0, "z": 180 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.490625 },
+      "scale": 0.43
+    }
+  ]
+}

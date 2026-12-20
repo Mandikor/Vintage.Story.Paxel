@@ -1,0 +1,45 @@
+{
+  "match": ["paxel:paxel-steel"],
+  "priority": 100,
+  "flip": true,
+  "sockets": [
+    {
+      "translation": { "x": 0.43125, "y": 0.09375, "z": 0.025 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.490625 },
+      "scale": 0.43
+    },
+    {
+      "translation": { "x": 0.43125, "y": 0.0725, "z": -0.0875 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.490625 },
+      "scale": 0.35
+    },
+    {
+      "translation": { "x": 0.43125, "y": 0.0725, "z": 0.1375 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.490625 },
+      "scale": 0.35
+    }
+  ],
+  "socketsBack": [
+    {
+      "translation": { "x": 0.43125, "y": 0, "z": 0.025 },
+      "rotation": { "x": 0, "y": 0, "z": 180 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.490625 },
+      "scale": 0.43
+    },
+    {
+      "translation": { "x": 0.43125, "y": 0.02125, "z": -0.0875 },
+      "rotation": { "x": 0, "y": 0, "z": 180 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.490625 },
+      "scale": 0.35
+    },
+    {
+      "translation": { "x": 0.43125, "y": 0.02125, "z": 0.1375 },
+      "rotation": { "x": 0, "y": 0, "z": 180 },
+      "origin": { "x": 0.5, "y": 0, "z": 0.490625 },
+      "scale": 0.35
+    }
+  ]
+}
