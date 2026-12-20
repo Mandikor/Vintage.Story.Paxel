@@ -2,7 +2,7 @@
 
 All notable changes to this mod.
 
-## Unreleased
+## 2.0.3
 
 - Added CAN Jewelry 0.8.4 support for bronze, silver, gold, iron, meteoric iron, and steel Paxels. In-game tests confirmed socket and gem compatibility, mining speed, ore yield, and Temporal Grasp in single-block and pattern mining, including correct drops when the tool broke.
 - Preserved the percentage of durability remaining when inserting, removing, or swapping amethysts with or without Toolsmith. Repeated swaps caused no self-repair.

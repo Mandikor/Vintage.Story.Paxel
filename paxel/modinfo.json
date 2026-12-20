@@ -7,7 +7,7 @@
     "Mandikor"
   ],
   "description": "Multitool made of pickaxe, axe and shovel.",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "dependencies": {
     "game": "1.22.0"
   }
