@@ -65,6 +65,23 @@ With Primitive Survival installed, you can find flint, obsidian, and copper Paxe
 
 An in-game test with Primitive Survival 5.1.4 confirmed that all three variants appeared in tree hollows and displayed correctly.
 
+## CAN Jewelry
+
+With **CAN Jewelry 0.8.4** installed, you can fit sockets and gems at the jewelry workbench. Each socket accepts gems up to tier 3.
+
+| Paxel material | Sockets |
+|---|---:|
+| Stone (including bone-handled variants) and copper | 0 |
+| Tin bronze, bismuth bronze, black bronze, silver, and gold | 1 |
+| Iron and meteoric iron | 2 |
+| Steel | 3 |
+
+Paxels accept gems from CAN Jewelry's `mining` group plus amethyst, topaz, and pearl. In-game tests confirmed socketing on all eligible materials. Mining speed and ore yield bonuses worked in both single-block and pattern mining. Ore yield remained correct on the last block when the Paxel broke.
+
+When Temporal Grasp (topaz) triggers, it returns the intact block in place of its usual drops. Tests with Ardyn Leveling and Prosequor confirmed that this worked in both mining modes without duplicate drops, even on tool breakage.
+
+Inserting or removing amethysts preserves the percentage of durability remaining. Repeated swaps caused no self-repair with or without Toolsmith. With Toolsmith, this applies to the head. If the handle or binding breaks, the surviving head keeps its gems and all bonuses work again after reassembly. If the head breaks, CAN Jewelry rolls its configured recovery chance once per gem. The recovery test returned each of the three gems exactly once.
+
 ## Toolsmith
 
 Toolsmith 1.2.20 includes support for Paxel. You can assemble a Paxel at the Toolsmith workbench and use its mining modes as usual.
@@ -133,6 +150,8 @@ Prosequor awards metalworking XP when the cast hardens. In-game testing confirme
 Null Skills awards metalworking XP and applies its Smelter bonus during pouring. Both were verified once per amount of metal transferred into standalone Paxel molds and Paxel molds in **Mold Frame**. The separate Mold Frame mod handles its embedded molds.
 
 Two six-mod setups passed gameplay testing. One used **xSkills Fork** and the other used **Null Skills**. Both used Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor. In the Null Skills setup, each mod awarded XP once per eligible action.
+
+Both setups also passed in-game tests with **CAN Jewelry 0.8.4 and Toolsmith 1.2.20** active together. All bonuses worked as expected in each setup, with no duplicate drops or self-repair.
 
 Single-player tests with **Toolsmith 1.2.20** added to each setup confirmed that Paxel mining speed and tool wear worked as expected in both combinations.
 

@@ -76,6 +76,20 @@ The mold frame has been extracted into the standalone Mold Frame mod. Frame deve
 - [x] Confirm mining speed and tool wear in single-player tests with Toolsmith and the six-mod setup using xSkills Fork.
 - [x] Confirm mining speed and tool wear in single-player tests with Toolsmith and the six-mod setup using Null Skills.
 
+## CAN Jewelry 0.8.4 compatibility
+
+- [x] Verify socket counts and gem insertion on every supported metal Paxel from bronze through steel.
+- [x] Confirm mining speed and ore yield bonuses in single-block and pattern mining, including correct ore drops on tool breakage.
+- [x] Verify that swapping amethysts repeatedly preserves the percentage of durability remaining without self-repair, both with and without Toolsmith.
+- [x] Confirm that each of three gems was recovered exactly once when the Toolsmith head broke.
+- [x] Break the handle and binding separately. Confirm that the surviving head retains its gems and all bonuses work after reassembly.
+- [x] Test Temporal Grasp with Ardyn Leveling and Prosequor in single-block and pattern mining. Confirm no duplicate drops, including on tool breakage.
+
+Both combined tests used CAN Jewelry 0.8.4, Toolsmith 1.2.20, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor.
+
+- [x] Add xSkills Fork as the sixth leveling mod. Verify all bonuses with no duplicate drops or self-repair.
+- [x] Add Null Skills as the sixth leveling mod. Verify all bonuses with no duplicate drops or self-repair.
+
 ## Frame extraction
 
 - [x] Back up the original Paxel implementation on the GitHub branch dev-backup.

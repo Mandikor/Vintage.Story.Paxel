@@ -2,6 +2,13 @@
 
 All notable changes to this mod.
 
+## Unreleased
+
+- Added CAN Jewelry 0.8.4 support for bronze, silver, gold, iron, meteoric iron, and steel Paxels. In-game tests confirmed socket and gem compatibility, mining speed, ore yield, and Temporal Grasp in single-block and pattern mining, including correct drops when the tool broke.
+- Preserved the percentage of durability remaining when inserting, removing, or swapping amethysts with or without Toolsmith. Repeated swaps caused no self-repair.
+- Prevented duplicate gem recovery when a Toolsmith Paxel head breaks. Tests confirmed that gems stayed in surviving heads after handle or binding failure and retained their bonuses after reassembly.
+- Tested CAN Jewelry and Toolsmith 1.2.20 together with both six-mod leveling setups, one using xSkills Fork and the other Null Skills. All bonuses worked without duplicate drops or self-repair.
+
 ## 2.0.2
 
 - Verified compatibility with Ardyn Leveling 1.0.85 and Prosequor 1.2.0-rc.3 in a joint gameplay test. Saved Ardyn modes triggered no extra mining, either immediately or after a delay. No Paxel code changes were needed.
