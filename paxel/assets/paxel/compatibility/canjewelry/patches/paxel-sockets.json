@@ -1,0 +1,28 @@
+[
+  {
+    "file": "paxel:itemtypes/tool/paxel.json",
+    "op": "add",
+    "path": "/attributes/cansocketstiersByType",
+    "value": {
+      "@^paxel-(tinbronze|bismuthbronze|blackbronze|silver|gold)$": [3],
+      "@^paxel-(iron|meteoriciron)$": [3, 3],
+      "paxel-steel": [3, 3, 3]
+    }
+  },
+  {
+    "file": "paxel:itemtypes/tool/paxel.json",
+    "op": "add",
+    "path": "/attributes/canGemGroupsByType",
+    "value": {
+      "@^paxel-(tinbronze|bismuthbronze|blackbronze|silver|gold|iron|meteoriciron|steel)$": ["mining"]
+    }
+  },
+  {
+    "file": "paxel:itemtypes/tool/paxel.json",
+    "op": "add",
+    "path": "/attributes/canAllowedGemsByType",
+    "value": {
+      "@^paxel-(tinbronze|bismuthbronze|blackbronze|silver|gold|iron|meteoriciron|steel)$": ["amethyst", "topaz", "pearl"]
+    }
+  }
+]
