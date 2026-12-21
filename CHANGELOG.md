@@ -7,6 +7,8 @@ All notable changes to this mod.
 - Added optional KRPG Enchantment 1.5.5 support. Fortunate uses the effective Paxel tool type for each target, and Durable reduces incoming wear before Toolsmith calculates component damage. Gameplay tests confirmed Efficient I and Fortunate in single-block and pattern mining, and Durable in both mining modes and during tree felling.
 - Tested KRPG Enchantment with CAN Jewelry, Toolsmith, and both six-mod leveling setups. Both setups produced no duplicate drops or unintended self-repair.
 
+- Confirmed that the game starts with the `paxel_v2.0.4.zip` release package and that KRPG Enchantment 1.5.5 support works in single-player. Multiplayer testing remains open.
+
 ## 2.0.3
 
 - Added CAN Jewelry 0.8.4 support for bronze, silver, gold, iron, meteoric iron, and steel Paxels. In-game tests confirmed socket and gem compatibility, mining speed, ore yield, and Temporal Grasp in single-block and pattern mining, including correct drops when the tool broke.

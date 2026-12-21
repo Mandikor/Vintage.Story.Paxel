@@ -119,6 +119,8 @@ Both combined tests used KRPG Enchantment, CAN Jewelry, Toolsmith, Level UP, Ser
 - [x] Verify that a new single-player world starts successfully with the `paxel_v2.0.0.zip` release package.
 - [x] Start the game in single-player with the rebuilt `paxel_v2.0.3.zip` and confirm that gems display correctly on both metal Paxel models after moving the CAN Jewelry rules to `assets/paxel/compatibility/canjewelry/config/gemvisuals/`.
 
+- [x] Start the game in single-player with `paxel_v2.0.4.zip` and confirm that KRPG Enchantment 1.5.5 support works as expected.
+
 ## Multiplayer validation
 
 - [ ] Test two players using Paxels of the same material with different mining modes and target materials.
