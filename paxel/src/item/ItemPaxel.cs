@@ -433,6 +433,7 @@ namespace paxel.src.item
             var block = world.BlockAccessor.GetBlock(selection.Position);
             using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
             var tool = ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, selection.Position));
+            using var fortunateTool = KrpgEnchantmentCompatibility.ForBlock(api, slot.Itemstack, tool);
             using var journeymanTool = JourneymanWorkCompatibility.ForBlock(api, this, tool);
             if (world.Side == EnumAppSide.Server)
                 drops = api.ModLoader.GetModSystem<JourneymanWorkCompatibility>()

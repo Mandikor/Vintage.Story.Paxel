@@ -171,6 +171,7 @@ public partial class ItemPaxel
                 if (!MiningPatterns.CanBreak(world, player.Player, slot, pos, block)) continue;
                 bool digging = ardyn?.IsDiggingTarget(block, pos) == true;
                 var tool = ToolForMaterial(block.GetBlockMaterial(world.BlockAccessor, pos));
+                using var fortunateTool = KrpgEnchantmentCompatibility.ForBlock(api, slot.Itemstack, tool);
                 using var context = XSkillsCompatibility.ForBlock(slot, block, world, pos);
                 using var ardynTool = ArdynWorkCompatibility.ForBlock(api, this, block);
                 using var journeymanTool = JourneymanWorkCompatibility.ForBlock(api, this, tool);
