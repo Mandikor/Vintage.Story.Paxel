@@ -92,6 +92,18 @@ Both combined tests used CAN Jewelry 0.8.4, Toolsmith 1.2.20, Level UP, Seraph L
 - [x] Add xSkills Fork as the sixth leveling mod. Verify all bonuses with no duplicate drops or self-repair.
 - [x] Add Null Skills as the sixth leveling mod. Verify all bonuses with no duplicate drops or self-repair.
 
+## KRPG Enchantment 1.5.5 compatibility
+
+- [x] Verify that Paxels can be enchanted and that Efficient I speeds up single-block and pattern mining.
+- [x] Confirm that Fortunate uses the effective tool type for ore and digging blocks in both mining modes, including the block that breaks the Paxel.
+- [x] Verify Durable during single-block mining, pattern mining, and tree felling with and without Toolsmith.
+- [x] Test Fortunate and Temporal Grasp with Ardyn Leveling and Prosequor. Confirm no duplicate drops in either mining mode, including on tool breakage.
+
+Both combined tests used KRPG Enchantment, CAN Jewelry, Toolsmith, Level UP, Seraph Leveling, Ardyn Leveling, Journeyman Skills, and Prosequor.
+
+- [x] Test the setup with xSkills Fork as the sixth leveling mod. Confirm expected wear without duplicate drops or self-repair.
+- [x] Test the setup with Null Skills as the sixth leveling mod. Confirm expected wear without duplicate drops or self-repair.
+
 ## Frame extraction
 
 - [x] Back up the original Paxel implementation on the GitHub branch dev-backup.

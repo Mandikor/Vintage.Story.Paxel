@@ -96,6 +96,14 @@ For existing Paxels crafted outside Toolsmith, Paxel corrects the stored head if
 
 With Toolsmith active, xSkills Fork and Null Skills can refund only the durability the head lost on the current block or trunk. If the head took no damage, it gains no durability. Separate in-game tests with xSkills Fork 1.1.16 and Null Skills 0.4.12 confirmed that neither setup caused self-repair.
 
+## KRPG Enchantment
+
+Paxels accept **Efficient**, **Fortunate**, and **Durable** with KRPG Enchantment 1.5.5 installed. Efficient I speeds up single-block and pattern mining. Fortunate uses the effective tool type for each target, including ore and digging blocks and the final block when the Paxel breaks. Durable reduces wear during single-block mining, pattern mining, and tree felling. With Toolsmith installed, Durable adjusts the incoming wear before Toolsmith calculates component damage.
+
+Fortunate and CAN Jewelry's Temporal Grasp passed gameplay tests with Ardyn Leveling and Prosequor. No duplicate drops occurred in either mining mode, including on tool breakage.
+
+Both six-mod leveling setups described below passed gameplay tests with KRPG Enchantment, CAN Jewelry, and Toolsmith active together. One setup used xSkills Fork and the other used Null Skills. Neither produced duplicate drops or unintended tool self-repair.
+
 ## xSkills Fork / xLib Fork
 
 Compatibility activates automatically when `xskillsfork` or `xlibfork` is loaded. Without these mods, no compatibility patches are installed. There is no additional hard mod dependency or compatibility configuration switch.
