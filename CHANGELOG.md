@@ -8,6 +8,7 @@ All notable changes to this mod.
 - Tested KRPG Enchantment with CAN Jewelry, Toolsmith, and both six-mod leveling setups. Both setups produced no duplicate drops or unintended self-repair.
 
 - Confirmed that the game starts with the `paxel_v2.0.4.zip` release package and that KRPG Enchantment 1.5.5 support works in single-player. Multiplayer testing remains open.
+- Verified that Paxel 2.0.4 loads and works as expected in single-player on Vintage Story 1.22.8 using the published release ZIP.
 
 ## 2.0.3
 

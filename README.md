@@ -8,7 +8,7 @@ Paxel 2.0.4 uses the mod ID `paxel` and declares Vintage Story 1.22.0 as its gam
 
 The game started successfully in single-player with the rebuilt `paxel_v2.0.3.zip`. CAN Jewelry loaded the gem placement rules from `assets/paxel/compatibility/canjewelry/config/gemvisuals/` and displayed gems correctly on both the standard and shiny metal Paxel models. Multiplayer validation remains pending.
 
-The game also started successfully in single-player with `paxel_v2.0.4.zip`, and KRPG Enchantment 1.5.5 support worked as expected.
+The `paxel_v2.0.4.zip` release package passed its single-player test with KRPG Enchantment 1.5.5. A follow-up test with the published ZIP confirmed that Paxel 2.0.4 loads and works as expected on Vintage Story 1.22.8. Multiplayer testing remains open.
 
 ## Paxel molds
 

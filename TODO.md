@@ -120,6 +120,7 @@ Both combined tests used KRPG Enchantment, CAN Jewelry, Toolsmith, Level UP, Ser
 - [x] Start the game in single-player with the rebuilt `paxel_v2.0.3.zip` and confirm that gems display correctly on both metal Paxel models after moving the CAN Jewelry rules to `assets/paxel/compatibility/canjewelry/config/gemvisuals/`.
 
 - [x] Start the game in single-player with `paxel_v2.0.4.zip` and confirm that KRPG Enchantment 1.5.5 support works as expected.
+- [x] Verify that the published `paxel_v2.0.4.zip` loads and works as expected in single-player on Vintage Story 1.22.8.
 
 ## Multiplayer validation
 
