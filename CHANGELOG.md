@@ -9,6 +9,7 @@ All notable changes to this mod.
 
 - Confirmed that the game starts with the `paxel_v2.0.4.zip` release package and that KRPG Enchantment 1.5.5 support works in single-player. Multiplayer testing remains open.
 - Verified that Paxel 2.0.4 loads and works as expected in single-player on Vintage Story 1.22.8 using the published release ZIP.
+- Published `paxel_v2.0.4.zip` on [Vintage Story Mod DB](https://mods.vintagestory.at/paxel) with English release notes covering the changes since 1.6.1. Added an AI disclosure to the mod page.
 
 ## 2.0.3
 
