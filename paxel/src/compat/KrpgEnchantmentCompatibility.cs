@@ -7,13 +7,18 @@ using Vintagestory.API.Server;
 
 namespace paxel.src.compat;
 
-/// <summary>Lets Fortunate classify the tool used for the current Paxel target.</summary>
+/// <summary>Integrates Fortunate and Durable with Paxel mining.</summary>
 public sealed class KrpgEnchantmentCompatibility : ModSystem
 {
     private Harmony? patcher;
+    private Harmony? durablePatcher;
+    private static readonly System.Reflection.MethodInfo WalkBehaviors =
+        AccessTools.Method(typeof(CollectibleObject), "WalkBehaviors");
+    private static readonly Action<CollectibleObject, CollectibleBehaviorDelegate, Action> WalkNormally =
+        AccessTools.MethodDelegate<Action<CollectibleObject, CollectibleBehaviorDelegate, Action>>(WalkBehaviors);
     [ThreadStatic] private static ToolScope? current;
 
-    /// <summary>Redirects the tool lookup in KRPG's block drop bonus.</summary>
+    /// <summary>Installs the optional drop and durability patches on the server.</summary>
     public override void StartServerSide(ICoreServerAPI api)
     {
         if (!api.ModLoader.IsModEnabled("krpgenchantment")) return;
@@ -32,6 +37,72 @@ public sealed class KrpgEnchantmentCompatibility : ModSystem
             patcher = null;
             api.Logger.Warning("Paxel Fortunate compatibility unavailable: {0}", exception.Message);
         }
+
+        if (!api.ModLoader.IsModEnabled("toolsmith")) return;
+        try
+        {
+            var damage = AccessTools.DeclaredMethod(typeof(CollectibleObject), nameof(CollectibleObject.DamageItem),
+                new[] { typeof(IWorldAccessor), typeof(Vintagestory.API.Common.Entities.Entity), typeof(ItemSlot), typeof(int), typeof(bool) });
+            durablePatcher = new Harmony("paxel.compat.krpgenchantment.durable");
+            durablePatcher.Patch(damage, transpiler: new HarmonyMethod(typeof(KrpgEnchantmentCompatibility), nameof(OrderDamageBehaviors)));
+        }
+        catch (Exception exception)
+        {
+            durablePatcher?.UnpatchAll(durablePatcher.Id);
+            durablePatcher = null;
+            api.Logger.Warning("Paxel Durable compatibility unavailable: {0}", exception.Message);
+        }
+    }
+
+    /// <summary>Changes behavior order only in the damage call shared by mining and tree felling.</summary>
+    private static IEnumerable<CodeInstruction> OrderDamageBehaviors(IEnumerable<CodeInstruction> instructions)
+    {
+        var code = instructions.ToList();
+        if (code.Count(instruction => instruction.Calls(WalkBehaviors)) != 1)
+            throw new InvalidOperationException("Unrecognized DamageItem behavior dispatch.");
+        foreach (var instruction in code)
+        {
+            if (instruction.Calls(WalkBehaviors))
+            {
+                yield return new CodeInstruction(OpCodes.Ldarg_1).MoveLabelsFrom(instruction).MoveBlocksFrom(instruction);
+                yield return CodeInstruction.Call(typeof(KrpgEnchantmentCompatibility), nameof(WalkDamageBehaviors));
+            }
+            else yield return instruction;
+        }
+    }
+
+    /// <summary>Lets Durable adjust the shared damage amount before Toolsmith consumes it.</summary>
+    private static void WalkDamageBehaviors(CollectibleObject collectible, CollectibleBehaviorDelegate onBehavior,
+        Action defaultAction, IWorldAccessor world)
+    {
+        if (collectible is not ItemPaxel || world.Side != EnumAppSide.Server)
+        {
+            WalkNormally(collectible, onBehavior, defaultAction);
+            return;
+        }
+
+        var behaviors = collectible.CollectibleBehaviors;
+        int toolsmith = Array.FindIndex(behaviors, behavior =>
+            behavior.GetType().FullName == "Toolsmith.ToolTinkering.Behaviors.CollectibleBehaviorTinkeredTools");
+        int durable = Array.FindIndex(behaviors, behavior =>
+            behavior.GetType().FullName == "KRPGLib.Enchantment.EnchantmentBehavior");
+        if (toolsmith < 0 || durable <= toolsmith)
+        {
+            WalkNormally(collectible, onBehavior, defaultAction);
+            return;
+        }
+
+        bool runDefault = true;
+        for (int i = 0; i < behaviors.Length; i++)
+        {
+            // Move Durable directly before Toolsmith and keep every other callback in its original order.
+            int index = i == toolsmith ? durable : i > toolsmith && i <= durable ? i - 1 : i;
+            EnumHandling handling = EnumHandling.PassThrough;
+            onBehavior(behaviors[index], ref handling);
+            if (handling == EnumHandling.PreventSubsequent) return;
+            if (handling == EnumHandling.PreventDefault) runDefault = false;
+        }
+        if (runDefault) defaultAction();
     }
 
     /// <summary>Records the effective tool for the current break without changing the registered item type.</summary>
@@ -62,10 +133,11 @@ public sealed class KrpgEnchantmentCompatibility : ModSystem
     private static EnumTool? ReadTool(CollectibleObject collectible) =>
         current is { } scope && ReferenceEquals(scope.Collectible, collectible) ? scope.Tool : collectible.Tool;
 
-    /// <summary>Removes the optional Fortunate patch on shutdown.</summary>
+    /// <summary>Removes the optional patches on shutdown.</summary>
     public override void Dispose()
     {
         patcher?.UnpatchAll(patcher.Id);
+        durablePatcher?.UnpatchAll(durablePatcher.Id);
         base.Dispose();
     }
 
