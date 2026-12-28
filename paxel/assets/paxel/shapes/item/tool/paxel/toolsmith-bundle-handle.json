@@ -1,0 +1,22 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "handle": "game:item/tool/handle"
+  },
+  "elements": [
+    {
+      "name": "handle",
+      "from": [-5, 0, 7.8],
+      "to": [15.8, 1, 9.1],
+      "faces": {
+        "north": { "texture": "#handle", "uv": [0, 0, 16, 1] },
+        "east": { "texture": "#handle", "uv": [0, 0, 1, 1] },
+        "south": { "texture": "#handle", "uv": [0, 0, 16, 1] },
+        "west": { "texture": "#handle", "uv": [0, 0, 1, 1] },
+        "up": { "texture": "#handle", "uv": [0, 0, 16, 1] },
+        "down": { "texture": "#handle", "uv": [0, 0, 16, 1] }
+      }
+    }
+  ]
+}

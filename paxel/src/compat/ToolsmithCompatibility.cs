@@ -47,6 +47,20 @@ public sealed class ToolsmithCompatibility : ModSystem
             api.Logger.Warning("Paxel Toolsmith bone handle assembly unavailable: {0}", exception.Message);
         }
 
+        try
+        {
+            var renderer = AccessTools.TypeByName("Toolsmith.Client.MultiPartRenderingHelpers")
+                ?? throw new TypeLoadException("Toolsmith.Client.MultiPartRenderingHelpers");
+            var buildBundle = AccessTools.DeclaredMethod(renderer, "BuildToolRenderFromHeadAndHandle",
+                new[] { typeof(ItemStack), typeof(ItemStack), typeof(ItemStack), typeof(string), typeof(string) })
+                ?? throw new MissingMethodException(renderer.FullName, "BuildToolRenderFromHeadAndHandle");
+            patcher.Patch(buildBundle, postfix: new HarmonyMethod(typeof(ToolsmithCompatibility), nameof(SetBundleHandleShape)));
+        }
+        catch (Exception exception)
+        {
+            api.Logger.Warning("Paxel Toolsmith bundle rendering unavailable: {0}", exception.Message);
+        }
+
         if (!api.ModLoader.IsModEnabled("canjewelry")) return;
         try
         {
@@ -62,6 +76,36 @@ public sealed class ToolsmithCompatibility : ModSystem
         catch (Exception exception)
         {
             api.Logger.Warning("Paxel Toolsmith gem recovery guard unavailable: {0}", exception.Message);
+        }
+    }
+
+    private static void SetBundleHandleShape(ItemStack __0, ItemStack __1, ItemStack __2)
+    {
+        if (__0.Collectible.Code.ToString() != "toolsmith:tinkertoolparts" ||
+            __1.Collectible.Code is not { Domain: "paxel" } headCode ||
+            !headCode.Path.StartsWith("paxelhead-", StringComparison.Ordinal))
+            return;
+
+        string? texture = __2.Collectible.Code.ToString() switch
+        {
+            "game:stick" => "game:item/tool/handle",
+            "game:bone" => "game:block/creature/bone-yellow",
+            _ => null
+        };
+        var handle = __0.Attributes.GetTreeAttribute("modularMultiPartRenderData")?.GetTreeAttribute("handle");
+        var part = handle?.GetTreeAttribute("modularPartRenderData");
+        if (texture == null || handle == null || part == null) return;
+
+        // Toolsmith's generic stick and bone shape paths do not exist. Keep the
+        // generic bundle flag so the finished Paxel still uses its native model.
+        part.SetString("partShapeIndex", "paxel:shapes/item/tool/paxel/toolsmith-bundle-handle");
+        part.RemoveAttribute("shapeOverrideAppendTag");
+        part.GetOrAddTreeAttribute("partTextures").SetString("handle", texture);
+        if (!__1.Item.Shape.Base.Path.Contains("paxelhead-stone", StringComparison.Ordinal))
+        {
+            // Metal Paxel head meshes use a different origin from stone heads.
+            handle.SetFloat("partOffsetX", -10.5f / 16);
+            handle.SetFloat("partOffsetZ", -.6f / 16);
         }
     }
 
