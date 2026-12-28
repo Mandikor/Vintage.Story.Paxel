@@ -10,7 +10,7 @@ The game started successfully in single-player with the rebuilt `paxel_v2.0.3.zi
 
 The `paxel_v2.0.4.zip` release package passed its single-player test with KRPG Enchantment 1.5.5. A follow-up test with the published ZIP confirmed that Paxel 2.0.4 loads and works as expected on Vintage Story 1.22.8. Multiplayer testing remains open.
 
-Download `paxel_v2.0.4.zip` from the [Paxel page on Vintage Story Mod DB](https://mods.vintagestory.at/paxel). The release notes cover the changes since 1.6.1, and the mod description includes an AI disclosure.
+Paxel 2.0.5 is available on [Vintage Story Mod DB](https://mods.vintagestory.at/paxel) and [GitHub Releases](https://github.com/Mandikor/Vintage.Story.Paxel/releases/tag/v2.0.5). The release ZIP passed single-player assembly tests on Vintage Story 1.22.8 with and without Toolsmith 1.2.20. Multiplayer testing remains open.
 
 ## Paxel molds
 

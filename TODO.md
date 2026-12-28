@@ -122,6 +122,8 @@ Both combined tests used KRPG Enchantment, CAN Jewelry, Toolsmith, Level UP, Ser
 - [x] Start the game in single-player with `paxel_v2.0.4.zip` and confirm that KRPG Enchantment 1.5.5 support works as expected.
 - [x] Verify that the published `paxel_v2.0.4.zip` loads and works as expected in single-player on Vintage Story 1.22.8.
 - [x] Publish `paxel_v2.0.4.zip` with English release notes on [Vintage Story Mod DB](https://mods.vintagestory.at/paxel) and add the AI disclosure to the mod page.
+- [x] Test `paxel_v2.0.5.zip` in single-player on Vintage Story 1.22.8. Verify Toolsmith 1.2.20 assembly and rendering, and confirm the original recipes still work without Toolsmith.
+- [x] Publish `paxel_v2.0.5.zip` with English release notes on [GitHub](https://github.com/Mandikor/Vintage.Story.Paxel/releases/tag/v2.0.5) and [Vintage Story Mod DB](https://mods.vintagestory.at/paxel).
 
 ## Multiplayer validation
 

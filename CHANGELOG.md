@@ -8,6 +8,8 @@ All notable changes to this mod.
 - Fixed stone Paxel assembly with a bone handle. In-hand, workbench, and grid assembly now produce the bone variant where available. Fixed competing grid recipes that could select the wrong variant.
 - Fixed the rendering of unbound Paxel heads with stick and bone handles. Aligned crafted Toolsmith handles and grips with metal Paxel heads.
 - Updated the Paxel mod icon.
+- Verified the release ZIP in single-player on Vintage Story 1.22.8 with and without Toolsmith 1.2.20.
+- Published `paxel_v2.0.5.zip` with English release notes on [GitHub](https://github.com/Mandikor/Vintage.Story.Paxel/releases/tag/v2.0.5) and [Vintage Story Mod DB](https://mods.vintagestory.at/paxel).
 
 ## 2.0.4
 
