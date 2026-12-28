@@ -92,7 +92,7 @@ Inserting or removing amethysts preserves the percentage of durability remaining
 
 ## Toolsmith
 
-Toolsmith 1.2.20 includes support for Paxel. You can assemble a Paxel at the Toolsmith workbench and use its mining modes as usual.
+With Toolsmith 1.2.20, use a Paxel head, a handle, and a binding to assemble a Paxel in hand or at the Toolsmith workbench. Toolsmith's optional grid crafting uses those same parts when `EnableGridRecipesForToolCrafting` is enabled. Existing recipes for making Paxel heads remain available. Without Toolsmith, use the standard Paxel assembly recipes.
 
 In-game tests with a copper Paxel confirmed that sharpening affects mining speed and that the head, handle, and binding wear down during single-block and pattern mining. When a component broke during pattern mining or tree felling, the action stopped and Toolsmith returned the surviving parts.
 

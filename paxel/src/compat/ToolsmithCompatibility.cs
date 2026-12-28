@@ -40,7 +40,11 @@ public sealed class ToolsmithCompatibility : ModSystem
             var assemble = AccessTools.DeclaredMethod(utility, "AssembleFullTool",
                 new[] { typeof(ItemSlot), typeof(EntityAgent), typeof(BlockSelection) })
                 ?? throw new MissingMethodException(utility.FullName, "AssembleFullTool");
+            var assembleAtWorkbench = AccessTools.DeclaredMethod(utility, "TryCraftToolFromSlots",
+                new[] { typeof(ItemSlot[]), typeof(IWorldAccessor), typeof(BlockSelection) })
+                ?? throw new MissingMethodException(utility.FullName, "TryCraftToolFromSlots");
             patcher.Patch(assemble, transpiler: new HarmonyMethod(typeof(ToolsmithCompatibility), nameof(SelectBoneRecipe)));
+            patcher.Patch(assembleAtWorkbench, transpiler: new HarmonyMethod(typeof(ToolsmithCompatibility), nameof(SelectBoneRecipe)));
         }
         catch (Exception exception)
         {
@@ -129,13 +133,14 @@ public sealed class ToolsmithCompatibility : ModSystem
         grip?.SetFloat("partOffsetZ", offsetZ);
     }
 
-    private static IEnumerable<CodeInstruction> SelectBoneRecipe(IEnumerable<CodeInstruction> instructions)
+    private static IEnumerable<CodeInstruction> SelectBoneRecipe(IEnumerable<CodeInstruction> instructions, MethodBase original)
     {
         var lookup = AccessTools.Method(typeof(Dictionary<string, CollectibleObject>), "TryGetValue");
         var code = instructions.ToList();
         if (code.Count(instruction => instruction.Calls(lookup)) != 1)
-            throw new InvalidOperationException("Unrecognized Toolsmith in-hand recipe lookup.");
+            throw new InvalidOperationException($"Unrecognized Toolsmith recipe lookup in {original.Name}.");
 
+        bool inHand = original.Name == "AssembleFullTool";
         foreach (var instruction in code)
         {
             if (!instruction.Calls(lookup))
@@ -145,27 +150,53 @@ public sealed class ToolsmithCompatibility : ModSystem
             }
 
             yield return new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(instruction);
-            yield return new CodeInstruction(OpCodes.Ldarg_1);
-            yield return CodeInstruction.Call(typeof(ToolsmithCompatibility), nameof(TryGetInHandRecipe));
+            if (inHand) yield return new CodeInstruction(OpCodes.Ldarg_1);
+            yield return CodeInstruction.Call(typeof(ToolsmithCompatibility),
+                inHand ? nameof(TryGetInHandRecipe) : nameof(TryGetWorkbenchRecipe));
         }
     }
 
     private static bool TryGetInHandRecipe(Dictionary<string, CollectibleObject> recipes, string headCode,
         out CollectibleObject? tool, ItemSlot bundleSlot, EntityAgent byEntity)
     {
-        const string paxelHeadPrefix = "paxel:paxelhead-";
-        // Toolsmith registers bone recipes with a suffix on the head key.
-        if (headCode.StartsWith(paxelHeadPrefix, StringComparison.Ordinal) &&
-            recipes.TryGetValue(headCode + "-bone", out var boneTool) &&
-            boneTool is ItemPaxel && boneTool.Code.ToString() == "paxel:paxel-bone-" + headCode[paxelHeadPrefix.Length..] &&
+        if (GetBonePaxel(recipes, headCode) is { } boneTool &&
             bundleSlot.Itemstack?.Attributes.GetItemstack("tinkeredToolHandle") is { } handle &&
-            handle.ResolveBlockOrItem(byEntity.World) && handle.Collectible.Code.ToString() == "game:bone")
+            handle.ResolveBlockOrItem(byEntity.World) && IsBoneHandle(handle))
         {
             tool = boneTool;
             return true;
         }
 
         return recipes.TryGetValue(headCode, out tool);
+    }
+
+    private static bool TryGetWorkbenchRecipe(Dictionary<string, CollectibleObject> recipes, string headCode,
+        out CollectibleObject? tool, ItemSlot[] slots)
+    {
+        // Toolsmith has already accepted the slots as a head, handle, and optional binding.
+        if (GetBonePaxel(recipes, headCode) is { } boneTool && slots.Any(slot => IsBoneHandle(slot.Itemstack)))
+        {
+            tool = boneTool;
+            return true;
+        }
+
+        return recipes.TryGetValue(headCode, out tool);
+    }
+
+    private static bool IsBoneHandle(ItemStack? stack) =>
+        stack?.Collectible?.Code is { Domain: "game", Path: "bone" };
+
+    private static ItemPaxel? GetBonePaxel(Dictionary<string, CollectibleObject> recipes, string headCode)
+    {
+        const string paxelHeadPrefix = "paxel:paxelhead-";
+        // Toolsmith registers bone recipes with a suffix on the head key.
+        if (headCode.StartsWith(paxelHeadPrefix, StringComparison.Ordinal) &&
+            recipes.TryGetValue(headCode + "-bone", out var boneTool) &&
+            boneTool is ItemPaxel paxel &&
+            paxel.Code.ToString() == "paxel:paxel-bone-" + headCode[paxelHeadPrefix.Length..])
+            return paxel;
+
+        return null;
     }
 
     /// <summary>Checks at break time so CAN Jewelry can install its server hook in either mod load order.</summary>
