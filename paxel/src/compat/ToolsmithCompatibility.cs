@@ -92,21 +92,41 @@ public sealed class ToolsmithCompatibility : ModSystem
             "game:bone" => "game:block/creature/bone-yellow",
             _ => null
         };
-        var handle = __0.Attributes.GetTreeAttribute("modularMultiPartRenderData")?.GetTreeAttribute("handle");
+        var renderParts = __0.Attributes.GetTreeAttribute("modularMultiPartRenderData");
+        var handle = renderParts?.GetTreeAttribute("handle");
         var part = handle?.GetTreeAttribute("modularPartRenderData");
-        if (texture == null || handle == null || part == null) return;
+        if (renderParts == null || handle == null || part == null) return;
 
-        // Toolsmith's generic stick and bone shape paths do not exist. Keep the
-        // generic bundle flag so the finished Paxel still uses its native model.
-        part.SetString("partShapeIndex", "paxel:shapes/item/tool/paxel/toolsmith-bundle-handle");
-        part.RemoveAttribute("shapeOverrideAppendTag");
-        part.GetOrAddTreeAttribute("partTextures").SetString("handle", texture);
-        if (!__1.Item.Shape.Base.Path.Contains("paxelhead-stone", StringComparison.Ordinal))
+        if (texture != null)
         {
-            // Metal Paxel head meshes use a different origin from stone heads.
-            handle.SetFloat("partOffsetX", -10.5f / 16);
-            handle.SetFloat("partOffsetZ", -.6f / 16);
+            // Toolsmith's generic stick and bone shape paths do not exist. Keep the
+            // generic bundle flag so the finished Paxel still uses its native model.
+            part.SetString("partShapeIndex", "paxel:shapes/item/tool/paxel/toolsmith-bundle-handle");
+            part.RemoveAttribute("shapeOverrideAppendTag");
+            part.GetOrAddTreeAttribute("partTextures").SetString("handle", texture);
         }
+
+        if (__1.Item.Shape.Base.Path.Contains("paxelhead-stone", StringComparison.Ordinal)) return;
+
+        // The socket on both metal head shapes is at X=5.3 in shape units.
+        // Translate each shaft by its tip position and carry its grip with it.
+        float shaftTip = part.GetString("partShapeIndex") switch
+        {
+            "paxel:shapes/item/tool/paxel/toolsmith-bundle-handle" => 15.8f,
+            "toolsmith:shapes/item/parts/handles/crude/handle" => 12.5f,
+            "toolsmith:shapes/item/parts/handles/regular/handle" => 14.5f,
+            "toolsmith:shapes/item/parts/handles/fine/handle" => 15.5f,
+            _ => 0
+        };
+        if (shaftTip == 0) return;
+
+        float offsetX = (5.3f - shaftTip) / 16;
+        float offsetZ = texture != null ? -.6f / 16 : -.1f / 16;
+        handle.SetFloat("partOffsetX", offsetX);
+        handle.SetFloat("partOffsetZ", offsetZ);
+        var grip = renderParts.GetTreeAttribute("grip");
+        grip?.SetFloat("partOffsetX", offsetX);
+        grip?.SetFloat("partOffsetZ", offsetZ);
     }
 
     private static IEnumerable<CodeInstruction> SelectBoneRecipe(IEnumerable<CodeInstruction> instructions)
