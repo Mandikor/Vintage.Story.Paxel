@@ -2,6 +2,13 @@
 
 All notable changes to this mod.
 
+## 2.0.5
+
+- Simplified Paxel assembly with Toolsmith 1.2.20 to a Paxel head, a handle, and a binding. Assemble the parts in hand, at the Toolsmith workbench, or in the crafting grid when Toolsmith's optional grid crafting is enabled. Paxel head recipes remain available, and the original assembly recipes remain available without Toolsmith.
+- Fixed stone Paxel assembly with a bone handle. In-hand, workbench, and grid assembly now produce the bone variant where available. Fixed competing grid recipes that could select the wrong variant.
+- Fixed the rendering of unbound Paxel heads with stick and bone handles. Aligned crafted Toolsmith handles and grips with metal Paxel heads.
+- Updated the Paxel mod icon.
+
 ## 2.0.4
 
 - Added optional KRPG Enchantment 1.5.5 support. Fortunate uses the effective Paxel tool type for each target, and Durable reduces incoming wear before Toolsmith calculates component damage. Gameplay tests confirmed Efficient I and Fortunate in single-block and pattern mining, and Durable in both mining modes and during tree felling.
