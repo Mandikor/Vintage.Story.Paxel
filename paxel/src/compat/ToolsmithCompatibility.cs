@@ -5,32 +5,46 @@ using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using paxel.src.item;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Server;
 
 namespace paxel.src.compat;
 
-/// <summary>Handles Paxel head recovery and avoids duplicate gem drops on head breakage.</summary>
+/// <summary>Integrates Paxel assembly, head recovery, and gem drops with Toolsmith.</summary>
 public sealed class ToolsmithCompatibility : ModSystem
 {
     private Harmony? patcher;
     private Harmony? gemPatcher;
 
-    /// <summary>Intercepts Toolsmith's resolved head before it transfers wear and returns the part.</summary>
     public override void StartServerSide(ICoreServerAPI api)
     {
         if (!api.ModLoader.IsModEnabled("toolsmith")) return;
+        patcher = new Harmony("paxel.compat.toolsmith");
         try
         {
             var extensions = AccessTools.TypeByName("Toolsmith.Utils.ItemStackExtensions")
                 ?? throw new TypeLoadException("Toolsmith.Utils.ItemStackExtensions");
             var getHead = AccessTools.DeclaredMethod(extensions, "GetToolhead", new[] { typeof(ItemStack) })
                 ?? throw new MissingMethodException(extensions.FullName, "GetToolhead");
-            patcher = new Harmony("paxel.compat.toolsmith");
             patcher.Patch(getHead, postfix: new HarmonyMethod(typeof(ToolsmithCompatibility), nameof(ResolveHead)));
         }
         catch (Exception exception)
         {
             api.Logger.Warning("Paxel Toolsmith head recovery unavailable: {0}", exception.Message);
+        }
+
+        try
+        {
+            var utility = AccessTools.TypeByName("Toolsmith.ToolTinkering.TinkeringUtility")
+                ?? throw new TypeLoadException("Toolsmith.ToolTinkering.TinkeringUtility");
+            var assemble = AccessTools.DeclaredMethod(utility, "AssembleFullTool",
+                new[] { typeof(ItemSlot), typeof(EntityAgent), typeof(BlockSelection) })
+                ?? throw new MissingMethodException(utility.FullName, "AssembleFullTool");
+            patcher.Patch(assemble, transpiler: new HarmonyMethod(typeof(ToolsmithCompatibility), nameof(SelectBoneRecipe)));
+        }
+        catch (Exception exception)
+        {
+            api.Logger.Warning("Paxel Toolsmith bone handle assembly unavailable: {0}", exception.Message);
         }
 
         if (!api.ModLoader.IsModEnabled("canjewelry")) return;
@@ -49,6 +63,45 @@ public sealed class ToolsmithCompatibility : ModSystem
         {
             api.Logger.Warning("Paxel Toolsmith gem recovery guard unavailable: {0}", exception.Message);
         }
+    }
+
+    private static IEnumerable<CodeInstruction> SelectBoneRecipe(IEnumerable<CodeInstruction> instructions)
+    {
+        var lookup = AccessTools.Method(typeof(Dictionary<string, CollectibleObject>), "TryGetValue");
+        var code = instructions.ToList();
+        if (code.Count(instruction => instruction.Calls(lookup)) != 1)
+            throw new InvalidOperationException("Unrecognized Toolsmith in-hand recipe lookup.");
+
+        foreach (var instruction in code)
+        {
+            if (!instruction.Calls(lookup))
+            {
+                yield return instruction;
+                continue;
+            }
+
+            yield return new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(instruction);
+            yield return new CodeInstruction(OpCodes.Ldarg_1);
+            yield return CodeInstruction.Call(typeof(ToolsmithCompatibility), nameof(TryGetInHandRecipe));
+        }
+    }
+
+    private static bool TryGetInHandRecipe(Dictionary<string, CollectibleObject> recipes, string headCode,
+        out CollectibleObject? tool, ItemSlot bundleSlot, EntityAgent byEntity)
+    {
+        const string paxelHeadPrefix = "paxel:paxelhead-";
+        // Toolsmith registers bone recipes with a suffix on the head key.
+        if (headCode.StartsWith(paxelHeadPrefix, StringComparison.Ordinal) &&
+            recipes.TryGetValue(headCode + "-bone", out var boneTool) &&
+            boneTool is ItemPaxel && boneTool.Code.ToString() == "paxel:paxel-bone-" + headCode[paxelHeadPrefix.Length..] &&
+            bundleSlot.Itemstack?.Attributes.GetItemstack("tinkeredToolHandle") is { } handle &&
+            handle.ResolveBlockOrItem(byEntity.World) && handle.Collectible.Code.ToString() == "game:bone")
+        {
+            tool = boneTool;
+            return true;
+        }
+
+        return recipes.TryGetValue(headCode, out tool);
     }
 
     /// <summary>Checks at break time so CAN Jewelry can install its server hook in either mod load order.</summary>
